@@ -28,5 +28,7 @@
 	<string>Djie Clean meminta Finder mengosongkan Tempat Sampah untuk file yang tidak bisa dihapus langsung.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 Djie</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Djie Clean memindai jaringan lokal untuk menampilkan perangkat yang terhubung.</string>
 </dict>
 </plist>

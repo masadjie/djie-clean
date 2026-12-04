@@ -16,6 +16,17 @@ struct ContentView: View {
                         case .dashboard: DashboardView(go: { selection = $0 })
                         case .junk: JunkView()
                         case .deep: DeepCleanView()
+                        case .monitor: MonitorView()
+                        case .chatFiles: ChatFilesView()
+                        case .cloud: CloudView()
+                        case .spaceLens: SpaceLensView()
+                        case .duplicates: DuplicatesView()
+                        case .malware: MalwareView()
+                        case .maintenance: MaintenanceView()
+                        case .network: NetworkView()
+                        case .wifi: WiFiView()
+                        case .about: AboutView()
+                        case .donate: DonateView()
                         case .large: LargeFilesView()
                         case .uninstaller: UninstallerView()
                         case .startup: StartupView()
@@ -40,6 +51,10 @@ struct ContentView: View {
         .animation(.spring(response: 0.45, dampingFraction: 0.85), value: selection)
         .animation(.spring(response: 0.4, dampingFraction: 0.8), value: state.toast)
         .sheet(isPresented: $state.showPermissions) { PermissionsSheet() }
+        .onChange(of: state.requestedModule) {
+            if let m = state.requestedModule { selection = m; state.requestedModule = nil }
+        }
+        .onAppear { if let m = state.requestedModule { selection = m; state.requestedModule = nil } }
         .alert(item: $state.permissionAlert) { kind in
             Alert(title: Text("Izin \(kind.title) belum diberikan"),
                   message: Text(kind.why + " Buka Pengaturan, nyalakan Djie Clean, lalu coba lagi."),

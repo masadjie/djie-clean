@@ -15,72 +15,88 @@ enum Theme {
 }
 
 enum Module: String, CaseIterable, Identifiable, Hashable {
-    case dashboard, junk, deep, trash, large, uninstaller, startup
+    case dashboard, monitor
+    case junk, deep, chatFiles, cloud, trash
+    case spaceLens, large, duplicates
+    case malware
+    case uninstaller, startup
+    case maintenance
+    case network, wifi
+    case about, donate
 
     var id: String { rawValue }
-    var title: String {
+
+    private var meta: (title: String, subtitle: String, icon: String, section: String) {
         switch self {
-        case .dashboard: "Pindai Cerdas"
-        case .junk: "Sampah Sistem"
-        case .deep: "Deep Clean"
-        case .trash: "Tempat Sampah"
-        case .large: "File Besar & Lama"
-        case .uninstaller: "Uninstaller"
-        case .startup: "Startup & Agen"
+        case .dashboard: ("Pindai Cerdas", "Semua dalam sekali klik", "wand.and.stars", "")
+        case .monitor: ("Monitor", "Disk, RAM, CPU, jaringan", "gauge.with.dots.needle.67percent", "")
+        case .junk: ("Sampah Sistem", "Cache & log", "bubbles.and.sparkles.fill", "Pembersihan")
+        case .deep: ("Deep Clean", "Browser, backup, build lama", "scope", "Pembersihan")
+        case .chatFiles: ("Lampiran Chat", "WhatsApp, Telegram, Pesan", "message.fill", "Pembersihan")
+        case .cloud: ("Pembersihan Cloud", "iCloud, Google Drive, OneDrive", "icloud.fill", "Pembersihan")
+        case .trash: ("Tempat Sampah", "Kosongkan permanen", "trash.fill", "Pembersihan")
+        case .spaceLens: ("Peta Ruang", "Folder paling makan tempat", "chart.pie.fill", "File")
+        case .large: ("File Besar & Lama", "Pemakan ruang terbesar", "doc.text.magnifyingglass", "File")
+        case .duplicates: ("File Duplikat", "Salinan yang sama persis", "doc.on.doc.fill", "File")
+        case .malware: ("Perlindungan Malware", "Adware, malware, app bajakan", "shield.lefthalf.filled", "Keamanan")
+        case .uninstaller: ("Uninstaller", "Hapus app sampai bersih", "xmark.app.fill", "Aplikasi")
+        case .startup: ("Startup & Agen", "Program latar belakang", "power.circle.fill", "Aplikasi")
+        case .maintenance: ("Perawatan", "DNS, RAM, Spotlight, Homebrew", "wrench.and.screwdriver.fill", "Optimasi")
+        case .network: ("Scan Jaringan", "Perangkat di Wi-Fi yang sama", "network", "Jaringan")
+        case .wifi: ("Password Wi-Fi", "Lihat password tersimpan", "wifi", "Jaringan")
+        case .about: ("Tentang", "Versi & pengaturan", "info.circle.fill", "Lainnya")
+        case .donate: ("Donasi", "Traktir kopi lewat Saweria", "heart.fill", "Lainnya")
         }
     }
-    var subtitle: String {
-        switch self {
-        case .dashboard: "Semua dalam sekali klik"
-        case .junk: "Cache & log"
-        case .deep: "Browser, backup, build lama"
-        case .trash: "Kosongkan permanen"
-        case .large: "Pemakan ruang terbesar"
-        case .uninstaller: "Hapus app sampai bersih"
-        case .startup: "Program latar belakang"
-        }
-    }
-    var icon: String {
-        switch self {
-        case .dashboard: "wand.and.stars"
-        case .junk: "bubbles.and.sparkles.fill"
-        case .deep: "scope"
-        case .trash: "trash.fill"
-        case .large: "doc.text.magnifyingglass"
-        case .uninstaller: "xmark.app.fill"
-        case .startup: "power.circle.fill"
-        }
-    }
-    var section: String {
-        switch self {
-        case .dashboard: ""
-        case .junk, .deep, .trash: "Pembersihan"
-        case .large: "File"
-        case .uninstaller, .startup: "Aplikasi"
-        }
-    }
+    var title: String { meta.title }
+    var subtitle: String { meta.subtitle }
+    var icon: String { meta.icon }
+    var section: String { meta.section }
+
     var tint: Color { gradient[1] }
     /// Third colour used for drifting background light and glows.
     var accent: Color {
         switch self {
         case .dashboard: Color(red: 0.98, green: 0.40, blue: 0.86)
+        case .monitor: Color(red: 0.45, green: 0.85, blue: 1.0)
         case .junk: Color(red: 0.75, green: 1.0, blue: 0.45)
         case .deep: Color(red: 0.40, green: 1.0, blue: 0.85)
+        case .chatFiles: Color(red: 0.45, green: 1.0, blue: 0.55)
+        case .cloud: Color(red: 0.55, green: 0.85, blue: 1.0)
         case .trash: Color(red: 1.0, green: 0.62, blue: 0.35)
+        case .spaceLens: Color(red: 1.0, green: 0.55, blue: 0.95)
         case .large: Color(red: 0.35, green: 0.95, blue: 1.0)
+        case .duplicates: Color(red: 0.75, green: 0.65, blue: 1.0)
+        case .malware: Color(red: 1.0, green: 0.45, blue: 0.75)
         case .uninstaller: Color(red: 1.0, green: 0.50, blue: 0.85)
         case .startup: Color(red: 1.0, green: 0.90, blue: 0.35)
+        case .maintenance: Color(red: 1.0, green: 0.75, blue: 0.35)
+        case .network: Color(red: 0.35, green: 1.0, blue: 0.80)
+        case .wifi: Color(red: 0.45, green: 0.75, blue: 1.0)
+        case .about: Color(red: 0.55, green: 0.80, blue: 1.0)
+        case .donate: Color(red: 1.0, green: 0.62, blue: 0.45)
         }
     }
     var gradient: [Color] {
         switch self {
         case .dashboard: [Color(red: 0.24, green: 0.08, blue: 0.50), Color(red: 0.58, green: 0.16, blue: 0.70)]
+        case .monitor: [Color(red: 0.05, green: 0.12, blue: 0.32), Color(red: 0.12, green: 0.36, blue: 0.70)]
         case .junk: [Color(red: 0.02, green: 0.30, blue: 0.32), Color(red: 0.10, green: 0.60, blue: 0.45)]
         case .deep: [Color(red: 0.02, green: 0.18, blue: 0.30), Color(red: 0.05, green: 0.50, blue: 0.58)]
+        case .chatFiles: [Color(red: 0.02, green: 0.25, blue: 0.20), Color(red: 0.07, green: 0.55, blue: 0.38)]
+        case .cloud: [Color(red: 0.06, green: 0.20, blue: 0.45), Color(red: 0.20, green: 0.55, blue: 0.90)]
         case .trash: [Color(red: 0.40, green: 0.06, blue: 0.16), Color(red: 0.86, green: 0.26, blue: 0.36)]
+        case .spaceLens: [Color(red: 0.28, green: 0.06, blue: 0.40), Color(red: 0.70, green: 0.20, blue: 0.70)]
         case .large: [Color(red: 0.06, green: 0.16, blue: 0.45), Color(red: 0.16, green: 0.45, blue: 0.85)]
+        case .duplicates: [Color(red: 0.16, green: 0.10, blue: 0.42), Color(red: 0.40, green: 0.30, blue: 0.80)]
+        case .malware: [Color(red: 0.36, green: 0.05, blue: 0.30), Color(red: 0.80, green: 0.18, blue: 0.55)]
         case .uninstaller: [Color(red: 0.14, green: 0.12, blue: 0.48), Color(red: 0.42, green: 0.30, blue: 0.85)]
         case .startup: [Color(red: 0.42, green: 0.16, blue: 0.06), Color(red: 0.88, green: 0.50, blue: 0.14)]
+        case .maintenance: [Color(red: 0.40, green: 0.20, blue: 0.04), Color(red: 0.85, green: 0.55, blue: 0.12)]
+        case .network: [Color(red: 0.02, green: 0.22, blue: 0.28), Color(red: 0.05, green: 0.55, blue: 0.55)]
+        case .wifi: [Color(red: 0.05, green: 0.14, blue: 0.40), Color(red: 0.15, green: 0.40, blue: 0.85)]
+        case .about: [Color(red: 0.07, green: 0.09, blue: 0.16), Color(red: 0.16, green: 0.24, blue: 0.45)]
+        case .donate: [Color(red: 0.40, green: 0.12, blue: 0.14), Color(red: 0.88, green: 0.42, blue: 0.32)]
         }
     }
 }

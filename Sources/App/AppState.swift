@@ -31,6 +31,7 @@ final class AppState: ObservableObject {
     @Published var toast: String?
     @Published var freedThisSession: Int64 = 0
     @Published var showPermissions = false
+    @Published var requestedModule: Module?
     @Published var trashEmptying = false
     @Published var trashProgress: (done: Int, total: Int) = (0, 0)
     @Published var trashFailures: [TrashBin.Failure] = []

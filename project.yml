@@ -28,6 +28,7 @@ targets:
         LSApplicationCategoryType: public.app-category.utilities
         LSMinimumSystemVersion: "14.0"
         NSHumanReadableCopyright: "© 2026 Djie"
+        NSLocalNetworkUsageDescription: "Djie Clean memindai jaringan lokal untuk menampilkan perangkat yang terhubung."
         NSAppleEventsUsageDescription: "Djie Clean meminta Finder mengosongkan Tempat Sampah untuk file yang tidak bisa dihapus langsung."
     settings:
       base:
