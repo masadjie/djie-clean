@@ -8,12 +8,12 @@ enum ChatApp: String, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
     var name: String {
         switch self {
-        case .whatsapp: "WhatsApp"
-        case .whatsappBusiness: "WhatsApp Business"
-        case .telegram: "Telegram"
-        case .messages: "Pesan (iMessage)"
-        case .signal: "Signal"
-        case .zoom: "Rekaman Zoom"
+        case .whatsapp: L("WhatsApp")
+        case .whatsappBusiness: L("WhatsApp Business")
+        case .telegram: L("Telegram")
+        case .messages: L("Pesan (iMessage)")
+        case .signal: L("Signal")
+        case .zoom: L("Rekaman Zoom")
         }
     }
     var bundleID: String {
@@ -60,11 +60,11 @@ enum MediaType: String, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .photo: "Foto"
-        case .video: "Video"
-        case .audio: "Suara"
-        case .document: "Dokumen"
-        case .other: "Lainnya"
+        case .photo: L("Foto")
+        case .video: L("Video")
+        case .audio: L("Suara")
+        case .document: L("Dokumen")
+        case .other: L("Lainnya")
         }
     }
     var icon: String {

@@ -23,8 +23,8 @@ struct NetDevice: Identifiable, Hashable, Sendable {
 
     var kind: (icon: String, label: String) {
         let n = (name ?? "").lowercased()
-        if isSelf { return ("laptopcomputer", "Mac ini") }
-        if isGateway { return ("wifi.router.fill", "Router") }
+        if isSelf { return ("laptopcomputer", L("Mac ini")) }
+        if isGateway { return ("wifi.router.fill", L("Router")) }
         if n.contains("iphone") { return ("iphone", "iPhone") }
         if n.contains("ipad") { return ("ipad", "iPad") }
         if n.contains("macbook") || n.contains("imac") || n.contains("mac") { return ("desktopcomputer", "Mac") }
@@ -36,7 +36,7 @@ struct NetDevice: Identifiable, Hashable, Sendable {
             if p.contains(554) { return ("video.fill", "Kamera/CCTV") }
             if p.contains(3389) || p.contains(445) { return ("pc", "Komputer") }
         }
-        return ("questionmark.circle", "Perangkat")
+        return ("questionmark.circle", L("Perangkat"))
     }
 }
 
@@ -169,8 +169,8 @@ enum NetScanner {
     }
 
     static func portName(_ p: Int) -> String {
-        [21: "FTP", 22: "SSH", 23: "Telnet", 53: "DNS", 80: "HTTP", 139: "NetBIOS", 443: "HTTPS", 445: "SMB", 548: "AFP",
-         554: "RTSP", 631: "IPP", 3389: "RDP", 5000: "UPnP", 5900: "VNC", 8080: "HTTP-alt", 9100: "Printer"][p] ?? "\(p)"
+        [21: L("FTP"), 22: L("SSH"), 23: L("Telnet"), 53: L("DNS"), 80: "HTTP", 139: L("NetBIOS"), 443: "HTTPS", 445: L("SMB"), 548: L("AFP"),
+         554: "RTSP", 631: L("IPP"), 3389: L("RDP"), 5000: L("UPnP"), 5900: L("VNC"), 8080: L("HTTP-alt"), 9100: L("Printer")][p] ?? "\(p)"
     }
 
     static func publicIP() async -> String? {
@@ -229,8 +229,8 @@ enum WiFi {
         p.waitUntilExit()
         let pw = String(decoding: data, as: UTF8.self).trimmingCharacters(in: .newlines)
         if p.terminationStatus == 0, !pw.isEmpty { return (pw, nil) }
-        if e.contains("could not be found") { return (nil, "Password jaringan ini tidak tersimpan di Mac.") }
-        return (nil, "Dibatalkan atau tidak diizinkan.")
+        if e.contains("could not be found") { return (nil, L("Password jaringan ini tidak tersimpan di Mac.")) }
+        return (nil, L("Dibatalkan atau tidak diizinkan."))
     }
 }
 

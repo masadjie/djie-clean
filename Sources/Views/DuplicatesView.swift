@@ -24,14 +24,14 @@ enum DuplicateScanner {
             guard s >= minSize else { continue }
             bySize[s, default: []].append(u)
             n += 1
-            if n % 500 == 0 { progress("\(n) file diperiksa…") }
+            if n % 500 == 0 { progress(L("{} file diperiksa…", n)) }
         }
         var groups: [DupGroup] = []
         let candidates = bySize.filter { $0.value.count > 1 }
         var done = 0
         for (size, urls) in candidates {
             done += 1
-            if done % 20 == 0 { progress("Membandingkan isi… \(done)/\(candidates.count)") }
+            if done % 20 == 0 { progress(L("Membandingkan isi… {}/{}", done, candidates.count)) }
             let byHead = Dictionary(grouping: urls) { hash($0, limit: 65_536) ?? UUID().uuidString }
             for (_, same) in byHead where same.count > 1 {
                 let byFull = Dictionary(grouping: same) { hash($0, limit: nil) ?? UUID().uuidString }
@@ -76,7 +76,7 @@ final class DuplicatesModel: ObservableObject {
     @Published var selection: Set<String> = []
 
     func scan() async {
-        scanning = true; status = "Mengumpulkan file…"
+        scanning = true; status = L("Mengumpulkan file…")
         let root = root, min = Int64(minMB) * 1_000_000
         let r = await Task.detached {
             DuplicateScanner.scan(root: root, minSize: min) { s in Task { @MainActor in DuplicatesModel.shared.status = s } }
@@ -101,8 +101,8 @@ struct DuplicatesView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             if !m.scanned || m.scanning {
-                Hero(module: .duplicates, title: m.scanning ? "Mencari kembaran…" : "File Duplikat",
-                     subtitle: m.scanning ? m.status : "Temukan file yang isinya persis sama (dicek byte demi byte), simpan satu, buang sisanya.",
+                Hero(module: .duplicates, title: m.scanning ? L("Mencari kembaran…") : L("File Duplikat"),
+                     subtitle: m.scanning ? m.status : L("Temukan file yang isinya persis sama (dicek byte demi byte), simpan satu, buang sisanya."),
                      busy: m.scanning)
                 HStack(spacing: 10) {
                     Spacer()
@@ -110,19 +110,23 @@ struct DuplicatesView: View {
                         let p = NSOpenPanel(); p.canChooseDirectories = true; p.canChooseFiles = false
                         if p.runModal() == .OK, let u = p.url { m.root = u }
                     }
-                    Picker("", selection: $m.minMB) { Text("≥ 1 MB").tag(1); Text("≥ 10 MB").tag(10); Text("≥ 100 MB").tag(100) }
+                    Picker("", selection: $m.minMB) { Text(L("≥ 1 MB")).tag(1); Text(L("≥ 10 MB")).tag(10); Text(L("≥ 100 MB")).tag(100) }
                         .labelsHidden().frame(width: 100)
                     Spacer()
                 }
-                HStack { Spacer(); RoundActionButton(title: "Pindai", busy: m.scanning) { Task { await m.scan() } }; Spacer() }
+                HStack { Spacer(); RoundActionButton(title: L("Pindai"), busy: m.scanning) { Task { await m.scan() } }; Spacer() }
             } else if m.groups.isEmpty {
-                Hero(module: .duplicates, title: "Tidak ada duplikat", subtitle: "Semua file di \(FS.pretty(m.root)) unik.", done: true)
-                HStack { Spacer(); RoundActionButton(title: "Pindai") { Task { await m.scan() } }; Spacer() }
+                Hero(module: .duplicates, title: L("Tidak ada duplikat"), subtitle: L("Semua file di {} unik.", FS.pretty(m.root)), done: true)
+                HStack { Spacer(); RoundActionButton(title: L("Pindai")) { Task { await m.scan() } }; Spacer() }
             } else {
                 ModuleHeader(module: .duplicates,
-                             subtitle: "\(m.groups.count) kelompok · \(m.groups.reduce(Int64(0)) { $0 + $1.wasted }.bytes) terbuang") {
-                    PillButton(title: "Pindai ulang", icon: "arrow.clockwise") { Task { await m.scan() } }
+                             subtitle: L("{} kelompok · {} terbuang", m.groups.count, m.groups.reduce(Int64(0)) { $0 + $1.wasted }.bytes)) {
+                    PillButton(title: L("Pindai ulang"), icon: "arrow.clockwise") { Task { await m.scan() } }
                 }
+                let copies = m.groups.flatMap { $0.files.dropFirst().map(\.path) }
+                SelectionBar(total: copies.count, selected: m.selection.count, size: m.selectedSize.bytes,
+                             all: { m.selection = Set(copies) }, none: { m.selection = [] },
+                             quick: [(L("Simpan yang terbaru"), { m.selection = Set(copies) })])
                 ScrollView {
                     LazyVStack(spacing: 10) {
                         ForEach(Array(m.groups.enumerated()), id: \.element.id) { i, g in
@@ -132,33 +136,33 @@ struct DuplicatesView: View {
                     .padding(.bottom, 4)
                 }
                 HStack { Spacer()
-                    RoundActionButton(title: "Hapus", disabled: m.selection.isEmpty,
-                                      caption: "\(m.selection.count) salinan · \(m.selectedSize.bytes)") { confirm = true }
+                    RoundActionButton(title: L("Hapus"), disabled: m.selection.isEmpty,
+                                      caption: L("{} salinan · {}", m.selection.count, m.selectedSize.bytes)) { confirm = true }
                     Spacer() }
             }
         }
-        .confirmationDialog("Pindahkan \(m.selection.count) salinan ke Trash?", isPresented: $confirm) {
-            Button("Pindahkan ke Trash", role: .destructive) {
+        .confirmationDialog(L("Pindahkan {} salinan ke Trash?", m.selection.count), isPresented: $confirm) {
+            Button(L("Pindahkan ke Trash"), role: .destructive) {
                 let items = m.groups.flatMap { g in g.files.filter { m.selection.contains($0.path) }
                     .map { CleanItem(name: $0.lastPathComponent, urls: [$0], size: g.size, kind: nil) } }
                 Task {
                     let r = await Task.detached { Cleaner.trash(items) }.value
-                    state.toast = "\(r.freed.bytes) dipindahkan ke Trash."
+                    state.toast = L("{} dipindahkan ke Trash.", r.freed.bytes)
                     state.freedThisSession += r.freed
                     if r.failed.isEmpty { state.celebrate += 1 }
                     await m.scan()
                 }
             }
-        } message: { Text("Satu salinan di tiap kelompok selalu disimpan. Masih bisa dikembalikan dari Trash.") }
+        } message: { Text(L("Satu salinan di tiap kelompok selalu disimpan. Masih bisa dikembalikan dari Trash.")) }
     }
 
     private func group(_ g: DupGroup) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Image(nsImage: NSWorkspace.shared.icon(forFile: g.files[0].path)).resizable().frame(width: 26, height: 26)
+                Image(nsImage: IconCache.icon(g.files[0].path)).resizable().frame(width: 26, height: 26)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(g.files[0].lastPathComponent).font(.system(size: 13, weight: .semibold)).lineLimit(1)
-                    Text("\(g.files.count) salinan · \(g.size.bytes) per file").font(.caption).foregroundStyle(.white.opacity(0.6))
+                    Text(L("{} salinan · {} per file", g.files.count, g.size.bytes)).font(.caption).foregroundStyle(.white.opacity(0.6))
                 }
                 Spacer()
                 Text("\(g.wasted.bytes) terbuang").font(.system(size: 13, weight: .bold, design: .rounded)).foregroundStyle(Theme.amber)

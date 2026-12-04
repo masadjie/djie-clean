@@ -21,7 +21,7 @@ enum CloudScanner {
     static func providers() -> [CloudProvider] {
         var out: [CloudProvider] = []
         let icloud = FS.library.appendingPathComponent("Mobile Documents/com~apple~CloudDocs")
-        if FS.exists(icloud) { out.append(CloudProvider(name: "iCloud Drive", icon: "icloud.fill", root: icloud, isICloud: true)) }
+        if FS.exists(icloud) { out.append(CloudProvider(name: L("iCloud Drive"), icon: "icloud.fill", root: icloud, isICloud: true)) }
         for d in FS.children(FS.library.appendingPathComponent("CloudStorage")) {
             let n = d.lastPathComponent
             let (name, icon): (String, String) =
@@ -92,16 +92,24 @@ struct CloudView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             if !m.scanned || m.scanning {
-                Hero(module: .cloud, title: m.scanning ? "Memeriksa drive cloud…" : "Pembersihan Cloud",
-                     subtitle: "iCloud Drive, Google Drive, OneDrive dan Dropbox menyimpan salinan file di Mac. Hapus salinan lokalnya untuk melegakan disk. File tetap aman di cloud dan bisa diunduh lagi kapan saja.",
+                Hero(module: .cloud, title: m.scanning ? L("Memeriksa drive cloud…") : L("Pembersihan Cloud"),
+                     subtitle: L("iCloud Drive, Google Drive, OneDrive dan Dropbox menyimpan salinan file di Mac. Hapus salinan lokalnya untuk melegakan disk. File tetap aman di cloud dan bisa diunduh lagi kapan saja."),
                      busy: m.scanning)
-                HStack { Spacer(); RoundActionButton(title: "Pindai", busy: m.scanning) { Task { await m.scan() } }; Spacer() }
+                HStack { Spacer(); RoundActionButton(title: L("Pindai"), busy: m.scanning) { Task { await m.scan() } }; Spacer() }
             } else if m.providers.isEmpty {
-                Hero(module: .cloud, title: "Tidak ada drive cloud", subtitle: "Belum ada iCloud Drive, Google Drive, OneDrive atau Dropbox di Mac ini.", done: true)
+                Hero(module: .cloud, title: L("Tidak ada drive cloud"), subtitle: L("Belum ada iCloud Drive, Google Drive, OneDrive atau Dropbox di Mac ini."), done: true)
             } else {
-                ModuleHeader(module: .cloud, subtitle: "\(m.files.values.flatMap { $0 }.reduce(Int64(0)) { $0 + $1.size }.bytes) tersimpan lokal") {
-                    PillButton(title: "Pindai ulang", icon: "arrow.clockwise") { Task { await m.scan() } }
+                ModuleHeader(module: .cloud, subtitle: L("{} tersimpan lokal", m.files.values.flatMap { $0 }.reduce(Int64(0)) { $0 + $1.size }.bytes)) {
+                    PillButton(title: L("Pindai ulang"), icon: "arrow.clockwise") { Task { await m.scan() } }
                 }
+                let allFiles = m.files.values.flatMap { $0 }
+                SelectionBar(total: allFiles.count, selected: m.selection.count, size: m.selectedSize.bytes,
+                             all: { m.selection = Set(allFiles.map(\.id)) }, none: { m.selection = [] },
+                             invert: { m.selection = Set(allFiles.map(\.id)).subtracting(m.selection) },
+                             quick: [(L("Tak dibuka > 3 bulan"), {
+                                 let cutoff = Date().addingTimeInterval(-91 * 86_400)
+                                 m.selection.formUnion(allFiles.filter { ($0.lastUsed ?? .distantPast) < cutoff }.map(\.id))
+                             })])
                 ScrollView {
                     VStack(spacing: 12) {
                         ForEach(Array(m.providers.enumerated()), id: \.element.id) { i, p in provider(p).staggerIn(i) }
@@ -109,14 +117,14 @@ struct CloudView: View {
                     .padding(.bottom, 4)
                 }
                 HStack { Spacer()
-                    RoundActionButton(title: "Hapus lokal", busy: working, disabled: m.selection.isEmpty,
-                                      caption: "\(m.selection.count) file · \(m.selectedSize.bytes)") { confirm = true }
+                    RoundActionButton(title: L("Hapus lokal"), busy: working, disabled: m.selection.isEmpty,
+                                      caption: L("{} file · {}", m.selection.count, m.selectedSize.bytes)) { confirm = true }
                     Spacer() }
             }
         }
-        .confirmationDialog("Hapus salinan lokal \(m.selection.count) file?", isPresented: $confirm) {
-            Button("Hapus salinan lokal") { evict() }
-        } message: { Text("File tetap ada di cloud dan akan diunduh lagi otomatis saat dibuka. Tidak ada yang dihapus dari akunmu.") }
+        .confirmationDialog(L("Hapus salinan lokal {} file?", m.selection.count), isPresented: $confirm) {
+            Button(L("Hapus salinan lokal")) { evict() }
+        } message: { Text(L("File tetap ada di cloud dan akan diunduh lagi otomatis saat dibuka. Tidak ada yang dihapus dari akunmu.")) }
     }
 
     private func provider(_ p: CloudProvider) -> some View {
@@ -129,11 +137,11 @@ struct CloudView: View {
                                 in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 VStack(alignment: .leading, spacing: 1) {
                     Text(p.name).font(.system(size: 14, weight: .semibold))
-                    Text("\(files.count) file besar tersimpan lokal").font(.caption).foregroundStyle(.white.opacity(0.6))
+                    Text(L("{} file besar tersimpan lokal", files.count)).font(.caption).foregroundStyle(.white.opacity(0.6))
                 }
                 Spacer()
                 Text(total.bytes).font(.system(size: 15, weight: .bold, design: .rounded))
-                Button(files.allSatisfy { m.selection.contains($0.id) } && !files.isEmpty ? "Batal" : "Pilih semua") {
+                Button(files.allSatisfy { m.selection.contains($0.id) } && !files.isEmpty ? L("Batal") : L("Pilih semua")) {
                     let ids = Set(files.map(\.id))
                     if ids.isSubset(of: m.selection) { m.selection.subtract(ids) } else { m.selection.formUnion(ids) }
                 }.buttonStyle(.borderless).font(.caption).disabled(files.isEmpty)
@@ -143,7 +151,7 @@ struct CloudView: View {
                     Toggle("", isOn: Binding(get: { m.selection.contains(f.id) },
                                              set: { on in if on { m.selection.insert(f.id) } else { m.selection.remove(f.id) } }))
                         .toggleStyle(.checkbox).labelsHidden()
-                    Image(nsImage: NSWorkspace.shared.icon(forFile: f.url.path)).resizable().frame(width: 18, height: 18)
+                    Image(nsImage: IconCache.icon(f.url.path)).resizable().frame(width: 18, height: 18)
                     Text(f.url.lastPathComponent).font(.callout).lineLimit(1)
                     Spacer()
                     if let d = f.lastUsed { Text(d.formatted(.relative(presentation: .named))).font(.caption).foregroundStyle(.white.opacity(0.5)) }
@@ -166,7 +174,7 @@ struct CloudView: View {
                 if await Task.detached(operation: { CloudScanner.evict(f, iCloud: ic) }).value { freed += f.size } else { failed += 1 }
             }
             state.freedThisSession += freed
-            state.toast = failed == 0 ? "\(freed.bytes) dilegakan, file tetap di cloud." : "\(freed.bytes) dilegakan · \(failed) gagal (file sedang dipakai/belum tersinkron)."
+            state.toast = failed == 0 ? L("{} dilegakan, file tetap di cloud.", freed.bytes) : L("{} dilegakan · {} gagal (file sedang dipakai/belum tersinkron).", freed.bytes, failed)
             if failed == 0 && freed > 0 { state.celebrate += 1 }
             working = false
             await m.scan()

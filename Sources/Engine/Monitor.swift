@@ -2,13 +2,16 @@ import Foundation
 import Darwin
 import IOKit.ps
 import ServiceManagement
+import UserNotifications
+import SwiftUI
+import AppKit
 
 /// Live machine stats for the menu bar dashboard and the Monitor page.
 @MainActor
 final class SystemMonitor: ObservableObject {
     static let shared = SystemMonitor()
 
-    struct Proc: Identifiable, Hashable { var id: String { name }; let name: String; let cpu: Double; let memMB: Double }
+    struct Proc: Identifiable, Hashable { var id: Int32 { pid }; let pid: Int32; let name: String; let cpu: Double; let memMB: Double }
     struct Battery: Equatable { let percent: Int; let charging: Bool; let onAC: Bool; let minutesLeft: Int? }
 
     @Published var cpu: Double = 0                 // 0...1
@@ -31,6 +34,10 @@ final class SystemMonitor: ObservableObject {
     private var lastNet: (rx: UInt64, tx: UInt64, at: Date)?
     private var tick = 0
     private var subscribers = 0
+    private var background = false
+
+    /// Keeps sampling in the background (for health alerts) even when no window is open.
+    func startBackground() { guard !background else { return }; background = true; start() }
 
     /// Start sampling while someone is looking; stop when nobody is.
     func start() {
@@ -78,7 +85,8 @@ final class SystemMonitor: ObservableObject {
         localIP = n.ip ?? "–"
         battery = Self.readBattery()
         uptime = ProcessInfo.processInfo.systemUptime
-        if tick % 2 == 1 {
+        HealthAlerts.shared.evaluate(self)
+        if tick % 2 == 1 && subscribers > (background ? 1 : 0) {
             Task.detached { let p = Self.topProcesses(); await MainActor.run { self.topProcs = p } }
         }
     }
@@ -151,15 +159,15 @@ final class SystemMonitor: ObservableObject {
     nonisolated static func topProcesses() -> [Proc] {
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/bin/ps")
-        p.arguments = ["-Aceo", "pcpu=,rss=,comm=", "-r"]
+        p.arguments = ["-Aceo", "pid=,pcpu=,rss=,comm=", "-r"]
         let out = Pipe(); p.standardOutput = out; p.standardError = FileHandle.nullDevice
         guard (try? p.run()) != nil else { return [] }
         let data = out.fileHandleForReading.readDataToEndOfFile()
         p.waitUntilExit()
-        return String(decoding: data, as: UTF8.self).split(separator: "\n").prefix(5).compactMap { line in
-            let parts = line.split(separator: " ", maxSplits: 2, omittingEmptySubsequences: true)
-            guard parts.count == 3, let c = Double(parts[0]), let rss = Double(parts[1]) else { return nil }
-            return Proc(name: String(parts[2]), cpu: c, memMB: rss / 1024)
+        return String(decoding: data, as: UTF8.self).split(separator: "\n").prefix(6).compactMap { line in
+            let parts = line.split(separator: " ", maxSplits: 3, omittingEmptySubsequences: true)
+            guard parts.count == 4, let pid = Int32(parts[0]), let c = Double(parts[1]), let rss = Double(parts[2]) else { return nil }
+            return Proc(pid: pid, name: String(parts[3]), cpu: c, memMB: rss / 1024)
         }
     }
 }
@@ -186,4 +194,100 @@ enum LoginItem {
 extension Double {
     /// Network speed like "1,2 MB/s".
     var rate: String { ByteCountFormatter.string(fromByteCount: Int64(self), countStyle: .file) + "/s" }
+}
+
+
+// MARK: - Mac health
+
+struct HealthIssue: Identifiable, Hashable {
+    var id: String { title }
+    let title: String
+    let detail: String
+    let icon: String
+    let module: Module
+}
+
+extension SystemMonitor {
+    var issues: [HealthIssue] {
+        var out: [HealthIssue] = []
+        if diskTotal > 0 {
+            let freePct = Double(diskFree) / Double(diskTotal)
+            if freePct < 0.12 || diskFree < 15_000_000_000 {
+                out.append(HealthIssue(title: L("Disk hampir penuh"), detail: L("Tersisa {}", diskFree.bytes), icon: "internaldrive.fill", module: .spaceLens))
+            }
+        }
+        if memTotal > 0, Double(memUsed) / Double(memTotal) > 0.92 {
+            out.append(HealthIssue(title: L("Memori penuh"), detail: L("{} dari {} dipakai", memUsed.bytes, memTotal.bytes), icon: "memorychip.fill", module: .maintenance))
+        }
+        let recent = cpuHistory.suffix(10)
+        if recent.count == 10, recent.reduce(0, +) / 10 > 0.85 {
+            out.append(HealthIssue(title: L("CPU bekerja keras"), detail: L("Rata-rata {}% beberapa detik terakhir", Int(recent.reduce(0, +) * 10)), icon: "cpu.fill", module: .monitor))
+        }
+        if let b = battery, !b.onAC, b.percent <= 15 {
+            out.append(HealthIssue(title: L("Baterai lemah"), detail: L("Tersisa {}%", b.percent), icon: "battery.25", module: .monitor))
+        }
+        return out
+    }
+
+    var health: (label: String, color: Color) {
+        switch issues.count {
+        case 0: (L("Baik"), Theme.lime)
+        case 1: (L("Cukup"), Theme.amber)
+        default: (L("Perlu perhatian"), Theme.coral)
+        }
+    }
+}
+
+
+/// Notifications when the Mac needs attention. Each kind is sent at most once every 6 hours.
+@MainActor
+final class HealthAlerts {
+    static let shared = HealthAlerts()
+    private var lastSent: [String: Date] = [:]
+    private var highCPUSince: Date?
+
+    var enabled: Bool {
+        get { UserDefaults.standard.object(forKey: "healthAlerts") as? Bool ?? true }
+        set { UserDefaults.standard.set(newValue, forKey: "healthAlerts"); if newValue { requestPermission() } }
+    }
+
+    func requestPermission() {
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+    }
+
+    func evaluate(_ m: SystemMonitor) {
+        guard enabled else { return }
+        if m.diskTotal > 0, m.diskFree < 10_000_000_000 || Double(m.diskFree) / Double(m.diskTotal) < 0.08 {
+            send("disk", L("Disk hampir penuh"), L("Tersisa {}. Buka Djie Clean untuk melegakan ruang.", m.diskFree.bytes))
+        }
+        if m.cpu > 0.9 { highCPUSince = highCPUSince ?? Date() } else { highCPUSince = nil }
+        if let s = highCPUSince, Date().timeIntervalSince(s) > 120 {
+            let top = m.topProcs.first.map { L(" Paling berat: {}.", $0.name) } ?? ""
+            send("cpu", L("CPU penuh lebih dari 2 menit"), L("Mac bisa terasa lambat dan panas.{}", top))
+        }
+        if m.memTotal > 0, Double(m.memUsed) / Double(m.memTotal) > 0.95 {
+            send("mem", L("Memori hampir habis"), L("Tutup aplikasi yang tidak dipakai atau jalankan Perawatan › Lega-kan memori."))
+        }
+        if let b = m.battery, !b.onAC, b.percent <= 10 {
+            send("bat", L("Baterai {}%", b.percent), L("Sambungkan pengisi daya."))
+        }
+    }
+
+    private func send(_ key: String, _ title: String, _ body: String) {
+        if let last = lastSent[key], Date().timeIntervalSince(last) < 6 * 3600 { return }
+        lastSent[key] = Date()
+        let c = UNMutableNotificationContent()
+        c.title = title; c.body = body; c.sound = .default
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "djie.\(key).\(Date().timeIntervalSince1970)", content: c, trigger: nil))
+    }
+}
+
+/// Quit / force-quit a process from the "heaviest" lists.
+enum ProcessKiller {
+    static func quit(_ pid: Int32, force: Bool) -> Bool {
+        if let app = NSRunningApplication(processIdentifier: pid) {
+            return force ? app.forceTerminate() : app.terminate()
+        }
+        return kill(pid, force ? SIGKILL : SIGTERM) == 0
+    }
 }

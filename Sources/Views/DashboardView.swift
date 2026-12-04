@@ -19,26 +19,26 @@ enum CareTask: String, CaseIterable, Identifiable, Hashable {
     }
     var title: String {
         switch self {
-        case .junk: "Pembersihan"
-        case .security: "Keamanan"
-        case .trash: "Tempat Sampah"
-        case .apps: "Aplikasi"
-        case .large: "File Kamu"
+        case .junk: L("Pembersihan")
+        case .security: L("Keamanan")
+        case .trash: L("Tempat Sampah")
+        case .apps: L("Aplikasi")
+        case .large: L("File Kamu")
         }
     }
     var scanningTitle: String {
         switch self {
-        case .junk: "Mencari sampah…"
-        case .security: "Memeriksa ancaman…"
-        case .trash: "Mengukur Tempat Sampah…"
-        case .apps: "Memeriksa aplikasi…"
-        case .large: "Mencari file besar…"
+        case .junk: L("Mencari sampah…")
+        case .security: L("Memeriksa ancaman…")
+        case .trash: L("Mengukur Tempat Sampah…")
+        case .apps: L("Memeriksa aplikasi…")
+        case .large: L("Mencari file besar…")
         }
     }
     var runTitle: String {
         switch self {
-        case .junk: "Memindahkan sampah ke Trash"
-        case .trash: "Mengosongkan Tempat Sampah"
+        case .junk: L("Memindahkan sampah ke Trash")
+        case .trash: L("Mengosongkan Tempat Sampah")
         default: ""
         }
     }
@@ -53,11 +53,11 @@ enum CareTask: String, CaseIterable, Identifiable, Hashable {
     }
     var subtitle: String {
         switch self {
-        case .junk: "Cache, log & sisa file sementara"
-        case .security: "App & agen yang tidak resmi"
-        case .trash: "Isi Tempat Sampah"
-        case .apps: "Tanda tangan & sisa aplikasi"
-        case .large: "File besar di folder rumah"
+        case .junk: L("Cache, log & sisa file sementara")
+        case .security: L("App & agen yang tidak resmi")
+        case .trash: L("Isi Tempat Sampah")
+        case .apps: L("Tanda tangan & sisa aplikasi")
+        case .large: L("File besar di folder rumah")
         }
     }
     /// Folders shown ticking by while this card scans.
@@ -66,9 +66,9 @@ enum CareTask: String, CaseIterable, Identifiable, Hashable {
         case .junk: ["~/Library/Caches", "~/Library/Logs", "~/Library/Logs/DiagnosticReports", "~/Library/Saved Application State",
                      "~/Library/Developer/Xcode/DerivedData", "~/.npm/_npx", "~/.cache/pip", "~/.cargo/registry"]
         case .security: ["~/Library/LaunchAgents", "/Library/LaunchAgents", "/Library/LaunchDaemons", "/Library/PrivilegedHelperTools",
-                         "/Applications", "memeriksa tanda tangan kode…"]
+                         "/Applications", L("memeriksa tanda tangan kode…")]
         case .trash: ["~/.Trash"]
-        case .apps: ["/Applications", "~/Applications", "Info.plist", "tanda tangan Developer ID"]
+        case .apps: ["/Applications", "~/Applications", "Info.plist", L("tanda tangan Developer ID")]
         case .large: ["~/Downloads", "~/Desktop", "~/Documents", "~/Movies", "~/Pictures", "~/Music"]
         }
     }
@@ -86,11 +86,11 @@ struct DashboardView: View {
 
     private var headline: String {
         switch state.carePhase {
-        case .idle: "Selamat datang di Djie Clean"
-        case .scanning: "Memindai Mac kamu…"
-        case .results: "Tugas siap dijalankan. Ini temuannya:"
-        case .running: "Menjalankan tugas…"
-        case .done: "Beres! Mac kamu lebih lega."
+        case .idle: L("Selamat datang di Djie Clean")
+        case .scanning: L("Memindai Mac kamu…")
+        case .results: L("Tugas siap dijalankan. Ini temuannya:")
+        case .running: L("Menjalankan tugas…")
+        case .done: L("Beres! Mac kamu lebih lega.")
         }
     }
 
@@ -103,7 +103,7 @@ struct DashboardView: View {
                     .animation(.snappy, value: headline)
                 HStack {
                     if state.carePhase == .results || state.carePhase == .done {
-                        PillButton(title: "Mulai lagi", icon: "chevron.left") {
+                        PillButton(title: L("Mulai lagi"), icon: "chevron.left") {
                             withAnimation(.spring) { state.carePhase = .idle; state.careFinished = [] }
                         }
                         .transition(.move(edge: .leading).combined(with: .opacity))
@@ -127,16 +127,16 @@ struct DashboardView: View {
                 }
             }
         }
-        .confirmationDialog("Jalankan tugas yang dipilih?", isPresented: $confirmRun) {
-            Button("Jalankan") { Task { await state.runCareTasks() } }
+        .confirmationDialog(L("Jalankan tugas yang dipilih?"), isPresented: $confirmRun) {
+            Button(L("Jalankan")) { Task { await state.runCareTasks() } }
         } message: { Text(runSummary) }
     }
 
     private var buttonTitle: String {
         switch state.carePhase {
-        case .results: "Jalankan"
-        case .done: "Pindai"
-        default: "Pindai"
+        case .results: L("Jalankan")
+        case .done: L("Pindai")
+        default: L("Pindai")
         }
     }
 
@@ -281,7 +281,7 @@ private struct CareCard: View {
 
     private var runningBody: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Menjalankan tugas…").font(.system(size: 26, weight: .bold, design: .rounded))
+            Text(L("Menjalankan tugas…")).font(.system(size: 26, weight: .bold, design: .rounded))
             HStack(spacing: 10) {
                 Image(systemName: task.blobIcon)
                     .frame(width: 26, height: 26)
@@ -309,26 +309,26 @@ private struct CareCard: View {
     }
 
     private var value: (String, String) {
-        if phase == .done, let freed = state.careFreed[task] { return (freed.bytes, "berhasil dilegakan") }
+        if phase == .done, let freed = state.careFreed[task] { return (freed.bytes, L("berhasil dilegakan")) }
         switch task {
-        case .junk: return (state.junkTotal.bytes + " sampah", "siap dibersihkan")
+        case .junk: return (state.junkTotal.bytes + " sampah", L("siap dibersihkan"))
         case .security:
             let n = state.suspiciousApps.count + state.startup.filter { $0.sign?.suspicious == true }.count
-            return n == 0 ? ("Aman", "tidak ada yang mencurigakan") : ("\(n) temuan", "app / agen tidak resmi")
+            return n == 0 ? (L("Aman"), L("tidak ada yang mencurigakan")) : ("\(n) temuan", L("app / agen tidak resmi"))
         case .trash:
-            guard let t = state.trash else { return ("Terkunci", "butuh Akses Disk Penuh") }
-            return (t.bytes.bytes, "\(t.count) item di Tempat Sampah")
+            guard let t = state.trash else { return (L("Terkunci"), L("butuh Akses Disk Penuh")) }
+            return (t.bytes.bytes, L("{} item di Tempat Sampah", t.count))
         case .apps:
-            return ("\(state.apps.count) aplikasi", "\(state.suspiciousApps.count) tanda tangannya tidak resmi")
+            return (L("{} aplikasi", state.apps.count), L("{} tanda tangannya tidak resmi", state.suspiciousApps.count))
         case .large:
-            return ("\(state.largeFiles.count) file besar", state.largeFiles.reduce(Int64(0)) { $0 + $1.size }.bytes + " total")
+            return (L("{} file besar", state.largeFiles.count), state.largeFiles.reduce(Int64(0)) { $0 + $1.size }.bytes + " total")
         }
     }
 
     private var status: (String, Color)? {
         guard state.careSelected.contains(task) else { return nil }
-        if phase == .done || (phase == .running && finished) { return (task == .trash ? "Dikosongkan" : "Dibersihkan", Theme.lime) }
-        if phase == .running { return ("menunggu…", .white.opacity(0.6)) }
+        if phase == .done || (phase == .running && finished) { return (task == .trash ? L("Dikosongkan") : L("Dibersihkan"), Theme.lime) }
+        if phase == .running { return (L("menunggu…"), .white.opacity(0.6)) }
         return nil
     }
 
@@ -346,7 +346,7 @@ private struct CareCard: View {
             }
             Spacer(minLength: 6)
             if phase == .results || phase == .done {
-                PillButton(title: "Tinjau") { go(task.module) }
+                PillButton(title: L("Tinjau")) { go(task.module) }
                     .transition(.scale.combined(with: .opacity))
             }
         }
@@ -360,32 +360,38 @@ struct GlossyBlob: View {
     let task: CareTask
     var size: CGFloat
     var lively = false
+    @State private var wobble = false
+    @State private var float = false
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 30)) { tl in
-            let t = tl.date.timeIntervalSinceReferenceDate + Double(task.index) * 1.7
-            let shape = RoundedRectangle(cornerRadius: size * 0.36, style: .continuous)
-            ZStack {
-                shape
-                    .fill(LinearGradient(colors: [task.module.accent, task.module.tint, task.module.gradient[0]],
-                                         startPoint: .topLeading, endPoint: .bottomTrailing))
-                    .overlay(shape.fill(RadialGradient(colors: [.white.opacity(0.6), .clear],
-                                                       center: UnitPoint(x: 0.3, y: 0.18), startRadius: 0, endRadius: size * 0.55)))
-                    .overlay(shape.fill(LinearGradient(colors: [.clear, .black.opacity(0.28)], startPoint: .center, endPoint: .bottom)))
-                    .overlay(shape.strokeBorder(LinearGradient(colors: [.white.opacity(0.7), .white.opacity(0.05)],
-                                                               startPoint: .top, endPoint: .bottom), lineWidth: 1.5))
-                    .shadow(color: task.module.accent.opacity(0.55), radius: size * 0.16, y: size * 0.06)
-                    .rotationEffect(.degrees(5 * sin(t * 0.7)))
-                    .scaleEffect(x: 1 + 0.03 * sin(t * 1.3), y: 1 - 0.03 * sin(t * 1.3))
-                Image(systemName: task.blobIcon)
-                    .font(.system(size: size * 0.38, weight: .bold))
-                    .foregroundStyle(LinearGradient(colors: [.white, .white.opacity(0.75)], startPoint: .top, endPoint: .bottom))
-                    .shadow(color: .black.opacity(0.3), radius: 6, y: 4)
-                    .symbolEffect(.pulse, isActive: lively)
-            }
-            .frame(width: size, height: size)
-            .scaleEffect(lively ? 1 + 0.035 * sin(t * 3.2) : 1)
-            .offset(y: 5 * sin(t * 1.1))
+        let shape = RoundedRectangle(cornerRadius: size * 0.36, style: .continuous)
+        ZStack {
+            shape
+                .fill(LinearGradient(colors: [task.module.accent, task.module.tint, task.module.gradient[0]],
+                                     startPoint: .topLeading, endPoint: .bottomTrailing))
+                .overlay(shape.fill(RadialGradient(colors: [.white.opacity(0.6), .clear],
+                                                   center: UnitPoint(x: 0.3, y: 0.18), startRadius: 0, endRadius: size * 0.55)))
+                .overlay(shape.fill(LinearGradient(colors: [.clear, .black.opacity(0.28)], startPoint: .center, endPoint: .bottom)))
+                .overlay(shape.strokeBorder(LinearGradient(colors: [.white.opacity(0.7), .white.opacity(0.05)],
+                                                           startPoint: .top, endPoint: .bottom), lineWidth: 1.5))
+                .shadow(color: task.module.accent.opacity(0.55), radius: size * 0.16, y: size * 0.06)
+                .rotationEffect(.degrees(wobble ? 5 : -5))
+                .scaleEffect(x: wobble ? 1.03 : 0.98, y: wobble ? 0.97 : 1.02)
+            Image(systemName: task.blobIcon)
+                .font(.system(size: size * 0.38, weight: .bold))
+                .foregroundStyle(LinearGradient(colors: [.white, .white.opacity(0.75)], startPoint: .top, endPoint: .bottom))
+                .shadow(color: .black.opacity(0.3), radius: 6, y: 4)
+                .symbolEffect(.pulse, isActive: lively)
+        }
+        .frame(width: size, height: size)
+        .compositingGroup()
+        .offset(y: float ? -5 : 5)
+        // Only the card that is being scanned moves; idle cards stay still (cheap).
+        .id(lively)
+        .onAppear {
+            guard lively else { return }
+            withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) { wobble = true }
+            withAnimation(.easeInOut(duration: 1.2).repeatForever(autoreverses: true)) { float = true }
         }
     }
 }

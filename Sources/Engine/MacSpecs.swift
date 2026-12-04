@@ -4,7 +4,7 @@ import CoreGraphics
 
 /// Hardware & system specs, read once from `system_profiler` (+ a few sysctl / CoreGraphics values).
 struct MacSpecs: Sendable {
-    var name = "Mac"                 // MacBook Pro
+    var name = L("Mac")                 // MacBook Pro
     var modelID = ""                 // Mac17,2
     var partNumber = ""              // MDE04ID/A
     var screenInches: Double?        // 14.2
@@ -107,7 +107,7 @@ struct MacSpecs: Sendable {
             if let h = p["sppower_battery_health_info"] as? [String: Any] {
                 s.batteryCycles = h["sppower_battery_cycle_count"] as? Int
                 let health = h["sppower_battery_health"] as? String ?? ""
-                s.batteryHealth = ["Good": "Baik", "Fair": "Cukup", "Poor": "Buruk", "Check Battery": "Perlu dicek", "Service Recommended": "Disarankan servis"][health] ?? health
+                s.batteryHealth = ["Good": L("Baik"), "Fair": L("Cukup"), "Poor": L("Buruk"), "Check Battery": L("Perlu dicek"), "Service Recommended": L("Disarankan servis")][health] ?? health
                 s.batteryMax = h["sppower_battery_health_maximum_capacity"] as? String ?? ""
             }
         }
@@ -120,7 +120,7 @@ struct MacSpecs: Sendable {
                 s.diskName = d["device_name"] as? String ?? ""
                 s.diskProtocol = d["protocol"] as? String ?? ""
                 s.diskSMART = d["smart_status"] as? String ?? ""
-                if (d["medium_type"] as? String) == "ssd" { s.diskFS = "SSD · " + s.diskFS }
+                if (d["medium_type"] as? String) == "ssd" { s.diskFS = L("SSD · ") + s.diskFS }
             }
         }
 
@@ -131,9 +131,9 @@ struct MacSpecs: Sendable {
         }
 
         let v = ProcessInfo.processInfo.operatingSystemVersion
-        s.osName = "macOS \(v.majorVersion).\(v.minorVersion)\(v.patchVersion > 0 ? ".\(v.patchVersion)" : "")"
+        s.osName = L("macOS {}.{}{}", v.majorVersion, v.minorVersion, v.patchVersion > 0 ? ".\(v.patchVersion)" : "")
         s.osBuild = sysctlString("kern.osversion")
-        s.kernel = "Darwin " + sysctlString("kern.osrelease")
+        s.kernel = L("Darwin ") + sysctlString("kern.osrelease")
         s.hostname = Host.current().localizedName ?? ""
         s.arch = sysctlString("hw.machine")
         return s

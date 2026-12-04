@@ -7,13 +7,13 @@ struct LargeFile: Identifiable, Hashable, Sendable {
     let lastUsed: Date?
     var kindLabel: String {
         switch url.pathExtension.lowercased() {
-        case "mov", "mp4", "mkv", "avi", "m4v": "Video"
-        case "dmg", "iso", "pkg": "Installer"
-        case "zip", "rar", "7z", "gz", "tar", "xz": "Arsip"
-        case "jpg", "jpeg", "png", "heic", "psd", "tiff": "Gambar"
-        case "mp3", "wav", "aiff", "flac", "m4a": "Audio"
-        case "pdf", "docx", "pptx", "xlsx", "key": "Dokumen"
-        default: "Lainnya"
+        case "mov", "mp4", "mkv", "avi", "m4v": L("Video")
+        case "dmg", "iso", "pkg": L("Installer")
+        case "zip", "rar", "7z", "gz", "tar", "xz": L("Arsip")
+        case "jpg", "jpeg", "png", "heic", "psd", "tiff": L("Gambar")
+        case "mp3", "wav", "aiff", "flac", "m4a": L("Audio")
+        case "pdf", "docx", "pptx", "xlsx", "key": L("Dokumen")
+        default: L("Lainnya")
         }
     }
 }

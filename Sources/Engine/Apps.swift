@@ -1,4 +1,5 @@
 import Foundation
+import CoreServices
 
 struct AppInfo: Identifiable, Hashable, Sendable {
     var id: String { url.path }
@@ -8,6 +9,7 @@ struct AppInfo: Identifiable, Hashable, Sendable {
     let version: String?
     let size: Int64
     let sign: SignStatus
+    var lastUsed: Date? = nil
 }
 
 enum AppScanner {
@@ -30,7 +32,8 @@ enum AppScanner {
                 ?? u.deletingPathExtension().lastPathComponent
             return AppInfo(url: u, name: name, bundleID: b?.bundleIdentifier,
                            version: b?.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
-                           size: FS.size(of: u), sign: SignStatus.of(u))
+                           size: FS.size(of: u), sign: SignStatus.of(u),
+                           lastUsed: MDItemCreateWithURL(nil, u as CFURL).flatMap { MDItemCopyAttribute($0, kMDItemLastUsedDate) as? Date })
         }.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 

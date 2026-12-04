@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 @inline(__always) func fract(_ v: Double) -> Double { v - floor(v) }
@@ -5,32 +6,66 @@ import SwiftUI
 @inline(__always) func hash01(_ i: Int, _ salt: Double = 0) -> Double { fract(sin(Double(i) * 12.9898 + salt * 78.233) * 43758.5453) }
 
 /// Full-window gradient with slowly drifting, blurred colour blobs.
+/// The blobs move with long repeat-forever animations (no per-frame redraw of the blur).
 struct AnimatedBackground: View {
     let module: Module
+    @State private var drift = false
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 30)) { tl in
-            let t = tl.date.timeIntervalSinceReferenceDate
-            GeometryReader { g in
-                let w = g.size.width, h = g.size.height
-                ZStack {
-                    LinearGradient(colors: module.gradient, startPoint: .topLeading, endPoint: .bottomTrailing)
-                    blob(module.accent.opacity(0.55), size: max(w, h) * 0.55,
-                         x: w * (0.72 + 0.14 * sin(t * 0.11)), y: h * (0.22 + 0.10 * cos(t * 0.13)))
-                    blob(module.gradient[0].opacity(0.9), size: max(w, h) * 0.6,
-                         x: w * (0.18 + 0.10 * cos(t * 0.09)), y: h * (0.85 + 0.08 * sin(t * 0.12)))
-                    blob(Color.white.opacity(0.16), size: max(w, h) * 0.35,
-                         x: w * (0.45 + 0.18 * sin(t * 0.07 + 1)), y: h * (0.45 + 0.15 * cos(t * 0.08 + 2)))
-                    LinearGradient(colors: [.clear, Color.black.opacity(0.32)], startPoint: .center, endPoint: .bottom)
-                }
-                .drawingGroup()
+        GeometryReader { g in
+            let w = g.size.width, h = g.size.height, m = max(w, h)
+            ZStack {
+                LinearGradient(colors: module.gradient, startPoint: .topLeading, endPoint: .bottomTrailing)
+                blob(module.accent.opacity(0.5), size: m * 0.55)
+                    .position(x: w * (drift ? 0.84 : 0.62), y: h * (drift ? 0.14 : 0.32))
+                blob(module.gradient[0].opacity(0.9), size: m * 0.6)
+                    .position(x: w * (drift ? 0.10 : 0.28), y: h * (drift ? 0.92 : 0.78))
+                blob(Color.white.opacity(0.14), size: m * 0.35)
+                    .position(x: w * (drift ? 0.30 : 0.60), y: h * (drift ? 0.38 : 0.55))
+                LinearGradient(colors: [.clear, Color.black.opacity(0.32)], startPoint: .center, endPoint: .bottom)
             }
+            .animation(.easeInOut(duration: 3.0), value: module)
         }
         .ignoresSafeArea()
+
     }
 
-    private func blob(_ c: Color, size: CGFloat, x: CGFloat, y: CGFloat) -> some View {
-        Circle().fill(c).frame(width: size, height: size).blur(radius: size * 0.28).position(x: x, y: y)
+    private func blob(_ c: Color, size: CGFloat) -> some View {
+        // Rendered once into a bitmap; the drift animation then only moves it.
+        Circle().fill(c).frame(width: size, height: size)
+            .padding(size * 0.3).blur(radius: size * 0.28).drawingGroup()
+    }
+}
+
+/// Decorative motion only runs while the Djie Clean window is in front and visible,
+/// so the app costs (almost) nothing when you are working in another app.
+@MainActor
+final class Motion: ObservableObject {
+    static let shared = Motion()
+    @Published private(set) var active = true
+    private init() {
+        let nc = NotificationCenter.default
+        let names: [Notification.Name] = [NSApplication.didBecomeActiveNotification, NSApplication.didResignActiveNotification,
+                                          NSWindow.didChangeOcclusionStateNotification, NSWindow.didMiniaturizeNotification,
+                                          NSWindow.didDeminiaturizeNotification]
+        for n in names {
+            nc.addObserver(forName: n, object: nil, queue: .main) { _ in MainActor.assumeIsolated { Motion.shared.update() } }
+        }
+    }
+    func update() {
+        let a = NSApp.isActive && NSApp.windows.contains { $0.isVisible && $0.canBecomeMain && $0.occlusionState.contains(.visible) }
+        if a != active { active = a }
+    }
+}
+
+/// Cached file / app icons (asking NSWorkspace on every frame is slow).
+enum IconCache {
+    private static let cache = NSCache<NSString, NSImage>()
+    static func icon(_ path: String) -> NSImage {
+        if let i = cache.object(forKey: path as NSString) { return i }
+        let i = NSWorkspace.shared.icon(forFile: path)
+        cache.setObject(i, forKey: path as NSString)
+        return i
     }
 }
 
@@ -41,7 +76,7 @@ struct FloatingParticles: View {
     var color: Color = .white
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 30)) { tl in
+        TimelineView(.animation(minimumInterval: 1 / 20)) { tl in
             Canvas { ctx, size in
                 let t = tl.date.timeIntervalSinceReferenceDate * speed
                 for i in 0..<count {

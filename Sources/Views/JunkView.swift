@@ -8,17 +8,20 @@ struct JunkView: View {
         VStack(spacing: 16) {
             if !state.junkScanned || state.junkScanning {
                 Hero(module: .junk,
-                     title: state.junkScanning ? "Mencari sampah…" : "Sampah Sistem",
-                     subtitle: "Cache, log, laporan crash dan sisa build developer yang aman dibuang untuk melegakan ruang.",
+                     title: state.junkScanning ? L("Mencari sampah…") : L("Sampah Sistem"),
+                     subtitle: L("Cache, log, laporan crash dan sisa build developer yang aman dibuang untuk melegakan ruang."),
                      busy: state.junkScanning)
-                RoundActionButton(title: "Pindai", busy: state.junkScanning) { Task { await state.scanJunk() } }
+                RoundActionButton(title: L("Pindai"), busy: state.junkScanning) { Task { await state.scanJunk() } }
             } else if state.junk.isEmpty {
-                Hero(module: .junk, title: "Sudah bersih!", subtitle: "Tidak ada sampah yang ditemukan.")
-                RoundActionButton(title: "Pindai") { Task { await state.scanJunk() } }
+                Hero(module: .junk, title: L("Sudah bersih!"), subtitle: L("Tidak ada sampah yang ditemukan."))
+                RoundActionButton(title: L("Pindai")) { Task { await state.scanJunk() } }
             } else {
-                ModuleHeader(module: .junk, subtitle: "\(state.junkTotal.bytes) sampah ditemukan") {
-                    PillButton(title: "Pindai ulang", icon: "arrow.clockwise") { Task { await state.scanJunk() } }
+                ModuleHeader(module: .junk, subtitle: L("{} sampah ditemukan", state.junkTotal.bytes)) {
+                    PillButton(title: L("Pindai ulang"), icon: "arrow.clockwise") { Task { await state.scanJunk() } }
                 }
+                SelectionBar(total: state.junk.count, selected: state.junkSelection.count, size: state.junkSelectedSize.bytes,
+                             all: { state.junkSelection = Set(state.junk.map(\.id)) }, none: { state.junkSelection = [] },
+                             invert: { state.junkSelection = Set(state.junk.map(\.id)).subtracting(state.junkSelection) })
                 List {
                     ForEach(JunkKind.allCases) { kind in
                         let items = state.junk.filter { $0.kind == kind }
@@ -27,14 +30,14 @@ struct JunkView: View {
                 }
                 .listStyle(.inset)
                 .glassPanel()
-                RoundActionButton(title: "Bersihkan", disabled: state.junkSelection.isEmpty,
+                RoundActionButton(title: L("Bersihkan"), disabled: state.junkSelection.isEmpty,
                                   caption: "\(state.junkSelectedSize.bytes) dipilih") { confirm = true }
             }
         }
-        .confirmationDialog("Pindahkan \(state.junkSelectedSize.bytes) ke Trash?", isPresented: $confirm) {
-            Button("Bersihkan") { Task { await state.cleanJunk() } }
+        .confirmationDialog(L("Pindahkan {} ke Trash?", state.junkSelectedSize.bytes), isPresented: $confirm) {
+            Button(L("Bersihkan")) { Task { await state.cleanJunk() } }
         } message: {
-            Text("Tutup aplikasi yang sedang jalan supaya cache-nya tidak langsung dibuat lagi. File masih bisa dikembalikan dari Trash.")
+            Text(L("Tutup aplikasi yang sedang jalan supaya cache-nya tidak langsung dibuat lagi. File masih bisa dikembalikan dari Trash."))
         }
     }
 
@@ -51,7 +54,7 @@ struct JunkView: View {
                     )) {
                         VStack(alignment: .leading, spacing: 1) {
                             Text(item.name).lineLimit(1)
-                            Text(item.urls.count == 1 ? FS.pretty(item.urls[0]) : "\(item.urls.count) file")
+                            Text(item.urls.count == 1 ? FS.pretty(item.urls[0]) : L("{} file", item.urls.count))
                                 .font(.caption).foregroundStyle(.white.opacity(0.6)).lineLimit(1).truncationMode(.middle)
                         }
                     }
@@ -59,7 +62,7 @@ struct JunkView: View {
                     Spacer()
                     Text(item.size.bytes).monospacedDigit().foregroundStyle(.white.opacity(0.75))
                     Button { FS.reveal(item.urls[0]) } label: { Image(systemName: "magnifyingglass") }
-                        .buttonStyle(.borderless).help("Tampilkan di Finder")
+                        .buttonStyle(.borderless).help(L("Tampilkan di Finder"))
                 }
                 .listRowBackground(Color.clear)
             }

@@ -29,7 +29,14 @@ final class AppState: ObservableObject {
     @Published var trash: (bytes: Int64, count: Int)?
 
     @Published var toast: String?
-    @Published var freedThisSession: Int64 = 0
+    @Published var freedThisSession: Int64 = 0 {
+        didSet {
+            let d = freedThisSession - oldValue
+            if d > 0 { UserDefaults.standard.set(Self.totalFreed + d, forKey: "totalFreed") }
+        }
+    }
+    /// Everything Djie Clean has freed on this Mac, across launches.
+    static var totalFreed: Int64 { Int64(UserDefaults.standard.integer(forKey: "totalFreed")) }
     @Published var showPermissions = false
     @Published var requestedModule: Module?
     @Published var trashEmptying = false
@@ -187,6 +194,36 @@ final class AppState: ObservableObject {
         await refreshStats()
     }
 
+    /// Uninstall several apps at once. Admin-owned leftovers are removed in one go behind
+    /// macOS's own password prompt.
+    func uninstallMany(_ apps: [AppInfo]) async -> (done: Int, failed: [String]) {
+        var items: [CleanItem] = []
+        var admin: [URL] = []
+        for app in apps {
+            let a = app
+            let left = await Task.detached { AppScanner.leftovers(for: a) }.value
+            items.append(CleanItem(name: app.name, urls: [app.url], size: app.size, kind: nil))
+            items += left.filter { !$0.needsAdmin }
+            admin += left.filter(\.needsAdmin).map { $0.urls[0] }
+        }
+        // quit running apps first so their files can move
+        for app in apps { if let b = app.bundleID { NSRunningApplication.runningApplications(withBundleIdentifier: b).forEach { $0.terminate() } } }
+        try? await Task.sleep(for: .milliseconds(800))
+        let list = items
+        let r = await Task.detached { Cleaner.trash(list) }.value
+        if !admin.isEmpty {
+            let q = { (u: URL) in "'" + u.path.replacingOccurrences(of: "'", with: "'\\''") + "'" }
+            let unload = admin.filter { $0.path.hasPrefix("/Library/LaunchDaemons/") }.map { "launchctl bootout system \(q($0)) 2>/dev/null" }
+            let cmd = (unload + ["rm -rf " + admin.map(q).joined(separator: " ")]).joined(separator: "; ")
+            _ = await Task.detached { Shell.run(cmd, admin: true) }.value
+        }
+        report(r)
+        await scanApps()
+        await refreshStats()
+        let failedApps = apps.filter { FS.exists($0.url) }.map(\.name)
+        return (apps.count - failedApps.count, failedApps)
+    }
+
     func emptyTrash() async {
         guard let items = await Task.detached(operation: { TrashBin.items() }).value, !items.isEmpty else { return }
         let before = trash?.bytes ?? 0
@@ -203,7 +240,7 @@ final class AppState: ObservableObject {
             let left = Set((await Task.detached { TrashBin.items() }.value ?? []).map(\.lastPathComponent))
             failures = failures.filter { left.contains($0.name) }
             if let finderError, !failures.isEmpty {
-                failures.append(TrashBin.Failure(name: "Finder", reason: finderError))
+                failures.append(TrashBin.Failure(name: L("Finder"), reason: finderError))
             }
         }
         trashEmptying = false
@@ -212,10 +249,10 @@ final class AppState: ObservableObject {
         freedThisSession += freed
         trashFailures = failures
         if failures.isEmpty {
-            toast = "Tempat Sampah kosong. \(freed.bytes) dilegakan."
+            toast = L("Tempat Sampah kosong. {} dilegakan.", freed.bytes)
             celebrate += 1
         } else {
-            toast = "\(freed.bytes) dilegakan. \(failures.count) item belum bisa dihapus."
+            toast = L("{} dilegakan. {} item belum bisa dihapus.", freed.bytes, failures.count)
         }
     }
 
@@ -231,7 +268,7 @@ final class AppState: ObservableObject {
         else if r.denied && !hasFullDiskAccess { permissionAlert = .fullDisk }
         freedThisSession += r.freed
         toast = r.failed.isEmpty
-            ? "\(r.freed.bytes) dipindahkan ke Trash."
-            : "\(r.freed.bytes) dipindahkan ke Trash. \(r.failed.count) item gagal (butuh izin)."
+            ? L("{} dipindahkan ke Trash.", r.freed.bytes)
+            : L("{} dipindahkan ke Trash. {} item gagal (butuh izin).", r.freed.bytes, r.failed.count)
     }
 }

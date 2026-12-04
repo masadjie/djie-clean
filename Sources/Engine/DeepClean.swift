@@ -10,28 +10,28 @@ enum DeepGroup: String, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .browser: "Cache browser"
-        case .appCaches: "Cache aplikasi sandbox"
-        case .electron: "Cache aplikasi web (Electron)"
-        case .mail: "Lampiran Mail yang diunduh"
-        case .iosBackups: "Backup iPhone / iPad"
-        case .iosUpdates: "File update iOS (.ipsw)"
-        case .xcode: "Sisa Xcode"
-        case .buildDirs: "Folder build lama"
-        case .installers: "Installer di Downloads"
+        case .browser: L("Cache browser")
+        case .appCaches: L("Cache aplikasi sandbox")
+        case .electron: L("Cache aplikasi web (Electron)")
+        case .mail: L("Lampiran Mail yang diunduh")
+        case .iosBackups: L("Backup iPhone / iPad")
+        case .iosUpdates: L("File update iOS (.ipsw)")
+        case .xcode: L("Sisa Xcode")
+        case .buildDirs: L("Folder build lama")
+        case .installers: L("Installer di Downloads")
         }
     }
     var detail: String {
         switch self {
-        case .browser: "Cache halaman & service worker. Tutup browsernya dulu. Login & riwayat tidak dihapus."
-        case .appCaches: "Cache di ~/Library/Containers yang dibuat ulang otomatis."
-        case .electron: "Cache, Code Cache & GPUCache milik Slack, Discord, VS Code, WhatsApp dll."
-        case .mail: "Salinan lampiran yang pernah dibuka di Mail. Email aslinya tetap ada."
-        case .iosBackups: "Backup lama perangkat. Pastikan kamu punya backup terbaru sebelum menghapus."
-        case .iosUpdates: "Firmware yang sudah terpasang dan tidak diperlukan lagi."
-        case .xcode: "Archive build lama, cache Xcode dan device support watchOS."
-        case .buildDirs: "node_modules & target Rust yang tidak disentuh 30+ hari. Bisa dibuat ulang (npm install / cargo build)."
-        case .installers: ".dmg / .pkg yang lebih dari 7 hari di Downloads."
+        case .browser: L("Cache halaman & service worker. Tutup browsernya dulu. Login & riwayat tidak dihapus.")
+        case .appCaches: L("Cache di ~/Library/Containers yang dibuat ulang otomatis.")
+        case .electron: L("Cache, Code Cache & GPUCache milik Slack, Discord, VS Code, WhatsApp dll.")
+        case .mail: L("Salinan lampiran yang pernah dibuka di Mail. Email aslinya tetap ada.")
+        case .iosBackups: L("Backup lama perangkat. Pastikan kamu punya backup terbaru sebelum menghapus.")
+        case .iosUpdates: L("Firmware yang sudah terpasang dan tidak diperlukan lagi.")
+        case .xcode: L("Archive build lama, cache Xcode dan device support watchOS.")
+        case .buildDirs: L("node_modules & target Rust yang tidak disentuh 30+ hari. Bisa dibuat ulang (npm install / cargo build).")
+        case .installers: L(".dmg / .pkg yang lebih dari 7 hari di Downloads.")
         }
     }
     var icon: String {
@@ -79,8 +79,8 @@ enum DeepScanner {
         // Browsers: top-level cache folders
         let browserCaches: [(String, [String])] = [
             ("Safari", ["Library/Caches/com.apple.Safari", "Library/Containers/com.apple.Safari/Data/Library/Caches"]),
-            ("Google Chrome", ["Library/Caches/Google/Chrome"]),
-            ("Microsoft Edge", ["Library/Caches/Microsoft Edge"]),
+            (L("Google Chrome"), ["Library/Caches/Google/Chrome"]),
+            (L("Microsoft Edge"), ["Library/Caches/Microsoft Edge"]),
             ("Brave", ["Library/Caches/BraveSoftware"]),
             ("Firefox", ["Library/Caches/Firefox"]),
             ("Arc", ["Library/Caches/Arc", "Library/Caches/company.thebrowser.Browser"]),
@@ -90,7 +90,7 @@ enum DeepScanner {
 
         // Chromium profiles: web caches inside each profile
         let chromium: [(String, String)] = [
-            ("Chrome", "Application Support/Google/Chrome"), ("Edge", "Application Support/Microsoft Edge"),
+            (L("Chrome"), "Application Support/Google/Chrome"), (L("Edge"), "Application Support/Microsoft Edge"),
             ("Brave", "Application Support/BraveSoftware/Brave-Browser"), ("Arc", "Application Support/Arc/User Data"),
         ]
         let profileCaches = ["Service Worker/CacheStorage", "Service Worker/ScriptCache", "Code Cache", "GPUCache", "DawnCache", "DawnGraphiteCache"]
@@ -107,7 +107,7 @@ enum DeepScanner {
 
         // Electron / Chromium-based apps
         let electronDirs = ["Cache", "Code Cache", "GPUCache", "CachedData", "Service Worker/CacheStorage", "DawnCache", "DawnGraphiteCache", "DawnWebGPUCache"]
-        let skipSupport: Set<String> = ["Google", "Microsoft Edge", "BraveSoftware", "Arc", "MobileSync", "Firefox"]
+        let skipSupport: Set<String> = [L("Google"), L("Microsoft Edge"), L("BraveSoftware"), "Arc", L("MobileSync"), "Firefox"]
         for a in FS.children(lib.appendingPathComponent("Application Support")) where !skipSupport.contains(a.lastPathComponent) {
             add(electronDirs.map { a.appendingPathComponent($0) }, .electron, a.lastPathComponent, min: 5_000_000)
         }
@@ -120,7 +120,7 @@ enum DeepScanner {
             let info = NSDictionary(contentsOf: b.appendingPathComponent("Info.plist"))
             let device = info?["Device Name"] as? String ?? b.lastPathComponent
             let date = (info?["Last Backup Date"] as? Date).map { $0.formatted(date: .abbreviated, time: .omitted) }
-            add([b], .iosBackups, device, safe: false, note: date.map { "Backup terakhir \($0)" })
+            add([b], .iosBackups, device, safe: false, note: date.map { L("Backup terakhir {}", $0) })
         }
 
         // iOS firmware
@@ -166,7 +166,7 @@ enum DeepScanner {
             guard size >= 20_000_000 else { continue }
             let days = Int(Date().timeIntervalSince(modified) / 86_400)
             out.append(DeepItem(name: "\(parent.lastPathComponent) · \(name)", urls: [u], size: size, group: .buildDirs,
-                                safe: false, note: "\(FS.pretty(parent)) · tidak diubah \(days) hari"))
+                                safe: false, note: L("{} · tidak diubah {} hari", FS.pretty(parent), days)))
         }
         return out
     }
@@ -181,7 +181,7 @@ enum DeepScanner {
             let size = FS.size(of: f)
             guard size >= 1_000_000 else { return nil }
             return DeepItem(name: f.lastPathComponent, urls: [f], size: size, group: .installers, safe: false,
-                            note: "Diunduh \(date.formatted(.relative(presentation: .named)))")
+                            note: L("Diunduh {}", date.formatted(.relative(presentation: .named))))
         }
     }
 

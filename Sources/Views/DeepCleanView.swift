@@ -9,20 +9,24 @@ struct DeepCleanView: View {
         VStack(spacing: 16) {
             if !state.deepScanned || state.deepScanning {
                 Hero(module: .deep,
-                     title: state.deepScanning ? "Menyelam lebih dalam…" : "Deep Clean",
-                     subtitle: "Bersih-bersih tingkat lanjut: cache browser & aplikasi, lampiran Mail, backup iPhone lama, sisa Xcode, node_modules lama dan installer yang terlupa.",
+                     title: state.deepScanning ? L("Menyelam lebih dalam…") : L("Deep Clean"),
+                     subtitle: L("Bersih-bersih tingkat lanjut: cache browser & aplikasi, lampiran Mail, backup iPhone lama, sisa Xcode, node_modules lama dan installer yang terlupa."),
                      busy: state.deepScanning)
                 if !state.hasFullDiskAccess {
-                    PillButton(title: "Beri Akses Disk Penuh untuk hasil lengkap", icon: "lock.open") { state.showPermissions = true }
+                    PillButton(title: L("Beri Akses Disk Penuh untuk hasil lengkap"), icon: "lock.open") { state.showPermissions = true }
                 }
-                RoundActionButton(title: "Pindai", busy: state.deepScanning) { Task { await state.scanDeep() } }
+                RoundActionButton(title: L("Pindai"), busy: state.deepScanning) { Task { await state.scanDeep() } }
             } else if state.deep.isEmpty {
-                Hero(module: .deep, title: "Sudah bersih sampai dalam", subtitle: "Tidak ada yang perlu dibersihkan.", done: true)
-                RoundActionButton(title: "Pindai") { Task { await state.scanDeep() } }
+                Hero(module: .deep, title: L("Sudah bersih sampai dalam"), subtitle: L("Tidak ada yang perlu dibersihkan."), done: true)
+                RoundActionButton(title: L("Pindai")) { Task { await state.scanDeep() } }
             } else {
-                ModuleHeader(module: .deep, subtitle: "\(state.deepTotal.bytes) ditemukan di \(groups.count) kategori") {
-                    PillButton(title: "Pindai ulang", icon: "arrow.clockwise") { Task { await state.scanDeep() } }
+                ModuleHeader(module: .deep, subtitle: L("{} ditemukan di {} kategori", state.deepTotal.bytes, groups.count)) {
+                    PillButton(title: L("Pindai ulang"), icon: "arrow.clockwise") { Task { await state.scanDeep() } }
                 }
+                SelectionBar(total: state.deep.count, selected: state.deepSelection.count, size: state.deepSelectedSize.bytes,
+                             all: { state.deepSelection = Set(state.deep.map(\.id)) }, none: { state.deepSelection = [] },
+                             invert: { state.deepSelection = Set(state.deep.map(\.id)).subtracting(state.deepSelection) },
+                             quick: [(L("Yang aman saja"), { state.deepSelection = Set(state.deep.filter(\.safe).map(\.id)) })])
                 ScrollView {
                     VStack(spacing: 10) {
                         ForEach(Array(groups.enumerated()), id: \.element) { i, g in
@@ -37,14 +41,14 @@ struct DeepCleanView: View {
                     }
                     .padding(.bottom, 4)
                 }
-                RoundActionButton(title: "Bersihkan", disabled: state.deepSelection.isEmpty,
-                                  caption: "\(state.deepSelection.count) item · \(state.deepSelectedSize.bytes)") { confirm = true }
+                RoundActionButton(title: L("Bersihkan"), disabled: state.deepSelection.isEmpty,
+                                  caption: L("{} item · {}", state.deepSelection.count, state.deepSelectedSize.bytes)) { confirm = true }
             }
         }
-        .confirmationDialog("Pindahkan \(state.deepSelectedSize.bytes) ke Trash?", isPresented: $confirm) {
-            Button("Bersihkan") { Task { await state.cleanDeep() } }
+        .confirmationDialog(L("Pindahkan {} ke Trash?", state.deepSelectedSize.bytes), isPresented: $confirm) {
+            Button(L("Bersihkan")) { Task { await state.cleanDeep() } }
         } message: {
-            Text("\(state.deepSelection.count) item dipindahkan ke Trash dan masih bisa dikembalikan. Tutup browser & aplikasi terkait dulu supaya cache-nya tidak langsung dibuat lagi.")
+            Text(L("{} item dipindahkan ke Trash dan masih bisa dikembalikan. Tutup browser & aplikasi terkait dulu supaya cache-nya tidak langsung dibuat lagi.", state.deepSelection.count))
         }
     }
 
@@ -87,7 +91,7 @@ private struct GroupCard: View {
                     HStack(spacing: 6) {
                         Text(group.title).font(.system(size: 14, weight: .semibold))
                         if items.contains(where: { !$0.safe }) {
-                            Text("Tinjau dulu").font(.system(size: 9, weight: .bold))
+                            Text(L("Tinjau dulu")).font(.system(size: 9, weight: .bold))
                                 .padding(.horizontal, 6).padding(.vertical, 2)
                                 .background(Theme.amber.opacity(0.3), in: Capsule())
                         }
@@ -97,7 +101,7 @@ private struct GroupCard: View {
                 Spacer(minLength: 8)
                 VStack(alignment: .trailing, spacing: 1) {
                     Text(total.bytes).font(.system(size: 15, weight: .bold, design: .rounded)).monospacedDigit()
-                    Text("\(items.count) item").font(.caption2).foregroundStyle(.white.opacity(0.6))
+                    Text(L("{} item", items.count)).font(.caption2).foregroundStyle(.white.opacity(0.6))
                 }
                 Image(systemName: "chevron.down")
                     .font(.system(size: 11, weight: .bold)).foregroundStyle(.white.opacity(0.6))
@@ -140,7 +144,7 @@ private struct ItemRow: View {
             Spacer()
             Text(item.size.bytes).font(.callout).monospacedDigit().foregroundStyle(.white.opacity(0.8))
             Button { FS.reveal(item.urls[0]) } label: { Image(systemName: "magnifyingglass") }
-                .buttonStyle(.borderless).help("Tampilkan di Finder")
+                .buttonStyle(.borderless).help(L("Tampilkan di Finder"))
         }
         .padding(.horizontal, 16).padding(.vertical, 8)
         .padding(.leading, 30)

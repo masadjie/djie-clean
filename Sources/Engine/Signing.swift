@@ -11,10 +11,10 @@ enum SignStatus: Hashable, Sendable {
 
     var label: String {
         switch self {
-        case .developer(let t): "Developer ID · \(t)"
-        case .apple: "Apple"
-        case .adhoc: "Ad-hoc (tidak resmi)"
-        case .unsigned: "Tidak ditandatangani"
+        case .developer(let t): L("Developer ID · {}", t)
+        case .apple: L("Apple")
+        case .adhoc: L("Ad-hoc (tidak resmi)")
+        case .unsigned: L("Tidak ditandatangani")
         }
     }
     var suspicious: Bool { self == .adhoc || self == .unsigned }

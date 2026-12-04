@@ -24,9 +24,14 @@ struct ContentView: View {
                         case .malware: MalwareView()
                         case .maintenance: MaintenanceView()
                         case .network: NetworkView()
+                        case .speedtest: SpeedTestView()
                         case .wifi: WiFiView()
                         case .about: AboutView()
                         case .donate: DonateView()
+                        case .privacy: PrivacyView()
+                        case .updater: UpdaterView()
+                        case .similarPhotos: SimilarPhotosView()
+                        case .shredder: ShredderView()
                         case .large: LargeFilesView()
                         case .uninstaller: UninstallerView()
                         case .startup: StartupView()
@@ -56,10 +61,10 @@ struct ContentView: View {
         }
         .onAppear { if let m = state.requestedModule { selection = m; state.requestedModule = nil } }
         .alert(item: $state.permissionAlert) { kind in
-            Alert(title: Text("Izin \(kind.title) belum diberikan"),
-                  message: Text(kind.why + " Buka Pengaturan, nyalakan Djie Clean, lalu coba lagi."),
-                  primaryButton: .default(Text("Buka Pengaturan")) { Permissions.open(kind) },
-                  secondaryButton: .cancel(Text("Nanti")))
+            Alert(title: Text(L("Izin {} belum diberikan", kind.title)),
+                  message: Text(kind.why + L(" Buka Pengaturan, nyalakan Djie Clean, lalu coba lagi.")),
+                  primaryButton: .default(Text(L("Buka Pengaturan"))) { Permissions.open(kind) },
+                  secondaryButton: .cancel(Text(L("Nanti"))))
         }
     }
 }
@@ -82,8 +87,8 @@ private struct Sidebar: View {
             HStack(spacing: 10) {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 34, height: 34)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Djie Clean").font(.system(size: 15, weight: .bold, design: .rounded))
-                    Text("Perawatan Mac").font(.system(size: 10)).foregroundStyle(.white.opacity(0.55))
+                    Text(L("Djie Clean")).font(.system(size: 15, weight: .bold, design: .rounded))
+                    Text(L("Perawatan Mac")).font(.system(size: 10)).foregroundStyle(.white.opacity(0.55))
                 }
             }
             .padding(.leading, 18).padding(.top, 44).padding(.bottom, 16)
@@ -110,7 +115,7 @@ private struct Sidebar: View {
                 HStack(spacing: 8) {
                     Image(systemName: "leaf.fill").foregroundStyle(Theme.lime)
                     VStack(alignment: .leading, spacing: 0) {
-                        Text("Dilegakan sesi ini").font(.system(size: 10)).foregroundStyle(.white.opacity(0.6))
+                        Text(L("Dilegakan sesi ini")).font(.system(size: 10)).foregroundStyle(.white.opacity(0.6))
                         Text(state.freedThisSession.bytes).font(.system(size: 13, weight: .bold, design: .rounded))
                             .contentTransition(.numericText())
                     }
@@ -123,7 +128,7 @@ private struct Sidebar: View {
                     Image(systemName: state.hasFullDiskAccess ? "checkmark.shield.fill" : "exclamationmark.shield.fill")
                         .font(.system(size: 14))
                         .foregroundStyle(state.hasFullDiskAccess ? Theme.lime : Theme.amber)
-                    Text(state.hasFullDiskAccess ? "Izin lengkap" : "Izin belum lengkap")
+                    Text(state.hasFullDiskAccess ? L("Izin lengkap") : L("Izin belum lengkap"))
                         .font(.system(size: 12, weight: .medium))
                     Spacer()
                     if !state.hasFullDiskAccess { Circle().fill(Theme.coral).frame(width: 8, height: 8) }
@@ -184,10 +189,10 @@ struct FullDiskBanner: View {
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: "lock.shield.fill").foregroundStyle(Theme.amber)
-            Text("Beri Djie Clean **Full Disk Access** supaya bisa memindai semua folder (termasuk Trash).")
+            Text(LocalizedStringKey(L("Beri Djie Clean **Full Disk Access** supaya bisa memindai semua folder (termasuk Trash).")))
                 .font(.callout)
             Spacer()
-            PillButton(title: "Beri izin", icon: "lock.open") { state.showPermissions = true }
+            PillButton(title: L("Beri izin"), icon: "lock.open") { state.showPermissions = true }
         }
         .padding(.horizontal, 24).padding(.top, 34).padding(.bottom, 10)
         .background(Color.black.opacity(0.25))

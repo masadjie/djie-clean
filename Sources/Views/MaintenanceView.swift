@@ -24,7 +24,7 @@ enum Shell {
         return Result(ok: p.terminationStatus == 0, output: text)
     }
 
-    static func exists(_ tool: String) -> Bool { run("command -v \(tool)").ok }
+    static func exists(_ tool: String) -> Bool { run(L("command -v {}", tool)).ok }
 }
 
 struct MaintTask: Identifiable, Hashable {
@@ -45,27 +45,27 @@ final class MaintenanceModel: ObservableObject {
     enum Status: Equatable { case idle, running, ok(String), failed(String) }
 
     let all: [MaintTask] = [
-        MaintTask(id: "dns", title: "Bersihkan cache DNS", detail: "Atasi situs yang tidak bisa dibuka atau alamat lama yang masih nyangkut.",
+        MaintTask(id: "dns", title: L("Bersihkan cache DNS"), detail: L("Atasi situs yang tidak bisa dibuka atau alamat lama yang masih nyangkut."),
                   icon: "network", command: "dscacheutil -flushcache; killall -HUP mDNSResponder", admin: true),
-        MaintTask(id: "ram", title: "Lega-kan memori (RAM)", detail: "Membuang cache memori yang tidak aktif supaya app berat lebih lancar.",
+        MaintTask(id: "ram", title: L("Lega-kan memori (RAM)"), detail: L("Membuang cache memori yang tidak aktif supaya app berat lebih lancar."),
                   icon: "memorychip", command: "purge", admin: true),
-        MaintTask(id: "ls", title: "Perbaiki menu \"Buka Dengan\"", detail: "Membangun ulang database Launch Services (ikon & app ganda di Buka Dengan).",
+        MaintTask(id: "ls", title: L("Perbaiki menu \"Buka Dengan\""), detail: L("Membangun ulang database Launch Services (ikon & app ganda di Buka Dengan)."),
                   icon: "list.bullet.rectangle", command: "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -r -domain local -domain system -domain user"),
-        MaintTask(id: "ql", title: "Reset cache Quick Look", detail: "Pratinjau file (spasi) yang rusak atau lambat.",
+        MaintTask(id: "ql", title: L("Reset cache Quick Look"), detail: L("Pratinjau file (spasi) yang rusak atau lambat."),
                   icon: "eye", command: "qlmanage -r && qlmanage -r cache"),
-        MaintTask(id: "font", title: "Bersihkan cache font", detail: "Font yang tampil aneh atau dobel.",
+        MaintTask(id: "font", title: L("Bersihkan cache font"), detail: L("Font yang tampil aneh atau dobel."),
                   icon: "textformat", command: "atsutil databases -removeUser", defaultOn: false),
-        MaintTask(id: "spot", title: "Indeks ulang Spotlight", detail: "Pencarian Spotlight tidak menemukan file. Indeks dibangun ulang di latar (bisa makan waktu).",
+        MaintTask(id: "spot", title: L("Indeks ulang Spotlight"), detail: L("Pencarian Spotlight tidak menemukan file. Indeks dibangun ulang di latar (bisa makan waktu)."),
                   icon: "magnifyingglass", command: "mdutil -E /", admin: true, defaultOn: false),
-        MaintTask(id: "tm", title: "Hapus snapshot lokal Time Machine", detail: "Snapshot lokal bisa menahan puluhan GB ruang \"purgeable\".",
+        MaintTask(id: "tm", title: L("Hapus snapshot lokal Time Machine"), detail: L("Snapshot lokal bisa menahan puluhan GB ruang \"purgeable\"."),
                   icon: "clock.arrow.circlepath", command: "tmutil thinlocalsnapshots / 999999999999 4", admin: true, defaultOn: false),
-        MaintTask(id: "brew", title: "Bersihkan Homebrew", detail: "Hapus versi lama paket & unduhan (brew cleanup + autoremove).",
+        MaintTask(id: "brew", title: L("Bersihkan Homebrew"), detail: L("Hapus versi lama paket & unduhan (brew cleanup + autoremove)."),
                   icon: "mug", command: "brew cleanup -s --prune=all && brew autoremove", requires: "brew"),
-        MaintTask(id: "npm", title: "Bersihkan cache npm", detail: "Cache paket npm yang bisa diunduh ulang.",
+        MaintTask(id: "npm", title: L("Bersihkan cache npm"), detail: L("Cache paket npm yang bisa diunduh ulang."),
                   icon: "shippingbox", command: "npm cache clean --force", requires: "npm"),
-        MaintTask(id: "sim", title: "Hapus simulator iOS yang tak terpakai", detail: "Simulator untuk versi iOS yang sudah tidak terpasang.",
+        MaintTask(id: "sim", title: L("Hapus simulator iOS yang tak terpakai"), detail: L("Simulator untuk versi iOS yang sudah tidak terpasang."),
                   icon: "iphone", command: "xcrun simctl delete unavailable", requires: "xcrun"),
-        MaintTask(id: "docker", title: "Bersihkan Docker / OrbStack", detail: "Container yang berhenti, image menggantung & build cache (docker system prune).",
+        MaintTask(id: "docker", title: L("Bersihkan Docker / OrbStack"), detail: L("Container yang berhenti, image menggantung & build cache (docker system prune)."),
                   icon: "shippingbox.and.arrow.backward", command: "docker system prune -f", requires: "docker", defaultOn: false),
     ]
 
@@ -117,9 +117,9 @@ struct MaintenanceView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ModuleHeader(module: .maintenance, subtitle: "Skrip perawatan untuk Mac yang terasa lambat atau aneh") {
+            ModuleHeader(module: .maintenance, subtitle: L("Skrip perawatan untuk Mac yang terasa lambat atau aneh")) {
                 if let s = m.snapshots, s > 0 {
-                    Label("\(s) snapshot Time Machine lokal", systemImage: "clock.arrow.circlepath").font(.caption).foregroundStyle(Theme.amber)
+                    Label(L("{} snapshot Time Machine lokal", s), systemImage: "clock.arrow.circlepath").font(.caption).foregroundStyle(Theme.amber)
                 }
             }
             ScrollView {
@@ -130,17 +130,17 @@ struct MaintenanceView: View {
             }
             HStack {
                 Spacer()
-                RoundActionButton(title: "Jalankan", busy: m.running, disabled: m.selected.isEmpty,
-                                  caption: "\(m.selected.count) tugas dipilih") { confirm = true }
+                RoundActionButton(title: L("Jalankan"), busy: m.running, disabled: m.selected.isEmpty,
+                                  caption: L("{} tugas dipilih", m.selected.count)) { confirm = true }
                 Spacer()
             }
         }
         .task { await m.load() }
-        .confirmationDialog("Jalankan \(m.selected.count) tugas perawatan?", isPresented: $confirm) {
-            Button("Jalankan") { Task { await m.runSelected(); state.toast = "Perawatan selesai."; state.celebrate += 1 } }
+        .confirmationDialog(L("Jalankan {} tugas perawatan?", m.selected.count), isPresented: $confirm) {
+            Button(L("Jalankan")) { Task { await m.runSelected(); state.toast = L("Perawatan selesai."); state.celebrate += 1 } }
         } message: {
             let admin = m.available.filter { m.selected.contains($0.id) && $0.admin }
-            Text(admin.isEmpty ? "Tugas berjalan di latar." : "\(admin.count) tugas butuh hak admin — macOS akan menampilkan kotak password miliknya sendiri, sekali saja.")
+            Text(admin.isEmpty ? L("Tugas berjalan di latar.") : L("{} tugas butuh hak admin — macOS akan menampilkan kotak password miliknya sendiri, sekali saja.", admin.count))
         }
     }
 

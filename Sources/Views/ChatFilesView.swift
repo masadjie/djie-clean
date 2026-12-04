@@ -38,40 +38,41 @@ struct ChatFilesView: View {
     @EnvironmentObject var state: AppState
     @ObservedObject var m = ChatFilesModel.shared
     @State private var confirm = false
+    @State private var range = RangeSelection()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ModuleHeader(module: .chatFiles, subtitle: "Foto, video, voice note & dokumen dari aplikasi chat") {
+            ModuleHeader(module: .chatFiles, subtitle: L("Foto, video, voice note & dokumen dari aplikasi chat")) {
                 if m.files[m.app] != nil {
-                    PillButton(title: "Pindai ulang", icon: "arrow.clockwise") { Task { await m.scan(m.app) } }
+                    PillButton(title: L("Pindai ulang"), icon: "arrow.clockwise") { Task { await m.scan(m.app) } }
                 }
             }
             appChips
             if !state.hasFullDiskAccess {
-                Label("Butuh Akses Disk Penuh untuk membaca media WhatsApp & Pesan.", systemImage: "lock.fill")
+                Label(L("Butuh Akses Disk Penuh untuk membaca media WhatsApp & Pesan."), systemImage: "lock.fill")
                     .font(.callout).foregroundStyle(Theme.amber)
             }
             if m.scanning.contains(m.app) {
-                Hero(module: .chatFiles, title: "Membaca \(m.app.name)…", subtitle: "Mengumpulkan media per chat.", busy: true)
+                Hero(module: .chatFiles, title: L("Membaca {}…", m.app.name), subtitle: L("Mengumpulkan media per chat."), busy: true)
             } else if let all = m.files[m.app] {
                 if all.isEmpty {
-                    Hero(module: .chatFiles, title: "Tidak ada media", subtitle: "\(m.app.name) belum menyimpan file di Mac ini.", done: true)
+                    Hero(module: .chatFiles, title: L("Tidak ada media"), subtitle: L("{} belum menyimpan file di Mac ini.", m.app.name), done: true)
                 } else {
                     content(all)
                 }
             } else {
-                Hero(module: .chatFiles, title: "Lampiran \(m.app.name)",
-                     subtitle: "Lihat semua media yang tersimpan per chat, lalu buang yang sudah tidak perlu. Chat-nya sendiri tidak dihapus.")
-                HStack { Spacer(); RoundActionButton(title: "Pindai") { Task { await m.scan(m.app) } }; Spacer() }
+                Hero(module: .chatFiles, title: L("Lampiran {}", m.app.name),
+                     subtitle: L("Lihat semua media yang tersimpan per chat, lalu buang yang sudah tidak perlu. Chat-nya sendiri tidak dihapus."))
+                HStack { Spacer(); RoundActionButton(title: L("Pindai")) { Task { await m.scan(m.app) } }; Spacer() }
             }
         }
         .onAppear { if !m.installedApps.contains(m.app), let f = m.installedApps.first { m.app = f } }
-        .confirmationDialog("Pindahkan \(m.selection.count) file ke Trash?", isPresented: $confirm) {
-            Button("Pindahkan ke Trash", role: .destructive) {
+        .confirmationDialog(L("Pindahkan {} file ke Trash?", m.selection.count), isPresented: $confirm) {
+            Button(L("Pindahkan ke Trash"), role: .destructive) {
                 let items = m.selectedFiles.map { CleanItem(name: $0.url.lastPathComponent, urls: [$0.url], size: $0.size, kind: nil) }
                 Task {
                     let r = await Task.detached { Cleaner.trash(items) }.value
-                    state.toast = "\(r.freed.bytes) dipindahkan ke Trash."
+                    state.toast = L("{} dipindahkan ke Trash.", r.freed.bytes)
                     if r.failed.isEmpty { state.celebrate += 1 }
                     state.freedThisSession += r.freed
                     m.selection = []
@@ -79,7 +80,7 @@ struct ChatFilesView: View {
                 }
             }
         } message: {
-            Text("Tutup \(m.app.name) dulu. File akan hilang dari chat (muncul sebagai media tidak tersedia), tapi pesannya tetap ada. Masih bisa dikembalikan dari Trash.")
+            Text(L("Tutup {} dulu. File akan hilang dari chat (muncul sebagai media tidak tersedia), tapi pesannya tetap ada. Masih bisa dikembalikan dari Trash.", m.app.name))
         }
     }
 
@@ -92,7 +93,7 @@ struct ChatFilesView: View {
                 } label: {
                     HStack(spacing: 6) {
                         if let u = NSWorkspace.shared.urlForApplication(withBundleIdentifier: a.bundleID) {
-                            Image(nsImage: NSWorkspace.shared.icon(forFile: u.path)).resizable().frame(width: 18, height: 18)
+                            Image(nsImage: IconCache.icon(u.path)).resizable().frame(width: 18, height: 18)
                         }
                         Text(a.name).font(.system(size: 12, weight: .semibold))
                         if let f = m.files[a] {
@@ -105,7 +106,7 @@ struct ChatFilesView: View {
                 }
                 .buttonStyle(PressableStyle())
             }
-            if m.installedApps.isEmpty { Text("Belum ada aplikasi chat yang dikenali.").foregroundStyle(.white.opacity(0.7)) }
+            if m.installedApps.isEmpty { Text(L("Belum ada aplikasi chat yang dikenali.")).foregroundStyle(.white.opacity(0.7)) }
         }
     }
 
@@ -115,14 +116,14 @@ struct ChatFilesView: View {
             // Chats
             if m.app.groupsByChat {
                 List(selection: Binding(get: { m.chat }, set: { m.chat = $0; m.selection = [] })) {
-                    HStack { Text("Semua chat").fontWeight(.semibold); Spacer(); Text(all.reduce(Int64(0)) { $0 + $1.size }.bytes).foregroundStyle(.white.opacity(0.6)) }
+                    HStack { Text(L("Semua chat")).fontWeight(.semibold); Spacer(); Text(all.reduce(Int64(0)) { $0 + $1.size }.bytes).foregroundStyle(.white.opacity(0.6)) }
                         .tag(String?.none)
                     ForEach(m.chats, id: \.name) { c in
                         HStack {
                             Image(systemName: c.name.hasPrefix("Grup") ? "person.3.fill" : "person.crop.circle.fill").foregroundStyle(Module.chatFiles.accent)
                             VStack(alignment: .leading, spacing: 0) {
                                 Text(c.name).lineLimit(1)
-                                Text("\(c.count) file").font(.caption2).foregroundStyle(.white.opacity(0.55))
+                                Text(L("{} file", c.count)).font(.caption2).foregroundStyle(.white.opacity(0.55))
                             }
                             Spacer()
                             Text(c.size.bytes).font(.callout).monospacedDigit().foregroundStyle(.white.opacity(0.75))
@@ -137,40 +138,40 @@ struct ChatFilesView: View {
             VStack(spacing: 10) {
                 HStack(spacing: 8) {
                     Picker("", selection: $m.type) {
-                        Text("Semua").tag(MediaType?.none)
+                        Text(L("Semua")).tag(MediaType?.none)
                         ForEach(MediaType.allCases) { t in Label(t.title, systemImage: t.icon).tag(MediaType?.some(t)) }
                     }
                     .pickerStyle(.segmented).labelsHidden()
                     Picker("", selection: $m.olderThanDays) {
-                        Text("Semua umur").tag(0); Text("> 30 hari").tag(30); Text("> 90 hari").tag(90); Text("> 1 tahun").tag(365)
+                        Text(L("Semua umur")).tag(0); Text(L("> 30 hari")).tag(30); Text(L("> 90 hari")).tag(90); Text(L("> 1 tahun")).tag(365)
                     }
                     .labelsHidden().frame(width: 120)
                 }
                 let rows = m.current
-                HStack {
-                    Text("\(rows.count) file · \(rows.reduce(Int64(0)) { $0 + $1.size }.bytes)").font(.caption).foregroundStyle(.white.opacity(0.7))
-                    Spacer()
-                    Button(m.selection.isEmpty ? "Pilih semua yang tampil" : "Batal pilih") {
-                        withAnimation { m.selection = m.selection.isEmpty ? Set(rows.map(\.id)) : [] }
-                    }
-                    .buttonStyle(.borderless).font(.caption)
-                }
+                SelectionBar(total: rows.count, selected: rows.filter { m.selection.contains($0.id) }.count,
+                             size: m.selectedFiles.reduce(Int64(0)) { $0 + $1.size }.bytes,
+                             all: { m.selection.formUnion(rows.map(\.id)) }, none: { m.selection.subtract(rows.map(\.id)) },
+                             invert: { m.selection = m.selection.symmetricDifference(Set(rows.map(\.id))) },
+                             quick: [(L("Video saja"), { m.selection.formUnion(rows.filter { $0.type == .video }.map(\.id)) }),
+                                     (L("> 1 tahun"), { let c = Date().addingTimeInterval(-365 * 86_400); m.selection.formUnion(rows.filter { $0.date < c }.map(\.id)) })])
                 ScrollView {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 116), spacing: 10)], spacing: 10) {
-                        ForEach(rows.prefix(1500)) { f in FileTile(file: f, selected: m.selection.contains(f.id)) {
-                            if m.selection.contains(f.id) { m.selection.remove(f.id) } else { m.selection.insert(f.id) }
+                        let shown = Array(rows.prefix(1500))
+                        let ids = shown.map(\.id)
+                        ForEach(Array(shown.enumerated()), id: \.element.id) { i, f in FileTile(file: f, selected: m.selection.contains(f.id)) {
+                            range.click(i, ids: ids, selection: &m.selection)
                         } }
                     }
                     .padding(10)
                 }
                 .glassPanel()
-                if rows.count > 1500 { Text("Menampilkan 1.500 file terbaru. Pakai filter untuk mempersempit.").font(.caption2).foregroundStyle(.white.opacity(0.6)) }
+                if rows.count > 1500 { Text(L("Menampilkan 1.500 file terbaru. Pakai filter untuk mempersempit.")).font(.caption2).foregroundStyle(.white.opacity(0.6)) }
             }
         }
         HStack {
             Spacer()
-            RoundActionButton(title: "Hapus", disabled: m.selection.isEmpty,
-                              caption: "\(m.selection.count) dipilih · \(m.selectedFiles.reduce(Int64(0)) { $0 + $1.size }.bytes)") { confirm = true }
+            RoundActionButton(title: L("Hapus"), disabled: m.selection.isEmpty,
+                              caption: L("{} dipilih · {}", m.selection.count, m.selectedFiles.reduce(Int64(0)) { $0 + $1.size }.bytes)) { confirm = true }
             Spacer()
         }
     }
@@ -209,10 +210,10 @@ private struct FileTile: View {
         .onTapGesture(count: 2) { NSWorkspace.shared.open(file.url) }
         .onTapGesture(perform: toggle)
         .contextMenu {
-            Button("Buka") { NSWorkspace.shared.open(file.url) }
-            Button("Tampilkan di Finder") { FS.reveal(file.url) }
+            Button(L("Buka")) { NSWorkspace.shared.open(file.url) }
+            Button(L("Tampilkan di Finder")) { FS.reveal(file.url) }
         }
-        .help("\(file.chat) · klik dua kali untuk membuka")
+        .help(L("{} · klik dua kali untuk membuka", file.chat))
         .task(id: file.id) {
             guard file.type != .audio else { return }
             let req = QLThumbnailGenerator.Request(fileAt: file.url, size: CGSize(width: 116, height: 96), scale: 2, representationTypes: .thumbnail)

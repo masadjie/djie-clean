@@ -6,22 +6,22 @@ enum JunkKind: String, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .userCache: "Cache aplikasi"
-        case .logs: "Log aplikasi"
-        case .crashReports: "Laporan crash"
-        case .savedState: "Status jendela tersimpan"
-        case .xcode: "Sampah Xcode"
-        case .devCache: "Cache developer"
+        case .userCache: L("Cache aplikasi")
+        case .logs: L("Log aplikasi")
+        case .crashReports: L("Laporan crash")
+        case .savedState: L("Status jendela tersimpan")
+        case .xcode: L("Sampah Xcode")
+        case .devCache: L("Cache developer")
         }
     }
     var detail: String {
         switch self {
-        case .userCache: "File sementara yang dibuat ulang otomatis oleh tiap aplikasi."
-        case .logs: "Catatan aktivitas aplikasi yang sudah tidak diperlukan."
-        case .crashReports: "Laporan crash lama di ~/Library/Logs/DiagnosticReports."
-        case .savedState: "Posisi jendela lama dari aplikasi yang ditutup."
-        case .xcode: "DerivedData, device support dan cache simulator."
-        case .devCache: "Cache npm, pip, cargo, gradle dan bun."
+        case .userCache: L("File sementara yang dibuat ulang otomatis oleh tiap aplikasi.")
+        case .logs: L("Catatan aktivitas aplikasi yang sudah tidak diperlukan.")
+        case .crashReports: L("Laporan crash lama di ~/Library/Logs/DiagnosticReports.")
+        case .savedState: L("Posisi jendela lama dari aplikasi yang ditutup.")
+        case .xcode: L("DerivedData, device support dan cache simulator.")
+        case .devCache: L("Cache npm, pip, cargo, gradle dan bun.")
         }
     }
     var icon: String {
@@ -70,24 +70,24 @@ enum JunkScanner {
         let reports = FS.children(lib.appendingPathComponent("Logs/DiagnosticReports"))
         if !reports.isEmpty {
             let s = reports.reduce(Int64(0)) { $0 + FS.size(of: $1) }
-            if s > 0 { out.append(CleanItem(name: "\(reports.count) laporan crash", urls: reports, size: s, kind: .crashReports)) }
+            if s > 0 { out.append(CleanItem(name: L("{} laporan crash", reports.count), urls: reports, size: s, kind: .crashReports)) }
         }
 
         for s in FS.children(lib.appendingPathComponent("Saved Application State")) { add(s, .savedState) }
 
         let dev = lib.appendingPathComponent("Developer")
         for d in FS.children(dev.appendingPathComponent("Xcode/DerivedData")) {
-            add(d, .xcode, name: "DerivedData · " + d.lastPathComponent.components(separatedBy: "-").first!)
+            add(d, .xcode, name: L("DerivedData · ") + d.lastPathComponent.components(separatedBy: "-").first!)
         }
         for d in FS.children(dev.appendingPathComponent("Xcode/iOS DeviceSupport")) {
-            add(d, .xcode, name: "iOS DeviceSupport · " + d.lastPathComponent)
+            add(d, .xcode, name: L("iOS DeviceSupport · ") + d.lastPathComponent)
         }
         add(dev.appendingPathComponent("CoreSimulator/Caches"), .xcode, name: "Cache simulator")
 
         let h = FS.home
         let devCaches: [(String, String)] = [
-            (".npm/_cacache", "npm"), (".npm/_npx", "npx"), (".npm/_logs", "log npm"),(".cache/pip", "pip"), (".cargo/registry/cache", "Cargo"),
-            (".gradle/caches", "Gradle"), (".bun/install/cache", "Bun"), (".cache/yarn", "Yarn"),
+            (".npm/_cacache", "npm"), (".npm/_npx", "npx"), (".npm/_logs", L("log npm")),(".cache/pip", "pip"), (".cargo/registry/cache", L("Cargo")),
+            (".gradle/caches", L("Gradle")), (".bun/install/cache", L("Bun")), (".cache/yarn", L("Yarn")),
         ]
         for (p, n) in devCaches { add(h.appendingPathComponent(p), .devCache, name: "Cache " + n) }
 

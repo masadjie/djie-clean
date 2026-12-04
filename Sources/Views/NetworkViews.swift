@@ -33,24 +33,24 @@ struct NetworkView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ModuleHeader(module: .network, subtitle: "Siapa saja yang terhubung ke jaringanmu") {
-                if m.scanned { PillButton(title: "Pindai ulang", icon: "arrow.clockwise") { Task { await m.scan() } } }
+            ModuleHeader(module: .network, subtitle: L("Siapa saja yang terhubung ke jaringanmu")) {
+                if m.scanned { PillButton(title: L("Pindai ulang"), icon: "arrow.clockwise") { Task { await m.scan() } } }
             }
             HStack(spacing: 10) {
-                infoTile("Wi-Fi", m.info.ssid ?? "–", "wifi")
-                infoTile("IP Mac ini", m.info.ip ?? "–", "laptopcomputer")
-                infoTile("Router", m.info.gateway ?? "–", "wifi.router")
+                infoTile(L("Wi-Fi"), m.info.ssid ?? "–", "wifi")
+                infoTile(L("IP Mac ini"), m.info.ip ?? "–", "laptopcomputer")
+                infoTile(L("Router"), m.info.gateway ?? "–", "wifi.router")
                 Button { Task { m.publicIP = await NetScanner.publicIP() ?? "gagal" } } label: {
-                    infoTile("IP publik", m.publicIP ?? "Klik untuk cek", "globe")
+                    infoTile(L("IP publik"), m.publicIP ?? L("Klik untuk cek"), "globe")
                 }.buttonStyle(PressableStyle())
             }
             if !m.scanned || m.scanning {
-                Hero(module: .network, title: m.scanning ? "Memindai jaringan…" : "Scan Jaringan",
-                     subtitle: "Temukan semua perangkat di jaringan yang sama: ponsel, laptop, TV, printer, CCTV, termasuk yang tidak kamu kenal.",
+                Hero(module: .network, title: m.scanning ? L("Memindai jaringan…") : L("Scan Jaringan"),
+                     subtitle: L("Temukan semua perangkat di jaringan yang sama: ponsel, laptop, TV, printer, CCTV, termasuk yang tidak kamu kenal."),
                      busy: m.scanning)
-                HStack { Spacer(); RoundActionButton(title: "Pindai", busy: m.scanning) { Task { await m.scan() } }; Spacer() }
+                HStack { Spacer(); RoundActionButton(title: L("Pindai"), busy: m.scanning) { Task { await m.scan() } }; Spacer() }
             } else {
-                Text("\(m.devices.count) perangkat ditemukan · klik perangkat untuk cek port yang terbuka")
+                Text(L("{} perangkat ditemukan · klik perangkat untuk cek port yang terbuka", m.devices.count))
                     .font(.caption).foregroundStyle(.white.opacity(0.7))
                 ScrollView {
                     LazyVStack(spacing: 8) {
@@ -99,12 +99,12 @@ struct NetworkView: View {
                 Spacer()
                 if m.probing.contains(d.ip) { ProgressView().controlSize(.small) }
                 else if d.ports == nil {
-                    PillButton(title: "Cek port", icon: "dot.radiowaves.left.and.right") { Task { await m.ports(d) } }
+                    PillButton(title: L("Cek port"), icon: "dot.radiowaves.left.and.right") { Task { await m.ports(d) } }
                 }
             }
             if let ports = d.ports {
                 HStack(spacing: 6) {
-                    if ports.isEmpty { Text("Tidak ada port umum yang terbuka").font(.caption).foregroundStyle(.white.opacity(0.6)) }
+                    if ports.isEmpty { Text(L("Tidak ada port umum yang terbuka")).font(.caption).foregroundStyle(.white.opacity(0.6)) }
                     ForEach(ports, id: \.self) { p in
                         Text("\(p) \(NetScanner.portName(p))").font(.system(size: 10, weight: .semibold, design: .monospaced))
                             .padding(.horizontal, 7).padding(.vertical, 3)
@@ -134,10 +134,10 @@ struct WiFiView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ModuleHeader(module: .wifi, subtitle: "Lihat password Wi-Fi yang pernah tersimpan di Mac ini") {
-                TextField("Cari jaringan", text: $search).textFieldStyle(.roundedBorder).frame(width: 180)
+            ModuleHeader(module: .wifi, subtitle: L("Lihat password Wi-Fi yang pernah tersimpan di Mac ini")) {
+                TextField(L("Cari jaringan"), text: $search).textFieldStyle(.roundedBorder).frame(width: 180)
             }
-            Label("macOS akan meminta izin (password Mac / Touch ID) setiap kali password dibuka. Djie Clean tidak menyimpannya.",
+            Label(L("macOS akan meminta izin (password Mac / Touch ID) setiap kali password dibuka. Djie Clean tidak menyimpannya."),
                   systemImage: "lock.shield").font(.caption).foregroundStyle(.white.opacity(0.75))
             ScrollView {
                 LazyVStack(spacing: 8) {
@@ -153,13 +153,13 @@ struct WiFiView: View {
         }
         .sheet(item: Binding(get: { qrFor.map { QRItem(ssid: $0) } }, set: { qrFor = $0?.ssid })) { item in
             VStack(spacing: 14) {
-                Text("Pindai untuk terhubung ke \(item.ssid)").font(.headline)
+                Text(L("Pindai untuk terhubung ke {}", item.ssid)).font(.headline)
                 if let pw = shown[item.ssid], let img = QR.image(QR.wifi(ssid: item.ssid, password: pw)) {
                     Image(nsImage: img).interpolation(.none).resizable().frame(width: 220, height: 220)
                         .padding(12).background(.white, in: RoundedRectangle(cornerRadius: 12))
                 }
-                Text("Arahkan kamera iPhone/Android ke kode ini.").font(.caption).foregroundStyle(.secondary)
-                Button("Tutup") { qrFor = nil }.keyboardShortcut(.defaultAction)
+                Text(L("Arahkan kamera iPhone/Android ke kode ini.")).font(.caption).foregroundStyle(.secondary)
+                Button(L("Tutup")) { qrFor = nil }.keyboardShortcut(.defaultAction)
             }
             .padding(26)
         }
@@ -180,7 +180,7 @@ struct WiFiView: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
                     Text(ssid).font(.system(size: 14, weight: .semibold)).lineLimit(1)
-                    if ssid == current { Text("Terhubung").font(.system(size: 9, weight: .bold)).padding(.horizontal, 6).padding(.vertical, 2).background(Theme.lime.opacity(0.35), in: Capsule()) }
+                    if ssid == current { Text(L("Terhubung")).font(.system(size: 9, weight: .bold)).padding(.horizontal, 6).padding(.vertical, 2).background(Theme.lime.opacity(0.35), in: Capsule()) }
                 }
                 if let pw = shown[ssid] {
                     Text(pw).font(.system(size: 13, design: .monospaced)).textSelection(.enabled).transition(.opacity)
@@ -193,13 +193,13 @@ struct WiFiView: View {
             Spacer()
             if loading == ssid { ProgressView().controlSize(.small) }
             else if let pw = shown[ssid] {
-                PillButton(title: "Salin", icon: "doc.on.doc") {
+                PillButton(title: L("Salin"), icon: "doc.on.doc") {
                     NSPasteboard.general.clearContents(); NSPasteboard.general.setString(pw, forType: .string)
                 }
-                PillButton(title: "QR", icon: "qrcode") { qrFor = ssid }
-                PillButton(title: "Sembunyikan", icon: "eye.slash") { withAnimation { shown[ssid] = nil } }
+                PillButton(title: L("QR"), icon: "qrcode") { qrFor = ssid }
+                PillButton(title: L("Sembunyikan"), icon: "eye.slash") { withAnimation { shown[ssid] = nil } }
             } else {
-                PillButton(title: "Lihat password", icon: "eye") {
+                PillButton(title: L("Lihat password"), icon: "eye") {
                     loading = ssid
                     Task {
                         let r = await Task.detached { WiFi.password(for: ssid) }.value

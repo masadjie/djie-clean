@@ -104,14 +104,14 @@ enum PermissionKind: String, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .fullDisk: "Akses Disk Penuh"
-        case .appManagement: "Manajemen Aplikasi"
+        case .fullDisk: L("Akses Disk Penuh")
+        case .appManagement: L("Manajemen Aplikasi")
         }
     }
     var why: String {
         switch self {
-        case .fullDisk: "Wajib. Supaya Djie Clean bisa memindai cache, log, Tempat Sampah dan folder yang dilindungi macOS."
-        case .appManagement: "Untuk Uninstaller. Tanpa izin ini macOS melarang Djie Clean menghapus aplikasi lain."
+        case .fullDisk: L("Wajib. Supaya Djie Clean bisa memindai cache, log, Tempat Sampah dan folder yang dilindungi macOS.")
+        case .appManagement: L("Untuk Uninstaller. Tanpa izin ini macOS melarang Djie Clean menghapus aplikasi lain.")
         }
     }
     var icon: String {
@@ -204,16 +204,16 @@ enum TrashBin {
         p.waitUntilExit()
         if p.terminationStatus == 0 { return nil }
         let msg = String(data: err.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
-        return msg.contains("-1743") ? "Djie Clean belum diizinkan mengontrol Finder." : msg.trimmingCharacters(in: .whitespacesAndNewlines)
+        return msg.contains("-1743") ? L("Djie Clean belum diizinkan mengontrol Finder.") : msg.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     private static func describe(_ error: Error, _ u: URL) -> String {
         let ns = error as NSError
         let posix = (ns.userInfo[NSUnderlyingErrorKey] as? NSError)?.code
         if posix == Int(EPERM) || posix == Int(EACCES) || ns.code == NSFileWriteNoPermissionError {
-            return u.pathExtension == "app" ? "Dilindungi macOS (butuh izin Manajemen Aplikasi)" : "Milik sistem / butuh password admin"
+            return u.pathExtension == "app" ? L("Dilindungi macOS (butuh izin Manajemen Aplikasi)") : L("Milik sistem / butuh password admin")
         }
-        if posix == Int(EBUSY) { return "Sedang dipakai aplikasi lain" }
+        if posix == Int(EBUSY) { return L("Sedang dipakai aplikasi lain") }
         return ns.localizedDescription
     }
 
