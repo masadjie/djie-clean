@@ -6,6 +6,7 @@ struct LargeFilesView: View {
     @State private var confirm = false
     @State private var filter: String? = nil
     @State private var sort: Sort = .size
+    @State private var minSize: Int64 = 0
     @State private var range = RangeSelection()
 
     enum Sort: String, CaseIterable { case size, opened, name }
@@ -16,7 +17,7 @@ struct LargeFilesView: View {
             .sorted { $0.size > $1.size }
     }
     private var rows: [LargeFile] {
-        let base = filter.map { f in state.largeFiles.filter { $0.kindLabel == f } } ?? state.largeFiles
+        let base = (filter.map { f in state.largeFiles.filter { $0.kindLabel == f } } ?? state.largeFiles).filter { $0.size >= minSize }
         switch sort {
         case .size: return base.sorted { $0.size > $1.size }
         case .opened: return base.sorted { ($0.lastUsed ?? .distantPast) < ($1.lastUsed ?? .distantPast) }
@@ -26,13 +27,6 @@ struct LargeFilesView: View {
     private var selectedSize: Int64 { state.largeFiles.filter { state.largeSelection.contains($0.id) }.reduce(0) { $0 + $1.size } }
     private var maxSize: Int64 { state.largeFiles.map(\.size).max() ?? 1 }
 
-    private var sizePicker: some View {
-        Picker("", selection: $state.largeMinMB) {
-            Text("≥ 50 MB").tag(50); Text("≥ 100 MB").tag(100); Text("≥ 500 MB").tag(500); Text("≥ 1 GB").tag(1000)
-        }
-        .pickerStyle(.segmented).labelsHidden().frame(width: 320)
-    }
-
     var body: some View {
         VStack(spacing: 14) {
             if !state.largeScanned || state.largeScanning {
@@ -40,11 +34,9 @@ struct LargeFilesView: View {
                      title: state.largeScanning ? L("Menelusuri folder…") : L("File Besar & Lama"),
                      subtitle: L("Video, installer .dmg dan arsip lama yang sering lupa dihapus. Semua di folder rumah kamu, di luar ~/Library."),
                      busy: state.largeScanning)
-                sizePicker
                 RoundActionButton(title: L("Pindai"), busy: state.largeScanning) { Task { await state.scanLarge() } }
             } else if state.largeFiles.isEmpty {
                 Hero(module: .large, title: L("Tidak ada file besar"), subtitle: L("Tidak ada file di atas batas ukuran yang dipilih."), done: true)
-                sizePicker
                 RoundActionButton(title: L("Pindai")) { Task { await state.scanLarge() } }
             } else {
                 ModuleHeader(module: .large, subtitle: L("{} file · {}", state.largeFiles.count, state.largeFiles.reduce(Int64(0)) { $0 + $1.size }.bytes)) {
@@ -79,7 +71,7 @@ struct LargeFilesView: View {
                             FileRow(file: f, selected: state.largeSelection.contains(f.id), maxSize: maxSize) {
                                 range.click(i, ids: ids, selection: &state.largeSelection)
                             }
-                            .staggerIn(min(i, 10))
+                            
                         }
                     }
                     .padding(.bottom, 4)
@@ -100,6 +92,10 @@ struct LargeFilesView: View {
                 ForEach(kinds, id: \.name) { k in
                     chip(k.name, icon: Self.icon(for: k.name), count: k.count, on: filter == k.name, size: k.size) { filter = k.name }
                 }
+                Divider().frame(height: 18).overlay(Color.white.opacity(0.25)).padding(.horizontal, 4)
+                ForEach([(Int64(0), L("Semua ukuran")), (Int64(100_000_000), "> 100 MB"), (Int64(500_000_000), "> 500 MB"), (Int64(1_000_000_000), "> 1 GB")], id: \.0) { v, t in
+                    sizeChip(t, on: minSize == v) { minSize = v }
+                }
             }
         }
     }
@@ -115,6 +111,16 @@ struct LargeFilesView: View {
             .background(on ? AnyShapeStyle(LinearGradient(colors: [Module.large.accent.opacity(0.7), Module.large.tint], startPoint: .leading, endPoint: .trailing))
                            : AnyShapeStyle(Color.white.opacity(0.1)), in: Capsule())
             .overlay(Capsule().strokeBorder(Color.white.opacity(on ? 0.4 : 0.12)))
+        }
+        .buttonStyle(PressableStyle())
+    }
+
+    private func sizeChip(_ title: String, on: Bool, _ action: @escaping () -> Void) -> some View {
+        Button { withAnimation(.spring(response: 0.35)) { action() } } label: {
+            Text(title).font(.system(size: 12, weight: .semibold))
+                .padding(.horizontal, 12).padding(.vertical, 7)
+                .background(Color.white.opacity(on ? 0.28 : 0.08), in: Capsule())
+                .overlay(Capsule().strokeBorder(Color.white.opacity(on ? 0.5 : 0.12)))
         }
         .buttonStyle(PressableStyle())
     }

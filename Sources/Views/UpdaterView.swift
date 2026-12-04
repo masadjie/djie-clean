@@ -172,7 +172,7 @@ struct UpdaterView: View {
                 }
                 ScrollView {
                     LazyVStack(spacing: 8) {
-                        ForEach(Array(m.updates.enumerated()), id: \.element.id) { i, u in row(u).staggerIn(min(i, 12)) }
+                        ForEach(Array(m.updates.enumerated()), id: \.element.id) { i, u in row(u) }
                     }
                     .padding(.bottom, 4)
                 }

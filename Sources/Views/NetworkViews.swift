@@ -54,7 +54,7 @@ struct NetworkView: View {
                     .font(.caption).foregroundStyle(.white.opacity(0.7))
                 ScrollView {
                     LazyVStack(spacing: 8) {
-                        ForEach(Array(m.devices.enumerated()), id: \.element.id) { i, d in device(d).staggerIn(min(i, 12)) }
+                        ForEach(Array(m.devices.enumerated()), id: \.element.id) { i, d in device(d) }
                     }
                     .padding(.bottom, 4)
                 }
@@ -141,7 +141,7 @@ struct WiFiView: View {
                   systemImage: "lock.shield").font(.caption).foregroundStyle(.white.opacity(0.75))
             ScrollView {
                 LazyVStack(spacing: 8) {
-                    ForEach(Array(list.enumerated()), id: \.element) { i, ssid in row(ssid).staggerIn(min(i, 12)) }
+                    ForEach(Array(list.enumerated()), id: \.element) { i, ssid in row(ssid) }
                     if saved.isEmpty { ProgressView().padding(30) }
                 }
                 .padding(.bottom, 4)

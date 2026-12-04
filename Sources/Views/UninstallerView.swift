@@ -70,7 +70,7 @@ struct UninstallerView: View {
                             AppCard(app: app, selected: selection.contains(app.id),
                                     toggle: { withAnimation(.spring(response: 0.3)) { range.click(i, ids: ids, selection: &selection) } },
                                     info: { detail = app })
-                                .staggerIn(min(i, 14))
+                                
                         }
                     }
                     .padding(.bottom, 6)

@@ -189,7 +189,7 @@ struct PrivacyView: View {
                              quick: [(L("Rekomendasi"), { m.selection = Set(m.items.filter(\.defaultOn).map(\.id)) })])
                 ScrollView {
                     VStack(spacing: 10) {
-                        ForEach(Array(m.groups.enumerated()), id: \.element.owner) { i, g in group(g.owner, g.items).staggerIn(min(i, 10)) }
+                        ForEach(Array(m.groups.enumerated()), id: \.element.owner) { i, g in group(g.owner, g.items) }
                     }
                     .padding(.bottom, 4)
                 }

@@ -15,7 +15,7 @@ final class AppState: ObservableObject {
     @Published var largeSelection: Set<String> = []
     @Published var largeScanning = false
     @Published var largeScanned = false
-    @Published var largeMinMB = 100
+    @Published var largeMinMB = 50
 
     @Published var deep: [DeepItem] = []
     @Published var deepSelection: Set<String> = []

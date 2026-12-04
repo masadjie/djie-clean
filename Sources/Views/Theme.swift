@@ -146,7 +146,7 @@ struct Illustration: View {
     var body: some View {
         ZStack {
             Circle().fill(module.accent.opacity(working ? 0.45 : 0.28))
-                .frame(width: size * 1.6, height: size * 1.6).padding(40).blur(radius: 40).drawingGroup()
+                .frame(width: size * 1.6, height: size * 1.6).padding(80).blur(radius: 40).drawingGroup()
             Circle().fill(Color.white.opacity(0.07))
                 .frame(width: size * 1.4, height: size * 1.4)
             if working {
@@ -278,8 +278,6 @@ struct RoundActionButton: View {
                         .onAppear { ripple = false; DispatchQueue.main.async { ripple = true } }
                         .onDisappear { ripple = false }
                     }
-                    Circle().fill(module.accent.opacity(live ? 0.55 : 0.25)).padding(-4).blur(radius: 18).drawingGroup()
-                        .scaleEffect(1.15)
                     Circle().fill(LinearGradient(colors: [module.accent, module.tint, module.gradient[0]],
                                                  startPoint: .topLeading, endPoint: .bottomTrailing))
                     Circle().fill(RadialGradient(colors: [.white.opacity(hover && live ? 0.5 : 0.32), .clear],
@@ -302,6 +300,11 @@ struct RoundActionButton: View {
                 }
                 .foregroundStyle(.white)
                 .frame(width: 96, height: 96)
+                .background {
+                    // soft glow, rendered once and kept out of the layout
+                    Circle().fill(module.accent.opacity(live ? 0.55 : 0.25)).frame(width: 108, height: 108)
+                        .padding(36).blur(radius: 18).drawingGroup().allowsHitTesting(false)
+                }
                 .shadow(color: .black.opacity(0.3), radius: 16, y: 6)
                 .scaleEffect(hover && live ? 1.06 : 1)
                 .opacity(disabled ? 0.45 : 1)

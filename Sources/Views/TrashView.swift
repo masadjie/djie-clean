@@ -67,7 +67,7 @@ struct TrashView: View {
                     LazyVStack(spacing: 6) {
                         ForEach(Array(m.entries.enumerated()), id: \.element.id) { i, e in
                             row(e) { withAnimation(.spring(response: 0.3)) { range.click(i, ids: ids, selection: &m.selection) } }
-                                .staggerIn(min(i, 12))
+                                
                         }
                         if m.loading { ProgressView().padding() }
                     }

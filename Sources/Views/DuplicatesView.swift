@@ -130,7 +130,7 @@ struct DuplicatesView: View {
                 ScrollView {
                     LazyVStack(spacing: 10) {
                         ForEach(Array(m.groups.enumerated()), id: \.element.id) { i, g in
-                            group(g).staggerIn(min(i, 10))
+                            group(g)
                         }
                     }
                     .padding(.bottom, 4)

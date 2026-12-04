@@ -420,7 +420,7 @@ private struct SpecsSection: View {
                 }
             }
             if let s = m.specs {
-                hero(s).staggerIn(0)
+                hero(s)
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 14) {
                     card(L("Prosesor"), "cpu", Theme.coral, [
                         (L("Chip"), s.chip),
@@ -428,51 +428,51 @@ private struct SpecsSection: View {
                         (L("Performa"), "\(s.coresP) inti"),
                         (L("Efisiensi"), "\(s.coresE) inti"),
                         (L("Arsitektur"), s.arch),
-                    ]).staggerIn(1)
+                    ])
                     card(L("Grafis"), "square.stack.3d.up.fill", Color(red: 0.7, green: 0.55, blue: 1), [
                         (L("GPU"), s.chip),
                         (L("Inti GPU"), s.gpuCores.isEmpty ? "–" : "\(s.gpuCores) inti"),
                         (L("Dukungan"), s.metal),
-                    ]).staggerIn(2)
+                    ])
                     card(L("Memori"), "memorychip.fill", Theme.amber, [
                         (L("Kapasitas"), s.memory),
                         (L("Jenis"), s.memoryType.isEmpty ? L("Memori terpadu") : s.memoryType),
                         (L("Dipakai sekarang"), mon.memUsed.bytes),
-                    ]).staggerIn(3)
+                    ])
                     card(L("Penyimpanan"), "internaldrive.fill", Theme.teal, [
                         (L("Kapasitas"), s.diskSize.bytes),
                         (L("Kosong"), mon.diskFree > 0 ? mon.diskFree.bytes : s.diskFree.bytes),
                         (L("Drive"), s.diskName),
                         (L("Format"), s.diskFS),
                         (L("Kesehatan (SMART)"), s.diskSMART == L("Verified") ? L("Baik") : s.diskSMART),
-                    ]).staggerIn(4)
+                    ])
                     card(L("Layar"), "display", Color(red: 0.45, green: 0.75, blue: 1), [
                         (L("Jenis"), s.displayType),
                         (L("Ukuran"), s.screenInches.map { String(format: L("%.1f inci"), $0) } ?? "–"),
                         (L("Resolusi asli"), s.pixels),
                         (L("Tampak seperti"), s.looksLike),
                         (L("Refresh rate"), s.refresh.isEmpty ? "–" : s.refresh),
-                    ]).staggerIn(5)
+                    ])
                     card(L("Baterai"), "battery.100", Theme.lime, [
                         (L("Kondisi"), s.batteryHealth.isEmpty ? "–" : s.batteryHealth),
                         (L("Kapasitas maks"), s.batteryMax.isEmpty ? "–" : s.batteryMax),
                         (L("Siklus"), s.batteryCycles.map { "\($0)" } ?? "–"),
                         (L("Isi sekarang"), mon.battery.map { "\($0.percent)%\($0.charging ? " · mengisi" : "")" } ?? "–"),
-                    ]).staggerIn(6)
+                    ])
                     card(L("Sistem"), "apple.logo", .white, [
                         ("macOS", s.osName),
                         (L("Build"), s.osBuild),
                         (L("Kernel"), s.kernel),
                         (L("Firmware"), s.firmware),
                         (L("Nyala sejak"), Date().addingTimeInterval(-mon.uptime).formatted(date: .abbreviated, time: .shortened)),
-                    ]).staggerIn(7)
+                    ])
                     card(L("Jaringan"), "network", Color(red: 0.35, green: 1, blue: 0.8), [
                         (L("Nama komputer"), s.hostname),
                         (L("IP lokal"), mon.localIP),
                         (L("Unduh"), mon.down.rate),
                         (L("Unggah"), mon.up.rate),
-                    ]).staggerIn(8)
-                    identity(s).staggerIn(9)
+                    ])
+                    identity(s)
                 }
             } else {
                 HStack(spacing: 10) { ProgressView().controlSize(.small); Text(L("Membaca spesifikasi…")).foregroundStyle(.white.opacity(0.7)) }

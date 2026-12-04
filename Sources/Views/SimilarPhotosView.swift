@@ -139,7 +139,7 @@ struct SimilarPhotosView: View {
                              quick: [(L("Simpan yang terbaik"), { m.selection = Set(extras) })])
                 ScrollView {
                     LazyVStack(spacing: 12) {
-                        ForEach(Array(m.groups.enumerated()), id: \.element.id) { i, g in group(g).staggerIn(min(i, 8)) }
+                        ForEach(Array(m.groups.enumerated()), id: \.element.id) { i, g in group(g) }
                     }
                     .padding(.bottom, 4)
                 }
