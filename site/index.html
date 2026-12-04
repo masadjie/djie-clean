@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-theme="dark">
+<html lang="id">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://masadjie.github.io/djie-clean/" />
 <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
-<meta name="theme-color" content="#0a0c12" />
+<meta name="theme-color" content="#ffffff" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Djie Clean" />
 <meta property="og:url" content="https://masadjie.github.io/djie-clean/" />
@@ -22,12 +22,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400..700&family=Martian+Mono:wght@400..600&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --paper: #0a0c12; --panel: #12161f; --panel-2: #181d28;
-    --ink: #e9eef6; --ink-2: #a3acbd; --ink-3: #697286; --line: #232a37;
-    --teal: #3fd0b4; --blue: #5b9cf5; --violet: #9d7cf2; --pink: #f06ad8; --live: #4ade80;
-    --grad: linear-gradient(115deg, #2fc4a8 0%, #4d8ff0 50%, #8f6ef0 100%);
-    --grad-clean: linear-gradient(120deg, #8f6ef0 0%, #d264d6 55%, #f59a6a 100%);
-    --shadow: 0 40px 100px -30px rgba(0, 0, 0, .7);
+    --paper: #ffffff; --soft: #f7f4fd; --panel: #ffffff; --panel-2: #f3effb;
+    --ink: #120f1c; --ink-2: #4a4560; --ink-3: #8b86a0; --line: #e9e4f3;
+    --pink: #ec3fb4; --purple: #7b3fe4; --violet: #9d7cf2; --teal: #12b39a; --live: #22c55e;
+    --grad: linear-gradient(120deg, #7b3fe4 0%, #c13cd6 50%, #ff5fa2 100%);
+    --stage: radial-gradient(120% 90% at 50% 0%, #a24bf0 0%, #6a24c9 45%, #2a0f5c 100%);
+    --shadow: 0 30px 80px -30px rgba(60, 20, 120, .35);
     --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
     --f-body: "Instrument Sans", -apple-system, "Segoe UI", sans-serif;
     --f-mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -36,151 +36,149 @@
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   a { color: inherit; }
   img { max-width: 100%; height: auto; display: block; }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-  .eyebrow { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); display: inline-flex; align-items: center; gap: 8px; }
-  .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 4px color-mix(in srgb, var(--live) 22%, transparent); }
-  h1, h2, h3 { font-family: var(--f-display); margin: 0; letter-spacing: -.025em; }
-  h2 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; line-height: 1.04; letter-spacing: -.035em; }
-  .lead { color: var(--ink-2); font-size: 18px; max-width: 640px; }
-  .grad-text { background: var(--grad-clean); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .eyebrow { font: 600 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--purple); display: inline-flex; align-items: center; gap: 8px; }
+  h1, h2, h3 { font-family: var(--f-display); margin: 0; letter-spacing: -.03em; }
+  h2 { font-size: clamp(36px, 5vw, 60px); font-weight: 900; line-height: 1.02; }
+  .lead { color: var(--ink-2); font-size: 19px; max-width: 680px; }
+  .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-  header.top { position: sticky; top: 0; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
-  header.top.scrolled { backdrop-filter: saturate(160%) blur(16px); -webkit-backdrop-filter: saturate(160%) blur(16px); background: color-mix(in srgb, var(--paper) 72%, transparent); border-color: var(--line); }
-  .bar { display: flex; align-items: center; gap: 14px; height: 64px; }
+  header.top { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.82); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid transparent; transition: border-color .3s, box-shadow .3s; }
+  header.top.scrolled { border-color: var(--line); box-shadow: 0 8px 30px -20px rgba(60,20,120,.4); }
+  .bar { display: flex; align-items: center; gap: 14px; height: 72px; }
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-  .brand img { width: 34px; height: 34px; filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--violet) 45%, transparent)); }
-  .brand b { display: block; font: 700 16px/1.1 var(--f-display); }
+  .brand img { width: 38px; height: 38px; }
+  .brand b { display: block; font: 800 19px/1.1 var(--f-display); letter-spacing: -.02em; }
+  .brand b span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .brand small { display: block; font-size: 11px; color: var(--ink-3); }
-  .ver { font: 500 10px var(--f-mono); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; color: var(--ink-3); }
-  nav.links { display: flex; gap: 22px; margin-left: auto; }
-  nav.links a { text-decoration: none; color: var(--ink-2); font-size: 14px; }
-  nav.links a:hover { color: var(--ink); }
-  .ctrls { display: flex; align-items: center; gap: 8px; }
-  .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; }
-  .seg button { font: 600 11px var(--f-mono); background: none; border: 0; color: var(--ink-3); padding: 5px 8px; border-radius: 6px; cursor: pointer; }
-  .seg button.on { background: var(--panel-2); color: var(--ink); }
-  .gh { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 14px; border: 1px solid var(--line); padding: 7px 12px; border-radius: 9px; }
-  .gh:hover { background: var(--panel-2); }
+  .ver { font: 600 10px var(--f-mono); border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; color: var(--ink-3); }
+  nav.links { display: flex; gap: 26px; margin-left: auto; }
+  nav.links a { text-decoration: none; color: var(--ink); font-size: 15px; font-weight: 600; }
+  nav.links a:hover { color: var(--purple); }
+  .ctrls { display: flex; align-items: center; gap: 10px; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 99px; padding: 3px; }
+  .seg button { font: 700 11px var(--f-mono); background: none; border: 0; color: var(--ink-3); padding: 5px 10px; border-radius: 99px; cursor: pointer; }
+  .seg button.on { background: var(--ink); color: #fff; }
+  .gh { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 99px; background: var(--grad); color: #fff; box-shadow: 0 10px 24px -10px rgba(193,60,214,.7); }
   .gh svg { width: 16px; height: 16px; }
   @media (max-width: 980px) { nav.links { display: none; } .ctrls { margin-left: auto; } }
   @media (max-width: 520px) { .gh span, .brand small, .ver { display: none; } }
 
-  .btn { display: inline-flex; align-items: center; gap: 10px; font: 600 15px var(--f-body); padding: 13px 20px; border-radius: 11px; text-decoration: none; border: 1px solid var(--line); background: var(--panel); color: var(--ink); transition: transform .2s, box-shadow .2s, background .2s; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font: 700 16px var(--f-body); padding: 16px 28px; border-radius: 99px; text-decoration: none; border: 1.5px solid var(--line); background: #fff; color: var(--ink); transition: transform .2s, box-shadow .2s; }
   .btn:hover { transform: translateY(-2px); }
-  .btn.primary { background: var(--grad-clean); border: 0; color: #fff; box-shadow: 0 12px 30px -10px color-mix(in srgb, var(--pink) 70%, transparent); }
-  .btn.primary:hover { box-shadow: 0 18px 40px -10px color-mix(in srgb, var(--violet) 80%, transparent); }
-  .btn svg { width: 18px; height: 18px; }
+  .btn.primary { background: var(--grad); border: 0; color: #fff; box-shadow: 0 16px 36px -12px rgba(193,60,214,.75); }
+  .btn.primary:hover { box-shadow: 0 22px 46px -12px rgba(123,63,228,.8); }
+  .btn svg { width: 19px; height: 19px; }
 
-  /* hero */
-  .hero { position: relative; padding: 70px 0 40px; overflow: hidden; }
-  .dots { position: absolute; inset: 0; background-image: radial-gradient(color-mix(in srgb, var(--ink) 10%, transparent) 1px, transparent 1px); background-size: 26px 26px; mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); pointer-events: none; }
-  .hero .glow { position: absolute; width: 640px; height: 640px; border-radius: 50%; filter: blur(110px); opacity: .5; pointer-events: none; }
-  .hero .glow.a { background: #7c4dff; top: -220px; left: -120px; }
-  .hero .glow.b { background: #e0529c; top: 40px; right: -200px; opacity: .35; }
-  .hero-in { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
-  .hero h1 { font-size: clamp(46px, 7vw, 86px); font-weight: 900; line-height: .98; letter-spacing: -.045em; margin: 18px 0 20px; }
-  .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 14px; }
-  .hero .meta { font: 500 12px var(--f-mono); color: var(--ink-3); }
-  .app-icon { width: 120px; height: 120px; filter: drop-shadow(0 20px 40px rgba(143,110,240,.55)); animation: float 6s ease-in-out infinite; }
-  @keyframes float { 50% { transform: translateY(-10px) rotate(-2deg); } }
-  .window { border-radius: 16px; overflow: hidden; box-shadow: var(--shadow), 0 0 0 1px rgba(255,255,255,.08); transform: perspective(1400px) rotateY(-8deg) rotateX(3deg); transition: transform .6s; }
-  .window:hover { transform: perspective(1400px) rotateY(0) rotateX(0); }
-  @media (max-width: 900px) { .hero-in { grid-template-columns: 1fr; } .window { transform: none; } }
+  /* hero: centered title + app on a purple stage */
+  .hero { padding: 70px 0 30px; text-align: center; background: linear-gradient(180deg, #fbf8ff 0%, #fff 70%); }
+  .app-icon { width: 96px; height: 96px; margin: 0 auto; filter: drop-shadow(0 18px 30px rgba(123,63,228,.45)); animation: float 6s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+  .hero h1 { font-size: clamp(50px, 8vw, 104px); font-weight: 900; line-height: .95; letter-spacing: -.05em; margin: 22px 0 22px; }
+  .hero .lead { margin: 0 auto; }
+  .hero .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 34px 0 14px; }
+  .hero .meta { font: 600 12px var(--f-mono); color: var(--ink-3); }
+  .stage { position: relative; margin: 56px auto 0; max-width: 1080px; padding: 46px 46px 0; border-radius: 36px 36px 0 0; background: var(--stage); overflow: hidden; }
+  .stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 15% 20%, rgba(255,120,210,.45), transparent 40%), radial-gradient(circle at 85% 30%, rgba(120,200,255,.35), transparent 40%); }
+  .stage img { position: relative; border-radius: 16px 16px 0 0; box-shadow: 0 -10px 60px rgba(0,0,0,.35); }
 
-  /* stats strip */
-  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin: 40px 0 0; }
-  .strip div { background: var(--panel); padding: 20px; }
-  .strip b { display: block; font: 800 28px var(--f-display); }
-  .strip span { color: var(--ink-3); font-size: 13px; }
+  /* stats */
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 50px 0 0; }
+  .strip div { background: var(--soft); border-radius: 22px; padding: 24px; text-align: left; }
+  .strip b { display: block; font: 900 34px var(--f-display); letter-spacing: -.03em; }
+  .strip span { color: var(--ink-2); font-size: 14px; }
   @media (max-width: 720px) { .strip { grid-template-columns: repeat(2, 1fr); } }
 
-  section.feat { padding: 100px 0 0; }
-  .head { margin-bottom: 36px; }
-  .head h2 { margin: 14px 0 14px; }
+  section.feat { padding: 110px 0 0; }
+  .head { margin-bottom: 40px; }
+  .head.center { text-align: center; }
+  .head.center .lead { margin: 0 auto; }
+  .head h2 { margin: 14px 0 16px; }
 
   /* module grid */
-  .mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
-  .mod { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px; transition: transform .25s, border-color .25s, background .25s; }
-  .mod:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 60%, var(--line)); background: color-mix(in srgb, var(--c) 7%, var(--panel)); }
-  .mod .ic { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 22px; background: linear-gradient(140deg, var(--c), color-mix(in srgb, var(--c) 45%, #1b1030)); box-shadow: 0 10px 24px -10px var(--c); margin-bottom: 14px; }
-  .mod h3 { font-size: 18px; margin-bottom: 6px; }
-  .mod p { margin: 0; color: var(--ink-2); font-size: 14px; }
+  .mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .mod { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 24px; transition: transform .25s, box-shadow .25s; }
+  .mod:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -24px color-mix(in srgb, var(--c) 70%, transparent); }
+  .mod .ic { width: 54px; height: 54px; border-radius: 17px; display: grid; place-items: center; font-size: 26px; background: linear-gradient(145deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c)); box-shadow: 0 12px 24px -12px var(--c), inset 0 1px 0 rgba(255,255,255,.6); margin-bottom: 16px; }
+  .mod h3 { font-size: 19px; margin-bottom: 6px; }
+  .mod p { margin: 0; color: var(--ink-2); font-size: 15px; }
 
-  /* spotlight */
-  .spot { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; }
+  /* spotlight rows */
+  .spot { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
   .spot.rev { grid-template-columns: 1.15fr 1fr; }
   .spot.rev .txt { order: 2; }
-  .spot ul { padding: 0; margin: 20px 0 0; list-style: none; }
-  .spot li { padding: 8px 0 8px 30px; position: relative; color: var(--ink-2); }
-  .spot li::before { content: "✓"; position: absolute; left: 0; top: 7px; width: 20px; height: 20px; border-radius: 6px; background: color-mix(in srgb, var(--teal) 20%, transparent); color: var(--teal); font: 700 12px/20px var(--f-mono); text-align: center; }
-  .shot { border-radius: 16px; overflow: hidden; box-shadow: var(--shadow), 0 0 0 1px rgba(255,255,255,.08); }
+  .spot ul { padding: 0; margin: 22px 0 0; list-style: none; }
+  .spot li { padding: 9px 0 9px 34px; position: relative; color: var(--ink-2); }
+  .spot li::before { content: "✓"; position: absolute; left: 0; top: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--grad); color: #fff; font: 800 12px/24px var(--f-body); text-align: center; }
+  .shot { border-radius: 26px; padding: 22px; background: var(--stage); box-shadow: var(--shadow); }
+  .shot img { border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
   @media (max-width: 900px) { .spot, .spot.rev { grid-template-columns: 1fr; } .spot.rev .txt { order: 0; } }
 
-  /* bubble map illustration */
-  .bubbles { position: relative; aspect-ratio: 1.35; border-radius: 20px; background: radial-gradient(circle at 30% 20%, #6b2fb3, #2a1048 70%); box-shadow: var(--shadow); overflow: hidden; }
+  .bubbles { position: relative; aspect-ratio: 1.35; border-radius: 28px; background: var(--stage); box-shadow: var(--shadow); overflow: hidden; }
   .bubble { position: absolute; border-radius: 50%; display: grid; place-items: center; text-align: center; color: #fff; font: 600 13px/1.25 var(--f-body);
-            background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.28), rgba(240,106,216,.14)); border: 1px solid rgba(255,255,255,.3); box-shadow: 0 10px 30px -10px rgba(240,106,216,.6);
+            background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.32), rgba(240,106,216,.16)); border: 1px solid rgba(255,255,255,.35); box-shadow: 0 10px 30px -10px rgba(240,106,216,.6);
             animation: bob 7s ease-in-out infinite; }
   .bubble b { display: block; font-size: 15px; }
   .bubble:nth-child(2n) { animation-duration: 8.5s; } .bubble:nth-child(3n) { animation-duration: 6s; }
   @keyframes bob { 50% { transform: translate(4px, -8px); } }
 
-  /* menu bar mock */
-  .menu { width: min(360px, 100%); margin: 0 auto; border-radius: 18px; padding: 14px; background: linear-gradient(160deg, #3a1676, #7a2a8f); box-shadow: var(--shadow); }
-  .mcard { background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
-  .mhealth { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,.1); }
+  .menu { width: min(370px, 100%); margin: 0 auto; border-radius: 24px; padding: 16px; background: var(--stage); box-shadow: var(--shadow); color: #fff; }
+  .mcard { background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+  .mhealth { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,.12); }
   .mhealth b { font: 800 18px var(--f-display); } .mhealth b span { color: #b6f06a; }
   .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .mgrid .mcard { margin: 0; }
-  .mcard small { color: rgba(255,255,255,.7); font-size: 11px; display: block; }
+  .mcard small { color: rgba(255,255,255,.75); font-size: 11px; display: block; }
   .mcard strong { font: 800 18px var(--f-display); }
-  .meter { height: 5px; border-radius: 99px; background: rgba(255,255,255,.15); margin-top: 6px; overflow: hidden; }
+  .meter { height: 5px; border-radius: 99px; background: rgba(255,255,255,.18); margin-top: 6px; overflow: hidden; }
   .meter i { display: block; height: 100%; background: var(--c, #3fd0b4); border-radius: 99px; }
-  .mfoot { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; padding: 6px 4px 0; }
+  .mfoot { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; padding: 6px 4px 0; }
 
-  /* safety */
-  .safe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .safe div { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
-  .safe h3 { font-size: 18px; margin: 10px 0 6px; }
-  .safe p { margin: 0; color: var(--ink-2); font-size: 14px; }
-  .safe .em { font-size: 28px; }
-  @media (max-width: 820px) { .safe { grid-template-columns: 1fr; } }
+  .tint { background: var(--soft); border-radius: 40px; padding: 70px 50px; margin-top: 110px; }
+  .tint section.feat, section.feat.flush { padding-top: 0; }
+  .safe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .safe div { background: #fff; border-radius: 24px; padding: 26px; box-shadow: 0 20px 40px -30px rgba(60,20,120,.35); }
+  .safe h3 { font-size: 20px; margin: 12px 0 6px; }
+  .safe p { margin: 0; color: var(--ink-2); font-size: 15px; }
+  .safe .em { font-size: 30px; }
+  @media (max-width: 820px) { .safe { grid-template-columns: 1fr; } .tint { padding: 50px 22px; } }
 
-  /* install */
   .install { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 30px; }
   .steps { padding-left: 20px; color: var(--ink-2); }
-  .steps li { margin: 8px 0; }
-  code { display: block; font: 500 13px var(--f-mono); background: #07090d; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; color: var(--teal); overflow-x: auto; margin-top: 10px; }
-  .req { color: var(--ink-2); font-size: 14px; }
+  .steps li { margin: 9px 0; }
+  code { display: block; font: 600 13px var(--f-mono); background: #15101f; border-radius: 12px; padding: 14px 16px; color: #f6a6e0; overflow-x: auto; margin-top: 10px; }
+  .req { color: var(--ink-2); font-size: 15px; }
   .req b { color: var(--ink); }
   @media (max-width: 820px) { .install { grid-template-columns: 1fr; } }
 
-  /* faq */
-  details { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-bottom: 10px; }
-  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
-  summary::after { content: "+"; font: 600 18px var(--f-mono); color: var(--ink-3); }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; margin-bottom: 12px; }
+  summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::after { content: "+"; font: 700 20px var(--f-body); color: var(--purple); }
   details[open] summary::after { content: "–"; }
   details p { color: var(--ink-2); margin: 10px 0 0; }
 
-  /* donate */
-  .donate { display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; background: linear-gradient(130deg, color-mix(in srgb, #f59a6a 18%, var(--panel)), var(--panel)); border: 1px solid var(--line); border-radius: 24px; padding: 32px; }
-  .donate img { width: 190px; border-radius: 16px; background: #fff; padding: 10px; }
-  .pay { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 20px; }
-  .pay span { font: 600 11px var(--f-mono); padding: 5px 9px; border-radius: 99px; background: var(--panel-2); border: 1px solid var(--line); }
+  .donate { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; background: var(--stage); color: #fff; border-radius: 36px; padding: 40px; box-shadow: var(--shadow); }
+  .donate .lead { color: rgba(255,255,255,.82); }
+  .donate .eyebrow { color: #ffc3ea; }
+  .donate img { width: 190px; border-radius: 20px; background: #fff; padding: 12px; }
+  .pay { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 22px; }
+  .pay span { font: 700 11px var(--f-mono); padding: 6px 10px; border-radius: 99px; background: rgba(255,255,255,.14); }
+  .donate .btn.primary { background: #fff; color: var(--purple); }
   @media (max-width: 720px) { .donate { grid-template-columns: 1fr; } }
 
   footer { margin-top: 110px; border-top: 1px solid var(--line); padding: 34px 0 50px; color: var(--ink-3); font-size: 14px; }
   .foot { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
-  .foot a { text-decoration: none; color: var(--ink-2); }
-  .foot a:hover { color: var(--ink); }
+  .foot a { text-decoration: none; color: var(--ink-2); font-weight: 600; }
+  .foot a:hover { color: var(--purple); }
 
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .app-icon, .bubble { animation: none; } }
+  /* content is visible by default; the fade-in only applies when JavaScript runs */
+  .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } .app-icon, .bubble { animation: none; } }
 </style>
 </head>
 <body>
@@ -188,7 +186,7 @@
   <div class="wrap bar">
     <a class="brand" href="#">
       <img src="assets/brand/icon-512.png" alt="" />
-      <span><b>Djie Clean</b><small data-i18n="brand.sub">Perawatan Mac</small></span>
+      <span><b>Djie <span>Clean</span></b><small data-i18n="brand.sub">Perawatan Mac</small></span>
     </a>
     <span class="ver" id="ver">v0.1.0</span>
     <nav class="links">
@@ -211,26 +209,20 @@
 
 <main>
   <section class="hero">
-    <div class="dots"></div>
-    <span class="glow a"></span><span class="glow b"></span>
-    <div class="wrap hero-in">
-      <div>
-        <img class="app-icon" src="assets/brand/icon-512.png" alt="Ikon Djie Clean" />
-        <p class="eyebrow" style="margin-top:22px" data-i18n="hero.eyebrow">macOS · Gratis · Tanpa akun</p>
-        <h1><span data-i18n="hero.t1">Mac kamu,</span><br /><span class="grad-text" data-i18n="hero.t2">lega lagi.</span></h1>
-        <p class="lead" data-i18n="hero.lead">Bersihkan sampah sistem, temukan folder pemakan ruang, hapus app sampai ke akar, usir malware, dan pantau kesehatan Mac dari menu bar — semua dalam satu app yang ringan dan gratis.</p>
-        <div class="cta">
-          <a class="btn primary" href="https://github.com/masadjie/djie-clean/releases/latest/download/Djie-Clean-macOS.dmg">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.2 1-4.1 2.5-1.8 3.1-.5 7.6 1.2 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-.9-2.4-4.1zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>
-            <span data-i18n="hero.dl">Download untuk Mac</span>
-          </a>
-          <a class="btn" href="#fitur" data-i18n="hero.more">Lihat fitur</a>
-        </div>
-        <p class="meta" data-i18n="hero.meta">macOS 14 Sonoma ke atas · Apple Silicon & Intel · Bahasa Indonesia & English</p>
-      </div>
-      <div class="window"><img src="assets/screens/smart-scan.jpg" alt="Pindai Cerdas di Djie Clean" /></div>
-    </div>
     <div class="wrap">
+      <img class="app-icon" src="assets/brand/icon-512.png" alt="Ikon Djie Clean" />
+      <p class="eyebrow" style="margin-top:24px" data-i18n="hero.eyebrow">macOS · Gratis · Tanpa akun</p>
+      <h1><span data-i18n="hero.t1">Mac kamu,</span><br /><span class="grad-text" data-i18n="hero.t2">lega lagi.</span></h1>
+      <p class="lead" data-i18n="hero.lead">Bersihkan sampah sistem, temukan folder pemakan ruang, hapus app sampai ke akar, usir malware, dan pantau kesehatan Mac dari menu bar — semua dalam satu app yang ringan dan gratis.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/masadjie/djie-clean/releases/latest/download/Djie-Clean-macOS.dmg">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.2 1-4.1 2.5-1.8 3.1-.5 7.6 1.2 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-.9-2.4-4.1zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>
+          <span data-i18n="hero.dl">Download untuk Mac</span>
+        </a>
+        <a class="btn" href="#fitur" data-i18n="hero.more">Lihat fitur</a>
+      </div>
+      <p class="meta" data-i18n="hero.meta">macOS 14 Sonoma ke atas · Apple Silicon & Intel · Bahasa Indonesia & English</p>
+      <div class="stage"><img src="assets/screens/smart-scan.jpg" alt="Pindai Cerdas di Djie Clean" /></div>
       <div class="strip reveal">
         <div><b>21</b><span data-i18n="st.1">alat perawatan</span></div>
         <div><b>100%</b><span data-i18n="st.2">di Mac kamu, tanpa server</span></div>
@@ -241,7 +233,7 @@
   </section>
 
   <section class="feat wrap" id="fitur">
-    <div class="head reveal">
+    <div class="head center reveal">
       <span class="eyebrow" data-i18n="f.eye">Fitur</span>
       <h2 data-i18n="f.t">Semua yang Mac kamu butuhkan.</h2>
       <p class="lead" data-i18n="f.lead">Dari sampah sistem sampai jaringan Wi-Fi — dikelompokkan rapi, tiap modul punya animasi dan warnanya sendiri.</p>
@@ -332,8 +324,9 @@
     </div>
   </section>
 
-  <section class="feat wrap" id="aman">
-    <div class="head reveal">
+  <div class="wrap"><div class="tint">
+  <section class="feat" id="aman">
+    <div class="head center reveal">
       <span class="eyebrow" data-i18n="a.eye">Keamanan</span>
       <h2 data-i18n="a.t">Berani bersih, tetap aman.</h2>
     </div>
@@ -343,9 +336,10 @@
       <div class="reveal"><span class="em">🛰️</span><h3 data-i18n="a.3t">Tanpa server, tanpa akun</h3><p data-i18n="a.3">Pemindaian berjalan di Mac kamu. Koneksi keluar hanya untuk cek pembaruan app, Speedtest & IP publik — dan hanya saat kamu memintanya.</p></div>
     </div>
   </section>
+  </div></div>
 
   <section class="feat wrap" id="install">
-    <div class="head reveal">
+    <div class="head center reveal">
       <span class="eyebrow">Install</span>
       <h2 data-i18n="i.t">Download. Buka. Lega.</h2>
       <p class="lead" data-i18n="i.lead">Gratis selamanya, tanpa iklan. Ada masalah atau ide fitur? Ceritakan lewat GitHub.</p>
@@ -376,7 +370,7 @@
   </section>
 
   <section class="feat wrap" id="faq">
-    <div class="head reveal"><span class="eyebrow">FAQ</span><h2 data-i18n="q.t">Pertanyaan umum</h2></div>
+    <div class="head center reveal"><span class="eyebrow">FAQ</span><h2 data-i18n="q.t">Pertanyaan umum</h2></div>
     <details class="reveal"><summary data-i18n="q.1q">Apakah Djie Clean benar-benar gratis?</summary><p data-i18n="q.1a">Ya. Tanpa iklan, tanpa versi berbayar, tanpa batas. Kalau bermanfaat, kamu bisa traktir kopi lewat Saweria.</p></details>
     <details class="reveal"><summary data-i18n="q.2q">Apakah aman untuk file saya?</summary><p data-i18n="q.2a">Djie Clean hanya menyentuh cache, log dan file yang kamu pilih sendiri. Semua dipindah ke Trash dulu, jadi kalau salah pilih tinggal dikembalikan dari Trash.</p></details>
     <details class="reveal"><summary data-i18n="q.3q">Kenapa butuh Akses Disk Penuh?</summary><p data-i18n="q.3a">macOS melindungi banyak folder (Trash, Mail, Safari, media WhatsApp). Tanpa izin ini, hasil pemindaian tidak lengkap. Datanya tetap tidak keluar dari Mac kamu.</p></details>
@@ -412,6 +406,7 @@
 </footer>
 
 <script>
+document.documentElement.classList.add("js");
 const MODS = [
   ["🪄", "#f06ad8", "Pindai Cerdas", "Smart Scan", "Semua pemeriksaan dalam sekali klik.", "Every check in one click."],
   ["📊", "#5b9cf5", "Monitor", "Monitor", "Disk, RAM, CPU, jaringan, baterai & spesifikasi Mac.", "Disk, RAM, CPU, network, battery & Mac specs."],
@@ -489,8 +484,8 @@ setLang(saved || ((navigator.language || "").toLowerCase().startsWith("id") ? "i
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-const top = document.getElementById("top");
-addEventListener("scroll", () => top.classList.toggle("scrolled", scrollY > 10), { passive: true });
+const header = document.getElementById("top");
+addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 10), { passive: true });
 
 // show the latest version tag from GitHub
 fetch("https://api.github.com/repos/masadjie/djie-clean/releases/latest").then(r => r.ok ? r.json() : null)
