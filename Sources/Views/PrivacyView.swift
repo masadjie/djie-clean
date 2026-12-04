@@ -225,7 +225,7 @@ struct PrivacyView: View {
         return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 10) {
                 if let appURL { Image(nsImage: IconCache.icon(appURL.path)).resizable().frame(width: 28, height: 28) }
-                else { Image(systemName: owner.hasPrefix("Jaringan") ? "wifi" : "apple.logo").font(.system(size: 16)).frame(width: 28, height: 28) }
+                else { Image(systemName: owner.hasPrefix(L("Jaringan")) ? "wifi" : "apple.logo").font(.system(size: 16)).frame(width: 28, height: 28) }
                 Text(owner).font(.system(size: 14, weight: .semibold))
                 if m.runningApps.contains(bundle ?? "") {
                     Text(L("sedang terbuka")).font(.system(size: 9, weight: .bold)).padding(.horizontal, 6).padding(.vertical, 2)

@@ -1,207 +1,504 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" class="no-linux" data-theme="dark" data-style="calm">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Djie Clean — Pembersih & Perawatan Mac Gratis</title>
-<meta name="description" content="Djie Clean adalah app gratis untuk membersihkan, merawat dan mengamankan Mac: Pindai Cerdas, Peta Ruang, Uninstaller, Deep Clean, lampiran WhatsApp, malware, privasi, Speedtest dan monitor di menu bar." />
+<title>Djie Clean — Pembersih &amp; Perawatan Mac Gratis</title>
+<meta name="description" content="Djie Clean adalah app gratis untuk membersihkan, merawat, dan mengamankan Mac: Pindai Cerdas, Peta Ruang, Uninstaller, Deep Clean, media WhatsApp, malware, privasi, Speedtest, dan monitor di menu bar." />
+<meta name="keywords" content="pembersih Mac, CleanMyMac gratis, alternatif CleanMyMac, uninstaller Mac, space lens, membersihkan cache Mac, Mac lambat, Djie Clean" />
 <meta name="author" content="Adjie Kurniawan" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://masadjie.github.io/djie-clean/" />
 <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
-<meta name="theme-color" content="#ffffff" />
+<meta name="theme-color" content="#0a0c12" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Djie Clean" />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
 <meta property="og:url" content="https://masadjie.github.io/djie-clean/" />
 <meta property="og:title" content="Djie Clean — Mac kamu, lega lagi." />
-<meta property="og:description" content="Pembersih & perawatan Mac gratis: sampah sistem, peta ruang disk, uninstaller, malware, privasi, Speedtest & monitor menu bar." />
+<meta property="og:description" content="Pembersih &amp; perawatan Mac gratis: sampah sistem, peta ruang disk, uninstaller, malware, privasi, Speedtest &amp; monitor menu bar. Tanpa akun, tanpa server." />
 <meta property="og:image" content="https://masadjie.github.io/djie-clean/assets/screens/smart-scan.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Djie Clean — Mac kamu, lega lagi." />
+<meta name="twitter:image" content="https://masadjie.github.io/djie-clean/assets/screens/smart-scan.jpg" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Djie Clean","operatingSystem":"macOS 14+","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"author":{"@type":"Person","name":"Adjie Kurniawan"},"downloadUrl":"https://github.com/masadjie/djie-clean/releases/latest","license":"https://opensource.org/licenses/MIT"}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400..700&family=Martian+Mono:wght@400..600&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --paper: #ffffff; --soft: #f7f4fd; --panel: #ffffff; --panel-2: #f3effb;
-    --ink: #120f1c; --ink-2: #4a4560; --ink-3: #8b86a0; --line: #e9e4f3;
-    --pink: #ec3fb4; --purple: #7b3fe4; --violet: #9d7cf2; --teal: #12b39a; --live: #22c55e;
-    --grad: linear-gradient(120deg, #7b3fe4 0%, #c13cd6 50%, #ff5fa2 100%);
-    --stage: radial-gradient(120% 90% at 50% 0%, #a24bf0 0%, #6a24c9 45%, #2a0f5c 100%);
-    --shadow: 0 30px 80px -30px rgba(60, 20, 120, .35);
+    --paper: #f4f6f9; --panel: #ffffff; --panel-2: #eef1f6;
+    --ink: #10141c; --ink-2: #48505f; --ink-3: #8a91a0; --line: #dde2ea;
+    --teal: #12a88d; --blue: #3b7fe0; --violet: #7c5ce0; --live: #16a34a;
+    --grad: linear-gradient(115deg, #2fc4a8 0%, #4d8ff0 50%, #8f6ef0 100%);
+    --term: #0b0e13; --term-ink: #cfe0ee;
+    --shadow: 0 30px 80px -30px rgba(15, 23, 42, .35);
     --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
     --f-body: "Instrument Sans", -apple-system, "Segoe UI", sans-serif;
     --f-mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
     --max: 1200px;
     --gutter: max(20px, env(safe-area-inset-left, 0px));
   }
+  [data-theme="dark"] {
+    --paper: #0a0c12; --panel: #12161f; --panel-2: #181d28;
+    --ink: #e9eef6; --ink-2: #a3acbd; --ink-3: #697286; --line: #232a37;
+    --teal: #3fd0b4; --blue: #5b9cf5; --violet: #9d7cf2; --live: #4ade80;
+    --shadow: 0 40px 100px -30px rgba(0, 0, 0, .7);
+  }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background .4s, color .4s; }
   a { color: inherit; }
   img { max-width: 100%; height: auto; display: block; }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-  .eyebrow { font: 600 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--purple); display: inline-flex; align-items: center; gap: 8px; }
-  h1, h2, h3 { font-family: var(--f-display); margin: 0; letter-spacing: -.03em; }
-  h2 { font-size: clamp(36px, 5vw, 60px); font-weight: 900; line-height: 1.02; }
-  .lead { color: var(--ink-2); font-size: 19px; max-width: 680px; }
-  .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .eyebrow { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); display: inline-flex; align-items: center; gap: 8px; }
+  .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 4px color-mix(in srgb, var(--live) 22%, transparent); }
+  h1, h2, h3 { font-family: var(--f-display); margin: 0; letter-spacing: -.025em; }
+  h2 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; font-stretch: 100%; line-height: 1.04; letter-spacing: -.035em; }
+  .lead { color: var(--ink-2); font-size: 18px; max-width: 620px; }
+  .grad-text { background: linear-gradient(110deg, #2fc4a8, #4d8ff0, #8f6ef0, #4d8ff0, #2fc4a8); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-  header.top { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.82); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid transparent; transition: border-color .3s, box-shadow .3s; }
-  header.top.scrolled { border-color: var(--line); box-shadow: 0 8px 30px -20px rgba(60,20,120,.4); }
-  .bar { display: flex; align-items: center; gap: 14px; height: 72px; }
+  header.top { position: sticky; top: 0; z-index: 50; margin-bottom: -65px; background: transparent; border-bottom: 1px solid transparent; transition: background .3s, border-color .3s, backdrop-filter .3s; }
+  header.top.scrolled { backdrop-filter: saturate(160%) blur(16px); -webkit-backdrop-filter: saturate(160%) blur(16px); background: color-mix(in srgb, var(--paper) 72%, transparent); border-bottom-color: color-mix(in srgb, var(--line) 60%, transparent); }
+  .bar { display: flex; align-items: center; gap: 14px; height: 64px; }
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-  .brand img { width: 38px; height: 38px; }
-  .brand b { display: block; font: 800 19px/1.1 var(--f-display); letter-spacing: -.02em; }
-  .brand b span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .brand small { display: block; font-size: 11px; color: var(--ink-3); }
-  .ver { font: 600 10px var(--f-mono); border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; color: var(--ink-3); }
-  nav.links { display: flex; gap: 26px; margin-left: auto; }
-  nav.links a { text-decoration: none; color: var(--ink); font-size: 15px; font-weight: 600; }
-  nav.links a:hover { color: var(--purple); }
-  .ctrls { display: flex; align-items: center; gap: 10px; }
-  .seg { display: flex; border: 1px solid var(--line); border-radius: 99px; padding: 3px; }
-  .seg button { font: 700 11px var(--f-mono); background: none; border: 0; color: var(--ink-3); padding: 5px 10px; border-radius: 99px; cursor: pointer; }
-  .seg button.on { background: var(--ink); color: #fff; }
-  .gh { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 99px; background: var(--grad); color: #fff; box-shadow: 0 10px 24px -10px rgba(193,60,214,.7); }
-  .gh svg { width: 16px; height: 16px; }
-  @media (max-width: 980px) { nav.links { display: none; } .ctrls { margin-left: auto; } }
+  .logo { width: 34px; height: 34px; border-radius: 10px; background: var(--grad); display: grid; place-items: center; font: 800 14px var(--f-mono); color: #071214; box-shadow: 0 6px 20px -6px color-mix(in srgb, var(--teal) 70%, transparent); }
+  .logo-img { width: 34px; height: 34px; filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--teal) 45%, transparent)); }
+  .brand b { display: block; font: 700 16px/1.1 var(--f-display); }
+  .brand small { display: block; font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+  .ver { font: 500 10px var(--f-mono); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; color: var(--ink-3); }
+  nav.links { display: flex; gap: 22px; margin-left: auto; }
+  nav.links a { text-decoration: none; color: var(--ink-2); font-size: 14px; transition: color .2s; }
+  nav.links a:hover { color: var(--ink); }
+  .ctrls { display: flex; align-items: center; gap: 8px; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; }
+  .seg button { font: 600 11px var(--f-mono); background: none; border: 0; color: var(--ink-3); padding: 5px 8px; border-radius: 6px; cursor: pointer; }
+  .seg button.on { background: var(--panel-2); color: var(--ink); }
+  .icon-btn { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: none; color: var(--ink-2); cursor: pointer; display: grid; place-items: center; }
+  .gh { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 14px; border: 1px solid var(--line); padding: 7px 12px; border-radius: 9px; }
+  .gh:hover, .icon-btn:hover { background: var(--panel-2); }
+  @media (max-width: 1080px) { nav.links { display: none; } .ctrls { margin-left: auto; } }
   @media (max-width: 520px) { .gh span, .brand small, .ver { display: none; } }
 
-  .btn { display: inline-flex; align-items: center; gap: 10px; font: 700 16px var(--f-body); padding: 16px 28px; border-radius: 99px; text-decoration: none; border: 1.5px solid var(--line); background: #fff; color: var(--ink); transition: transform .2s, box-shadow .2s; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font: 600 15px var(--f-body); padding: 13px 20px; border-radius: 11px; text-decoration: none; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; transition: transform .15s, box-shadow .25s, background .2s; }
   .btn:hover { transform: translateY(-2px); }
-  .btn.primary { background: var(--grad); border: 0; color: #fff; box-shadow: 0 16px 36px -12px rgba(193,60,214,.75); }
-  .btn.primary:hover { box-shadow: 0 22px 46px -12px rgba(123,63,228,.8); }
-  .btn svg { width: 19px; height: 19px; }
+  .btn:active { transform: translateY(0) scale(.98); }
+  .btn.primary { background: var(--grad); border: 0; color: #06110f; box-shadow: 0 12px 30px -10px color-mix(in srgb, var(--teal) 70%, transparent); }
+  .btn.primary:hover { box-shadow: 0 18px 40px -10px color-mix(in srgb, var(--blue) 70%, transparent); }
+  .btn svg { width: 18px; height: 18px; }
+  .btn.sm { padding: 10px 16px; font-size: 14px; }
+  .btn.wa { background: #25d366; color: #052e16; border: 0; padding: 10px 16px; font-size: 14px; }
 
-  /* hero: centered title + app on a purple stage */
-  .hero { padding: 70px 0 30px; text-align: center; background: linear-gradient(180deg, #fbf8ff 0%, #fff 70%); }
-  .app-icon { width: 96px; height: 96px; margin: 0 auto; filter: drop-shadow(0 18px 30px rgba(123,63,228,.45)); animation: float 6s ease-in-out infinite; }
+  .hero { position: relative; text-align: center; padding: 145px 0 40px; overflow: clip; isolation: isolate; }
+  .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 720px; background:
+      radial-gradient(40% 50% at 30% 30%, color-mix(in srgb, var(--teal) 22%, transparent), transparent 70%),
+      radial-gradient(35% 45% at 70% 25%, color-mix(in srgb, var(--violet) 20%, transparent), transparent 70%);
+    filter: blur(20px); animation: drift 14s ease-in-out infinite alternate; z-index: -1; }
+  @keyframes drift { to { transform: translate3d(3%, 4%, 0) scale(1.05); } }
+  .dots { position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1px); background-size: 28px 28px; mask-image: radial-gradient(60% 50% at 50% 30%, #000, transparent); -webkit-mask-image: radial-gradient(60% 50% at 50% 30%, #000, transparent); opacity: .5; }
+  .hero h1 { font-size: clamp(44px, 7.4vw, 96px); font-weight: 800; font-stretch: 100%; line-height: 1.0; margin: 24px auto; letter-spacing: -.045em; }
+  .hero h1 .ln { display: block; overflow: hidden; padding-bottom: .08em; }
+  .hero h1 .ln > span { display: inline-block; animation: rise 1s cubic-bezier(.2,.8,.2,1) both; }
+  .hero h1 .ln:nth-child(2) > span { animation-delay: .12s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(70%) rotate(2deg); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+  .grad-text { background-size: 200% auto; animation: rise 1s cubic-bezier(.2,.8,.2,1) both, shimmer 6s linear 1s infinite !important; }
+  @keyframes shimmer { to { background-position: 200% center; } }
+  .fade-up { animation: fadeUp .9s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .35s; } .d3 { animation-delay: .5s; } .d4 { animation-delay: .62s; }
+  .hero .lead { margin: 0 auto 30px; }
+  .cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .meta { margin-top: 18px; font: 400 12px var(--f-mono); color: var(--ink-3); }
+  .meta > span + span::before { content: "·"; margin: 0 10px; }
+  .typed::after { content: "▍"; color: var(--teal); animation: blink 1s steps(1) infinite; margin-left: 2px; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .stage { position: relative; margin: 54px auto 0; max-width: 1080px; }
+  .window { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--term); box-shadow: var(--shadow); transform: perspective(1600px) rotateX(8deg) scale(.97); transform-origin: top; transition: transform 1s cubic-bezier(.2,.8,.2,1); }
+  .stage.in .window { transform: perspective(1600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; }
+  .window::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(600px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.08), transparent 45%); }
+  .window img { width: 100%; aspect-ratio: 1600 / 1032; object-fit: cover; object-position: top; transition: opacity .4s ease, transform .6s ease; }
+  .window img.swap { opacity: 0; transform: scale(1.015); }
+  .chip { position: absolute; z-index: 2; font: 500 11px var(--f-mono); background: var(--panel); border: 1px solid var(--line); padding: 7px 11px; border-radius: 8px; box-shadow: 0 10px 30px -10px rgba(0,0,0,.4); animation: float 6s ease-in-out infinite; white-space: nowrap; }
+  .chip i { font-style: normal; color: var(--teal); margin-right: 6px; }
+  .chip.c1 { left: -26px; top: 18%; } .chip.c2 { right: -30px; top: 36%; animation-delay: -2s; } .chip.c3 { left: 6%; bottom: -16px; animation-delay: -4s; }
   @keyframes float { 50% { transform: translateY(-8px); } }
-  .hero h1 { font-size: clamp(50px, 8vw, 104px); font-weight: 900; line-height: .95; letter-spacing: -.05em; margin: 22px 0 22px; }
-  .hero .lead { margin: 0 auto; }
-  .hero .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 34px 0 14px; }
-  .hero .meta { font: 600 12px var(--f-mono); color: var(--ink-3); }
-  .stage { position: relative; margin: 56px auto 0; max-width: 1080px; padding: 46px 46px 0; border-radius: 36px 36px 0 0; background: var(--stage); overflow: hidden; }
-  .stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 15% 20%, rgba(255,120,210,.45), transparent 40%), radial-gradient(circle at 85% 30%, rgba(120,200,255,.35), transparent 40%); }
-  .stage img { position: relative; border-radius: 16px 16px 0 0; box-shadow: 0 -10px 60px rgba(0,0,0,.35); }
+  @media (max-width: 760px) { .chip { display: none; } }
+  .pills { display: flex; gap: 4px; margin: 26px auto 0; padding: 4px; border: 1px solid var(--line); border-radius: 999px; width: max-content; max-width: 100%; overflow-x: auto; background: var(--panel); }
+  .pills button { font: 600 13px var(--f-body); border: 0; background: none; color: var(--ink-2); padding: 8px 15px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background .25s, color .25s; }
+  .pills button.on { background: var(--grad); color: #06110f; }
+  /* Showcase: screenshot berganti otomatis (carousel) */
+  .showcase { position: relative; }
+  .showcase .pin { position: relative; }
+  .showcase .bar { height: 3px; max-width: 220px; margin: 14px auto 0; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .showcase .bar i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--grad); transition: width .5s ease; }
+  /* Video promo */
+  .video-wrap { position: relative; max-width: 1080px; margin: 44px auto 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: #000; aspect-ratio: 16 / 9; }
+  .video-wrap video { width: 100%; height: 100%; display: block; }
+  .video-wrap .play { position: absolute; inset: 0; display: grid; place-items: center; border: 0; cursor: pointer; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.45)); transition: opacity .3s; }
+  .video-wrap .play span { width: 92px; height: 92px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; box-shadow: 0 20px 60px -10px color-mix(in srgb, var(--teal) 70%, transparent); transition: transform .25s; }
+  .video-wrap .play:hover span { transform: scale(1.08); }
+  .video-wrap .play svg { width: 34px; height: 34px; margin-left: 5px; fill: #06110f; }
+  .video-wrap.playing .play { opacity: 0; pointer-events: none; }
+  .vtabs { display: flex; justify-content: center; gap: 6px; margin: 30px auto 0; padding: 5px; width: fit-content; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 80%, transparent); }
+  .vtabs button { border: 0; cursor: pointer; font: inherit; font-size: 14.5px; font-weight: 600; padding: 9px 18px; border-radius: 10px; color: var(--muted); background: transparent; transition: background .2s, color .2s; }
+  .vtabs button.on { color: #06110f; background: var(--grad); }
+  .vtabs .new { font-size: 10.5px; letter-spacing: .1em; margin-left: 6px; opacity: .75; }
 
-  /* stats */
-  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 50px 0 0; }
-  .strip div { background: var(--soft); border-radius: 22px; padding: 24px; text-align: left; }
-  .strip b { display: block; font: 900 34px var(--f-display); letter-spacing: -.03em; }
-  .strip span { color: var(--ink-2); font-size: 14px; }
-  @media (max-width: 720px) { .strip { grid-template-columns: repeat(2, 1fr); } }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 80px; }
+  .stat { padding: 34px 26px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; }
+  .stat b { font: 800 clamp(36px, 4.4vw, 54px)/1 var(--f-display); letter-spacing: -.03em; }
+  .stat b small { font-size: .42em; font-weight: 600; color: var(--ink-3); margin-left: 6px; }
+  .stat p { margin: 10px 0 0; color: var(--ink-2); font-size: 14px; }
+  @media (max-width: 820px) { .stats { grid-template-columns: repeat(2, 1fr); } .stat:nth-child(3) { border-left: 0; } .stat:nth-child(n+3) { border-top: 1px solid var(--line); } }
 
-  section.feat { padding: 110px 0 0; }
-  .head { margin-bottom: 40px; }
-  .head.center { text-align: center; }
-  .head.center .lead { margin: 0 auto; }
-  .head h2 { margin: 14px 0 16px; }
+  section.feat { padding: 120px 0 0; }
+  .feat .head { max-width: 760px; }
+  .feat .head h2 { margin: 16px 0 18px; }
+  .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; margin-top: 44px; }
+  .split.rev { grid-template-columns: 1.25fr 1fr; }
+  .split.rev .copy { order: 2; }
+  @media (max-width: 900px) { .split, .split.rev { grid-template-columns: 1fr; } .split.rev .copy { order: 0; } }
+  .copy h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  .copy > p { color: var(--ink-2); margin: 0 0 22px; }
+  .spec { border-top: 1px solid var(--line); }
+  .spec div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .spec .k { font-weight: 600; }
+  .spec .v { color: var(--ink-2); }
+  .shot { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--term); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .shot:hover { transform: translateY(-4px) scale(1.01); }
 
-  /* module grid */
-  .mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-  .mod { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 24px; transition: transform .25s, box-shadow .25s; }
-  .mod:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -24px color-mix(in srgb, var(--c) 70%, transparent); }
-  .mod .ic { width: 54px; height: 54px; border-radius: 17px; display: grid; place-items: center; font-size: 26px; background: linear-gradient(145deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c)); box-shadow: 0 12px 24px -12px var(--c), inset 0 1px 0 rgba(255,255,255,.6); margin-bottom: 16px; }
-  .mod h3 { font-size: 19px; margin-bottom: 6px; }
-  .mod p { margin: 0; color: var(--ink-2); font-size: 15px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
+  @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+  .card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px; overflow: hidden; transition: transform .3s, border-color .3s; }
+  .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--teal) 16%, transparent), transparent 60%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--teal) 45%, var(--line)); }
+  .card:hover::before { opacity: 1; }
+  .card .ic { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; background: var(--grad); color: #06110f; margin-bottom: 18px; }
+  .card h3 { font-size: 18px; margin-bottom: 6px; }
+  .card p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
 
-  /* spotlight rows */
-  .spot { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
-  .spot.rev { grid-template-columns: 1.15fr 1fr; }
-  .spot.rev .txt { order: 2; }
-  .spot ul { padding: 0; margin: 22px 0 0; list-style: none; }
-  .spot li { padding: 9px 0 9px 34px; position: relative; color: var(--ink-2); }
-  .spot li::before { content: "✓"; position: absolute; left: 0; top: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--grad); color: #fff; font: 800 12px/24px var(--f-body); text-align: center; }
-  .shot { border-radius: 26px; padding: 22px; background: var(--stage); box-shadow: var(--shadow); }
-  .shot img { border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
-  @media (max-width: 900px) { .spot, .spot.rev { grid-template-columns: 1fr; } .spot.rev .txt { order: 0; } }
+  .term { background: var(--term); color: var(--term-ink); border-radius: 14px; border: 1px solid var(--line); font: 13px/1.8 var(--f-mono); padding: 18px 20px; box-shadow: var(--shadow); min-height: 230px; overflow-x: auto; }
+  .term .bar3 { display: flex; gap: 6px; margin-bottom: 14px; } .term .bar3 i { width: 11px; height: 11px; border-radius: 50%; background: #2a3140; }
+  .term .p { color: #3fd0b4; } .term .h { color: #5b9cf5; } .term .ok { color: #8bd450; } .term .dim { color: #5c6678; }
 
-  .bubbles { position: relative; aspect-ratio: 1.35; border-radius: 28px; background: var(--stage); box-shadow: var(--shadow); overflow: hidden; }
-  .bubble { position: absolute; border-radius: 50%; display: grid; place-items: center; text-align: center; color: #fff; font: 600 13px/1.25 var(--f-body);
-            background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.32), rgba(240,106,216,.16)); border: 1px solid rgba(255,255,255,.35); box-shadow: 0 10px 30px -10px rgba(240,106,216,.6);
-            animation: bob 7s ease-in-out infinite; }
-  .bubble b { display: block; font-size: 15px; }
-  .bubble:nth-child(2n) { animation-duration: 8.5s; } .bubble:nth-child(3n) { animation-duration: 6s; }
-  @keyframes bob { 50% { transform: translate(4px, -8px); } }
+  .install { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; margin-top: 44px; }
+  @media (max-width: 860px) { .install { grid-template-columns: 1fr; } }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0 0 6px; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 18px 46px; color: var(--ink-2); }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 9px; background: var(--panel-2); border: 1px solid var(--line); display: grid; place-items: center; font: 600 12px var(--f-mono); color: var(--ink); }
+  .steps b { color: var(--ink); }
+  code { font: 12.5px var(--f-mono); background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; word-break: break-all; }
+  .release dl { margin: 18px 0 22px; }
+  .release dl div { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .release dt { color: var(--ink-3); } .release dd { margin: 0; font-weight: 600; }
+  .btn.ghost { background: none; border-color: transparent; color: var(--ink-2); }
+  .btn.ghost:hover { color: var(--ink); }
+  #heroWin { order: 2; } #heroMac { order: 1; } #heroLinux { order: 3; } .cta .ghost { order: 4; }
+  .os-win #heroWin { order: 1; } .os-win #heroMac { order: 2; }
+  .no-linux #heroLinux, .no-linux #dlLinux, .no-linux .linuxArm { display: none; }
+  .linuxSoon { display: none; } .no-linux .linuxSoon { display: block; }
+  .os-linux #heroLinux { order: 1; } .os-linux #heroMac { order: 2; } .os-linux #heroWin { order: 3; }
+  .ostabs { margin: 0 0 22px; }
+  .ospane[hidden] { display: none; }
+  .install .card h3 { display: flex; align-items: center; gap: 10px; }
+  .install .card h3 svg { width: 20px; height: 20px; }
+  .arch { font-size: 13px; color: var(--ink-3); margin-top: 14px; }
+  .arch a { color: var(--ink-2); }
+  .soon { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--ink-3); margin-top: 14px; }
 
-  .menu { width: min(370px, 100%); margin: 0 auto; border-radius: 24px; padding: 16px; background: var(--stage); box-shadow: var(--shadow); color: #fff; }
-  .mcard { background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
-  .mhealth { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,.12); }
-  .mhealth b { font: 800 18px var(--f-display); } .mhealth b span { color: #b6f06a; }
-  .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .mgrid .mcard { margin: 0; }
-  .mcard small { color: rgba(255,255,255,.75); font-size: 11px; display: block; }
-  .mcard strong { font: 800 18px var(--f-display); }
-  .meter { height: 5px; border-radius: 99px; background: rgba(255,255,255,.18); margin-top: 6px; overflow: hidden; }
-  .meter i { display: block; height: 100%; background: var(--c, #3fd0b4); border-radius: 99px; }
-  .mfoot { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; padding: 6px 4px 0; }
+  /* Hero layar lebar: dua ponsel mengapit judul */
+  .hero-phones { position: absolute; inset: 0; pointer-events: none; z-index: 0; display: none; }
+  @media (min-width: 1360px) { .hero-phones { display: block; } .phone.hero-phone { display: none; } }
+  .phone.hp-l, .phone.hp-r { position: absolute; width: clamp(170px, 12vw, 208px); }
+  .phone.hp-l { left: max(18px, calc(50% - 660px)); top: 150px; transform: rotate(-9deg); animation: hpL 7s ease-in-out infinite, hpIn 1.2s cubic-bezier(.2,.8,.2,1) .3s both; }
+  .phone.hp-r { right: max(18px, calc(50% - 660px)); top: 196px; border-radius: 34px; transform: rotate(9deg); animation: hpR 7s ease-in-out -3.5s infinite, hpIn 1.2s cubic-bezier(.2,.8,.2,1) .5s both; }
+  .phone.hp-r .scr { border-radius: 27px; }
+  @keyframes hpL { 50% { transform: translateY(-14px) rotate(-7deg); } }
+  @keyframes hpR { 50% { transform: translateY(14px) rotate(7deg); } }
+  @keyframes hpIn { from { opacity: 0; translate: 0 60px; } }
+  .hero-phones .glow { position: absolute; width: 360px; aspect-ratio: 1; border-radius: 50%; filter: blur(60px); opacity: .55; }
+  .hero-phones .glow.l { left: max(-120px, calc(50% - 780px)); top: 140px; background: color-mix(in srgb, var(--teal) 45%, transparent); }
+  .hero-phones .glow.r { right: max(-120px, calc(50% - 780px)); top: 190px; background: color-mix(in srgb, var(--violet) 45%, transparent); }
+  .hero-phones .tag { position: absolute; z-index: 4; font: 600 10.5px var(--f-mono); white-space: nowrap; background: var(--grad); color: #06110f; padding: 7px 11px; border-radius: 9px; box-shadow: 0 12px 30px -10px rgba(0,0,0,.5); }
+  .hero-phones .tag.l { left: calc(max(18px, calc(50% - 660px)) + 120px); top: 128px; transform: rotate(-6deg); }
+  .hero-phones .tag.r { right: calc(max(18px, calc(50% - 660px)) + 100px); top: 560px; transform: rotate(5deg); }
+  .hero > .wrap { position: relative; z-index: 1; }
+  /* Mobile (segera hadir): dua ponsel dari CSS */
+  #mobile { position: relative; }
+  .mob { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; margin-top: 10px; }
+  @media (max-width: 900px) { .mob { grid-template-columns: 1fr; gap: 40px; } }
+  .soon-tag { display: inline-flex; align-items: center; gap: 8px; font: 600 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #06110f; background: var(--grad); padding: 7px 12px; border-radius: 999px; box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--teal) 70%, transparent); }
+  .soon-tag i { width: 7px; height: 7px; border-radius: 50%; background: #06110f; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .25; transform: scale(.7); } }
+  .stores { display: flex; gap: 10px; flex-wrap: wrap; margin: 26px 0 14px; }
+  .store { position: relative; display: inline-flex; align-items: center; gap: 11px; padding: 10px 18px 10px 14px; border-radius: 13px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); cursor: default; overflow: hidden; }
+  .store svg { width: 26px; height: 26px; flex: none; }
+  .store small { display: block; font: 500 10px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .store b { display: block; font: 700 17px/1.15 var(--f-display); letter-spacing: -.01em; }
+  .store::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--teal) 18%, transparent) 50%, transparent 65%); transform: translateX(-100%); animation: sheen 3.6s ease-in-out infinite; }
+  .store + .store::after { animation-delay: 1.8s; }
+  @keyframes sheen { 60%, 100% { transform: translateX(100%); } }
+  .mob .watch { font-size: 14px; color: var(--ink-2); }
+  .mob .watch a { color: var(--teal); text-decoration: none; font-weight: 600; }
+  .mob .watch a:hover { text-decoration: underline; }
 
-  .tint { background: var(--soft); border-radius: 40px; padding: 70px 50px; margin-top: 110px; }
-  .tint section.feat, section.feat.flush { padding-top: 0; }
-  .safe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .safe div { background: #fff; border-radius: 24px; padding: 26px; box-shadow: 0 20px 40px -30px rgba(60,20,120,.35); }
-  .safe h3 { font-size: 20px; margin: 12px 0 6px; }
-  .safe p { margin: 0; color: var(--ink-2); font-size: 15px; }
-  .safe .em { font-size: 30px; }
-  @media (max-width: 820px) { .safe { grid-template-columns: 1fr; } .tint { padding: 50px 22px; } }
+  .phones { position: relative; height: 560px; display: flex; justify-content: center; align-items: center; isolation: isolate; }
+  .phones::before { content: ""; position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; z-index: -1;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--teal) 30%, transparent), color-mix(in srgb, var(--violet) 18%, transparent) 55%, transparent 75%); filter: blur(30px); animation: drift 12s ease-in-out infinite alternate; }
+  .phone { position: absolute; width: 238px; aspect-ratio: 9 / 19.3; border-radius: 40px; padding: 9px; background: linear-gradient(160deg, #2b3242, #0b0e14 40%, #1a1f2b); box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 50px 90px -30px rgba(0,0,0,.75), inset 0 0 0 2px rgba(255,255,255,.04); }
+  .phone .scr { position: relative; height: 100%; border-radius: 32px; overflow: hidden; background: #0b0e13; color: #dbe6f3; font: 11px/1.4 var(--f-body); display: flex; flex-direction: column; }
+  .phone.ios { transform: translateX(-108px) rotate(-6deg); z-index: 2; animation: bob 6s ease-in-out infinite; }
+  .phone.and { transform: translateX(118px) translateY(26px) rotate(7deg); border-radius: 34px; animation: bob2 6s ease-in-out -3s infinite; }
+  .phone.and .scr { border-radius: 27px; }
+  @keyframes bob { 50% { transform: translateX(-108px) translateY(-12px) rotate(-5deg); } }
+  @keyframes bob2 { 50% { transform: translateX(118px) translateY(12px) rotate(6deg); } }
+  @media (max-width: 1100px) and (min-width: 901px) { .phone { width: 210px; } }
+  @media (max-width: 520px) { .phones { height: 440px; } .phone { width: 176px; } .phone.ios { transform: translateX(-62px) rotate(-6deg); animation-name: bobS; } .phone.and { transform: translateX(70px) translateY(20px) rotate(7deg); animation-name: bob2S; } }
+  @keyframes bobS { 50% { transform: translateX(-62px) translateY(-10px) rotate(-5deg); } }
+  @keyframes bob2S { 50% { transform: translateX(70px) translateY(10px) rotate(6deg); } }
+  .island { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 78px; height: 22px; border-radius: 12px; background: #000; z-index: 3; }
+  .punch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 11px; height: 11px; border-radius: 50%; background: #000; box-shadow: 0 0 0 2px #10141b; z-index: 3; }
+  .sb { display: flex; justify-content: space-between; align-items: center; padding: 11px 22px 6px; font: 600 10.5px var(--f-body); color: #e8eef6; }
+  .and .sb { padding: 9px 16px 6px; }
+  .sb span:last-child { letter-spacing: 2px; font-size: 9px; opacity: .85; }
+  .app-h { padding: 12px 16px 8px; }
+  .app-h b { font: 800 22px/1 var(--f-display); letter-spacing: -.02em; }
+  .app-h small { display: block; color: #7d889b; font-size: 10px; margin-top: 4px; }
+  .srch { margin: 4px 14px 10px; padding: 7px 10px; border-radius: 10px; background: rgba(255,255,255,.06); color: #6f7a8d; font-size: 10px; }
+  .hcard { margin: 0 12px 8px; padding: 10px; border-radius: 13px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.06); display: grid; grid-template-columns: auto 1fr auto; gap: 9px; align-items: center; animation: slideIn .7s cubic-bezier(.2,.8,.2,1) both; }
+  .hcard:nth-child(2) { animation-delay: .1s; } .hcard:nth-child(3) { animation-delay: .2s; } .hcard:nth-child(4) { animation-delay: .3s; }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(16px); } }
+  .hcard .av { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font: 700 10px var(--f-mono); color: #06110f; }
+  .hcard b { display: block; font-size: 11.5px; } .hcard small { color: #7d889b; font: 9.5px var(--f-mono); }
+  .hcard .st { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,.18); }
+  .hcard .st.warn { background: #f2a65a; box-shadow: 0 0 0 3px rgba(242,166,90,.18); } .hcard .st.off { background: #5c6678; box-shadow: none; }
+  .meter { grid-column: 1 / -1; height: 4px; border-radius: 3px; background: rgba(255,255,255,.07); overflow: hidden; }
+  .meter i { display: block; height: 100%; width: var(--w); border-radius: 3px; background: var(--grad); animation: grow 2.4s ease-in-out infinite alternate; }
+  @keyframes grow { from { width: calc(var(--w) * .6); } }
+  .tabbar { margin-top: auto; display: flex; justify-content: space-around; padding: 10px 10px 18px; border-top: 1px solid rgba(255,255,255,.06); background: rgba(255,255,255,.02); }
+  .tabbar i { width: 18px; height: 18px; border-radius: 6px; background: rgba(255,255,255,.12); } .tabbar i.on { background: var(--grad); }
+  .tterm { flex: 1; padding: 8px 12px; font: 9.6px/1.65 var(--f-mono); color: #cfe0ee; overflow: hidden; }
+  .tterm .p { color: #3fd0b4; } .tterm .h { color: #5b9cf5; } .tterm .ok { color: #8bd450; } .tterm .dim { color: #5c6678; }
+  .ttab { display: flex; gap: 6px; padding: 6px 12px 4px; }
+  .ttab span { font: 600 9px var(--f-mono); padding: 4px 8px; border-radius: 7px; background: rgba(255,255,255,.06); color: #9aa6b8; }
+  .ttab span.on { background: color-mix(in srgb, #3fd0b4 22%, transparent); color: #3fd0b4; }
+  .keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; padding: 8px 10px 14px; background: rgba(255,255,255,.03); border-top: 1px solid rgba(255,255,255,.06); }
+  .keys span { text-align: center; font: 600 9px var(--f-mono); padding: 6px 0; border-radius: 6px; background: rgba(255,255,255,.08); color: #cfd8e6; }
+  #heroTyped::after, #heroTyped2::after, #mobTyped::after { content: "▍"; color: #3fd0b4; animation: blink 1s steps(1) infinite; margin-left: 1px; }
 
-  .install { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 30px; }
-  .steps { padding-left: 20px; color: var(--ink-2); }
-  .steps li { margin: 9px 0; }
-  code { display: block; font: 600 13px var(--f-mono); background: #15101f; border-radius: 12px; padding: 14px 16px; color: #f6a6e0; overflow-x: auto; margin-top: 10px; }
-  .req { color: var(--ink-2); font-size: 15px; }
-  .req b { color: var(--ink); }
-  @media (max-width: 820px) { .install { grid-template-columns: 1fr; } }
+  @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.25); color: #e8b53a; } 100% { transform: scale(1); } }
+  .bump { display: inline-block; animation: bump .6s ease; }
+  /* Bukti sosial: star, download, fork (live dari GitHub API) */
+  .gh .stars { font: 600 12px var(--f-mono); padding: 2px 7px; border-radius: 6px; background: color-mix(in srgb, #f2c94c 16%, transparent); color: #e8b53a; margin-left: 2px; }
+  .proof { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .proof .pf { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 80%, transparent); color: var(--ink-2); font-size: 13.5px; text-decoration: none; transition: transform .2s, border-color .2s; }
+  .proof .pf b { color: var(--ink); font: 700 14px var(--f-display); font-variant-numeric: tabular-nums; }
+  .proof .pf .ic { color: #e8b53a; font-size: 14px; }
+  .proof .pf:nth-child(2) .ic { color: var(--teal); } .proof .pf:nth-child(3) .ic { color: var(--violet); }
+  .proof a.pf:hover { transform: translateY(-2px); border-color: color-mix(in srgb, #e8b53a 55%, var(--line)); }
+  .proof .star-cta { color: var(--ink); font-weight: 600; background: linear-gradient(var(--panel), var(--panel)) padding-box, linear-gradient(110deg, #f2c94c, #f2a65a) border-box; border: 1px solid transparent; }
+  .proof .star-cta .arrow { color: #e8b53a; transition: transform .2s; } .proof .star-cta:hover .arrow { transform: translateX(3px); }
+  @media (max-width: 520px) { .gh .stars { display: none; } .brand b { white-space: nowrap; } .proof .star-cta { width: 100%; justify-content: center; } }
+  /* Hero: pengumuman mobile + iPhone yang menempel di screenshot desktop */
+  .announce { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 6px 14px 6px 6px; border-radius: 999px; text-decoration: none; color: var(--ink); font: 600 13.5px var(--f-body);
+    background: linear-gradient(var(--panel), var(--panel)) padding-box, var(--grad) border-box; border: 1px solid transparent;
+    box-shadow: 0 14px 40px -14px color-mix(in srgb, var(--teal) 60%, transparent); transition: transform .25s, box-shadow .25s; }
+  .announce:hover { transform: translateY(-2px); box-shadow: 0 18px 46px -12px color-mix(in srgb, var(--violet) 60%, transparent); }
+  .announce .new { font: 700 10px/1 var(--f-mono); letter-spacing: .12em; color: #06110f; background: var(--grad); padding: 6px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
+  .announce .new i { width: 6px; height: 6px; border-radius: 50%; background: #06110f; animation: pulse 1.6s ease-in-out infinite; }
+  .announce .os { display: inline-flex; gap: 6px; align-items: center; color: var(--ink-2); }
+  .announce .os svg { width: 15px; height: 15px; }
+  .announce .arrow { color: var(--teal); transition: transform .25s; }
+  .announce:hover .arrow { transform: translateX(3px); }
+  .hero .eyebrow { display: flex; justify-content: center; margin-top: 2px; }
+  @media (max-width: 520px) { .announce { font-size: 12.5px; gap: 8px; padding-right: 12px; } .announce .os { display: none; } }
+  .phone.hero-phone { position: absolute; z-index: 3; right: -34px; bottom: -56px; width: 178px; transform: rotate(7deg); animation: heroBob 6s ease-in-out infinite; }
+  @keyframes heroBob { 50% { transform: translateY(-10px) rotate(6deg); } }
+  .phone.hero-phone .soonchip { position: absolute; z-index: 5; left: -112px; top: 40px; font: 600 10.5px var(--f-mono); white-space: nowrap; background: var(--grad); color: #06110f; padding: 7px 11px; border-radius: 9px; box-shadow: 0 12px 30px -10px rgba(0,0,0,.5); transform: rotate(-7deg); }
+  @media (max-width: 1180px) { .phone.hero-phone { right: -10px; } }
+  @media (max-width: 760px) { .phone.hero-phone { width: 120px; right: -6px; bottom: -34px; } .phone.hero-phone .soonchip { display: none; } .phone.hero-phone .keys, .phone.hero-phone .ttab { display: none; } }
+  /* Isi layar mockup ponsel ikut lebar ponsel (container query), teks panjang dipotong rapi */
+  .phone .scr { container-type: inline-size; font-size: 4.8cqw; }
+  .phone .sb { padding: 5cqw 9cqw 2.5cqw; font-size: 4.6cqw; }
+  .phone.and .sb, .phone.hp-r .sb { padding: 4cqw 7cqw 2.5cqw; }
+  .phone .sb span:last-child { font-size: 3.8cqw; letter-spacing: .8cqw; }
+  .phone .island { top: 3.8cqw; width: 33cqw; height: 9.5cqw; border-radius: 6cqw; }
+  .phone .punch { top: 4.2cqw; width: 4.8cqw; height: 4.8cqw; }
+  .phone .app-h { padding: 5cqw 7cqw 3cqw; }
+  .phone .app-h b { font-size: 9.8cqw; }
+  .phone .app-h small { font-size: 4.3cqw; margin-top: 1.5cqw; }
+  .phone .srch { margin: 1.5cqw 6cqw 4cqw; padding: 3cqw 4.5cqw; border-radius: 4.5cqw; font-size: 4.3cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .phone .hcard { margin: 0 5cqw 3.5cqw; padding: 4cqw; border-radius: 5.5cqw; gap: 3.5cqw; grid-template-columns: auto minmax(0, 1fr) auto; }
+  .phone .hcard > span:nth-child(2) { min-width: 0; }
+  .phone .hcard b, .phone .hcard small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .phone .hcard b { font-size: 5cqw; }
+  .phone .hcard small { font-size: 3.9cqw; }
+  .phone .hcard .av { width: 11cqw; height: 11cqw; border-radius: 3.5cqw; font-size: 4.2cqw; }
+  .phone .hcard .st { width: 3cqw; height: 3cqw; }
+  .phone .meter { height: 1.7cqw; }
+  .phone .tabbar { padding: 4cqw 4cqw 7cqw; }
+  .phone .tabbar i { width: 7.5cqw; height: 7.5cqw; border-radius: 2.5cqw; }
+  .phone .ttab { gap: 2.5cqw; padding: 2.5cqw 5cqw 1.5cqw; }
+  .phone .ttab span { font-size: 3.8cqw; padding: 1.6cqw 3.2cqw; border-radius: 3cqw; }
+  .phone .tterm { padding: 3cqw 5cqw; font-size: 4.1cqw; }
+  .phone .tterm > div { word-break: break-all; }
+  .phone .keys { gap: 2cqw; padding: 3.5cqw 4cqw 6cqw; }
+  .phone .keys span { font-size: 3.8cqw; padding: 2.6cqw 0; border-radius: 2.5cqw; }
 
-  details { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; margin-bottom: 12px; }
-  summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
-  summary::after { content: "+"; font: 700 20px var(--f-body); color: var(--purple); }
-  details[open] summary::after { content: "–"; }
-  details p { color: var(--ink-2); margin: 10px 0 0; }
+  /* Mode terang: mockup ponsel ikut terang (bodi perak, layar terang, terminal tema terang) */
+  [data-theme="light"] .phone { background: linear-gradient(160deg, #f4f6fa, #cfd5df 45%, #eef1f6); box-shadow: 0 0 0 1px rgba(15,23,42,.1), 0 40px 80px -34px rgba(15,23,42,.38), inset 0 0 0 2px rgba(255,255,255,.7); }
+  [data-theme="light"] .phone .scr { background: #f6f8fb; color: #10141c; }
+  [data-theme="light"] .phone .sb { color: #10141c; }
+  [data-theme="light"] .phone .app-h small, [data-theme="light"] .phone .hcard small { color: #6b7486; }
+  [data-theme="light"] .phone .srch { background: rgba(15,23,42,.05); color: #8a91a0; }
+  [data-theme="light"] .phone .hcard { background: #fff; border-color: rgba(15,23,42,.07); box-shadow: 0 8px 18px -14px rgba(15,23,42,.45); }
+  [data-theme="light"] .phone .meter { background: rgba(15,23,42,.08); }
+  [data-theme="light"] .phone .tabbar { background: #fff; border-top-color: rgba(15,23,42,.06); }
+  [data-theme="light"] .phone .tabbar i { background: rgba(15,23,42,.12); }
+  [data-theme="light"] .phone .tabbar i.on { background: var(--grad); }
+  [data-theme="light"] .phone .tterm { color: #2a3442; }
+  [data-theme="light"] .phone .tterm .p { color: #0f9479; } [data-theme="light"] .phone .tterm .h { color: #2f6fd6; }
+  [data-theme="light"] .phone .tterm .ok { color: #3f8a12; } [data-theme="light"] .phone .tterm .dim { color: #8a93a3; }
+  [data-theme="light"] .phone .ttab span { background: rgba(15,23,42,.06); color: #5b6474; }
+  [data-theme="light"] .phone .ttab span.on { background: color-mix(in srgb, #12a88d 16%, transparent); color: #0f8f76; }
+  [data-theme="light"] .phone .keys { background: rgba(15,23,42,.035); border-top-color: rgba(15,23,42,.06); }
+  [data-theme="light"] .phone .keys span { background: #fff; color: #374151; box-shadow: 0 1px 0 rgba(15,23,42,.12); }
+  [data-theme="light"] .phone .punch { box-shadow: 0 0 0 2px #e6eaf0; }
+  [data-theme="light"] #heroTyped::after, [data-theme="light"] #heroTyped2::after, [data-theme="light"] #mobTyped::after { color: #0f9479; }
+  [data-theme="light"] .hero-phones .glow { opacity: .35; }
+  [data-theme="light"] .phones::before { opacity: .6; }
 
-  .donate { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; background: var(--stage); color: #fff; border-radius: 36px; padding: 40px; box-shadow: var(--shadow); }
-  .donate .lead { color: rgba(255,255,255,.82); }
-  .donate .eyebrow { color: #ffc3ea; }
-  .donate img { width: 190px; border-radius: 20px; background: #fff; padding: 12px; }
-  .pay { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 22px; }
-  .pay span { font: 700 11px var(--f-mono); padding: 6px 10px; border-radius: 99px; background: rgba(255,255,255,.14); }
-  .donate .btn.primary { background: #fff; color: var(--purple); }
-  @media (max-width: 720px) { .donate { grid-template-columns: 1fr; } }
+  /* Changelog (dari CHANGELOG.md / CHANGELOG.en.md, ikut bahasa) */
+  .cl { margin-top: 40px; display: grid; gap: 14px; }
+  .cl-rel { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden; transition: border-color .25s; }
+  .cl-rel[open] { border-color: color-mix(in srgb, var(--teal) 40%, var(--line)); }
+  .cl-rel summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 18px 22px; }
+  .cl-rel summary::-webkit-details-marker { display: none; }
+  .cl-rel .v { font: 800 20px var(--f-display); letter-spacing: -.02em; }
+  .cl-rel .dt { color: var(--ink-3); font: 500 12.5px var(--f-mono); }
+  .cl-rel .latest { font: 700 10px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #06110f; background: var(--grad); padding: 6px 9px; border-radius: 999px; }
+  .cl-rel .cnt { margin-left: auto; color: var(--ink-3); font-size: 13px; }
+  .cl-rel summary::after { content: "+"; font: 400 22px/1 var(--f-mono); color: var(--ink-3); transition: transform .3s; }
+  .cl-rel[open] summary::after { transform: rotate(45deg); }
+  .cl-body { padding: 0 22px 22px; animation: fade .35s ease; }
+  .cl-body > p { color: var(--ink-2); margin: 0 0 16px; }
+  .cl-sec + .cl-sec { margin-top: 18px; }
+  .cl-tag { display: inline-block; font: 700 10.5px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; padding: 6px 10px; border-radius: 7px; margin-bottom: 10px; }
+  .cl-tag.new { color: var(--teal); background: color-mix(in srgb, var(--teal) 14%, transparent); }
+  .cl-tag.fix { color: #e0913f; background: color-mix(in srgb, #f2a65a 16%, transparent); }
+  .cl-tag.chg { color: var(--violet); background: color-mix(in srgb, var(--violet) 14%, transparent); }
+  .cl-sec ul { margin: 0; padding-left: 20px; color: var(--ink-2); font-size: 15px; }
+  .cl-sec li { margin: 6px 0; } .cl-sec li::marker { color: var(--ink-3); }
+  .cl-sec li b { color: var(--ink); } .cl-sec li a { color: var(--teal); }
+  .cl-sec li ul { margin-top: 4px; font-size: 14px; }
+  .cl-more { margin: 8px auto 0; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .cl-empty { color: var(--ink-3); font-size: 14px; }
+  @media (max-width: 520px) { .cl-rel summary { flex-wrap: wrap; gap: 8px 12px; padding: 16px; } .cl-rel summary::after { order: 4; margin-left: auto; } .cl-rel .cnt { margin-left: 0; width: 100%; order: 5; } .cl-body { padding: 0 16px 18px; } }
 
-  footer { margin-top: 110px; border-top: 1px solid var(--line); padding: 34px 0 50px; color: var(--ink-3); font-size: 14px; }
-  .foot { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
-  .foot a { text-decoration: none; color: var(--ink-2); font-weight: 600; }
-  .foot a:hover { color: var(--purple); }
 
-  /* content is visible by default; the fade-in only applies when JavaScript runs */
-  .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
-  .js .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } .app-icon, .bubble { animation: none; } }
+  /* ===== Gaya "Tenang" (bawaan, sama dengan app): polos, netral, satu warna aksen, tanpa glow ===== */
+  [data-style="calm"] { --paper: #F5F5F7; --panel: #FFFFFF; --panel-2: #EEEEF1; --line: #E3E3E8; --grad: linear-gradient(115deg, #12a88d, #12a88d); --shadow: 0 18px 50px -28px rgba(15, 23, 42, .28); }
+  [data-style="calm"][data-theme="dark"] { --paper: #161618; --panel: #1C1C1F; --panel-2: #232327; --line: #2C2C31; --grad: linear-gradient(115deg, #3fd0b4, #3fd0b4); --shadow: 0 30px 70px -30px rgba(0, 0, 0, .6); }
+  [data-style="calm"] .hero::before, [data-style="calm"] .dots, [data-style="calm"] .phones::before, [data-style="calm"] .hero-phones .glow { display: none; }
+  [data-style="calm"] .grad-text { background: none; -webkit-text-fill-color: currentColor; color: var(--teal); animation: rise 1s cubic-bezier(.2,.8,.2,1) both !important; }
+  [data-style="calm"] .btn.primary, [data-style="calm"] .btn.primary:hover, [data-style="calm"] .soon-tag, [data-style="calm"] .announce, [data-style="calm"] .announce:hover { box-shadow: none; }
+  [data-style="calm"] .card::before { display: none; }
+  [data-style="calm"] .card:hover { transform: none; }
+  [data-style="calm"] .logo-img { filter: none; }
+  [data-style="calm"] .eyebrow::before { box-shadow: none; }
+  [data-style="calm"] .video-wrap .play span { box-shadow: none; }
+  [data-style="calm"] .window::after { display: none; }
+  [data-style="calm"] .store::after { display: none; }
+  [data-style="calm"] .chip { box-shadow: 0 8px 20px -12px rgba(0,0,0,.35); }
+  .style-btn { font: 700 11px var(--f-mono); width: auto; padding: 0 9px; letter-spacing: .04em; }
+
+  .faq { margin-top: 36px; border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+  .faq summary { cursor: pointer; list-style: none; font: 600 18px var(--f-display); display: flex; justify-content: space-between; gap: 20px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font: 400 24px/1 var(--f-mono); color: var(--ink-3); transition: transform .3s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { color: var(--ink-2); margin: 12px 0 0; max-width: 820px; animation: fade .35s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(-4px); } }
+
+  .donate { display: grid; grid-template-columns: 340px 1fr; gap: 64px; align-items: center; }
+  @media (max-width: 860px) { .donate { grid-template-columns: 1fr; gap: 36px; } .qris-wrap { max-width: 340px; margin: 0 auto; } }
+  .qris-card { display: block; background: #fff; border-radius: 18px; padding: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); transform: rotate(-2deg); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .qris-card:hover { transform: rotate(0) scale(1.02); }
+  .qris-card img { width: 100%; height: auto; border-radius: 8px; }
+  .qris-meta { display: flex; justify-content: space-between; font: 400 11px var(--f-mono); color: var(--ink-3); margin-top: 12px; }
+  .donate ol { padding-left: 0; list-style: none; counter-reset: d; margin: 18px 0 24px; }
+  .donate ol li { counter-increment: d; color: var(--ink-2); padding-left: 30px; position: relative; margin-bottom: 8px; }
+  .donate ol li::before { content: counter(d) "."; position: absolute; left: 0; font: 500 13px var(--f-mono); color: var(--teal); }
+  .donate .row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  footer { margin-top: 120px; border-top: 1px solid var(--line); padding: 40px 0 60px; color: var(--ink-3); font-size: 14px; }
+  footer .f { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer a { text-decoration: none; color: var(--ink-2); margin-right: 18px; }
+  footer a:hover { color: var(--ink); }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--panel); border: 1px solid var(--line); padding: 10px 16px; border-radius: 999px; font-size: 14px; opacity: 0; transition: all .3s; box-shadow: var(--shadow); z-index: 60; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+
+<style>
+  /* Djie Clean additions on top of the Djie Shell design system */
+  .logo-img { border-radius: 9px; }
+  .stage .window img { aspect-ratio: 1160 / 740; }
+  .shot img { width: 100%; aspect-ratio: 1160 / 740; object-fit: cover; object-position: top; }
+  .mods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 44px; }
+  @media (max-width: 1080px) { .mods { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px) { .mods { grid-template-columns: repeat(2, 1fr); } }
+  .mods .card { padding: 22px; }
+  .mods .card .ic { background: linear-gradient(140deg, color-mix(in srgb, var(--c) 75%, #fff), var(--c)); color: #fff; font-size: 19px; box-shadow: 0 10px 24px -12px var(--c); }
+  .mods .card h3 { font-size: 16px; }
+  .mods .card p { font-size: 13.5px; }
+  .group-tag { font: 500 10px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; display: block; }
+  .install-solo { grid-template-columns: 1.1fr 1fr; }
+  .install code.block { display: block; padding: 12px 14px; margin: -4px 0 18px 46px; word-break: normal; }
+  .reqs { list-style: none; padding: 0; margin: 0; }
+  .reqs li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: 14px; }
+  .reqs li b { color: var(--ink); min-width: 110px; }
+  .js-off .reveal { opacity: 1; transform: none; }
 </style>
 </head>
 <body>
-<header class="top" id="top">
+
+<header class="top">
   <div class="wrap bar">
     <a class="brand" href="#">
-      <img src="assets/brand/icon-512.png" alt="" />
-      <span><b>Djie <span>Clean</span></b><small data-i18n="brand.sub">Perawatan Mac</small></span>
+      <img class="logo-img" src="assets/brand/icon-512.png" alt="" width="34" height="34" />
+      <span><b>Djie Clean</b><small data-i18n="brand.sub">Pembersih &amp; perawatan Mac</small></span>
     </a>
-    <span class="ver" id="ver">v0.1.0</span>
+    <span class="ver" id="ver">0.1.0</span>
     <nav class="links">
       <a href="#fitur" data-i18n="nav.feat">Fitur</a>
       <a href="#peta-ruang" data-i18n="nav.lens">Peta Ruang</a>
-      <a href="#aman" data-i18n="nav.safe">Keamanan</a>
-      <a href="#install" data-i18n="nav.install">Install</a>
+      <a href="#monitor">Monitor</a>
+      <a href="#keamanan" data-i18n="nav.safe">Keamanan</a>
+      <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
       <a href="#donasi" data-i18n="nav.donate">Donasi</a>
     </nav>
     <div class="ctrls">
-      <div class="seg" id="lang"><button data-lang="id" class="on">ID</button><button data-lang="en">EN</button></div>
-      <a class="gh" href="https://github.com/masadjie/djie-clean" target="_blank" rel="noopener">
-        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <div class="seg" role="group" aria-label="Bahasa"><button data-lang="id" class="on">ID</button><button data-lang="en">EN</button></div>
+      <button class="icon-btn style-btn" id="styleBtn" aria-label="Gaya tema" title="Gaya tema: Tenang / Aurora">Aa</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Ganti tema">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+      </button>
+      <a class="gh" href="https://github.com/masadjie/djie-clean">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
         <span>GitHub</span>
+        <span class="stars" id="ghStars" title="Stars">★ 0</span>
       </a>
     </div>
   </div>
@@ -209,287 +506,460 @@
 
 <main>
   <section class="hero">
+    <div class="dots"></div>
     <div class="wrap">
-      <img class="app-icon" src="assets/brand/icon-512.png" alt="Ikon Djie Clean" />
-      <p class="eyebrow" style="margin-top:24px" data-i18n="hero.eyebrow">macOS · Gratis · Tanpa akun</p>
-      <h1><span data-i18n="hero.t1">Mac kamu,</span><br /><span class="grad-text" data-i18n="hero.t2">lega lagi.</span></h1>
-      <p class="lead" data-i18n="hero.lead">Bersihkan sampah sistem, temukan folder pemakan ruang, hapus app sampai ke akar, usir malware, dan pantau kesehatan Mac dari menu bar — semua dalam satu app yang ringan dan gratis.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://github.com/masadjie/djie-clean/releases/latest/download/Djie-Clean-macOS.dmg">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.2 1-4.1 2.5-1.8 3.1-.5 7.6 1.2 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-.9-2.4-4.1zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>
-          <span data-i18n="hero.dl">Download untuk Mac</span>
-        </a>
-        <a class="btn" href="#fitur" data-i18n="hero.more">Lihat fitur</a>
+      <a class="announce fade-up d1" href="#install"><span class="new"><i></i><span data-i18n="hero.new">BARU</span></span><span class="os"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.2 1-4.1 2.5-1.8 3.1-.5 7.6 1.2 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-.9-2.4-4.1zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg><span data-i18n="hero.ann">Rilis pertama untuk macOS</span></span><span class="arrow">→</span></a>
+      <span class="eyebrow fade-up d1" data-i18n="hero.eyebrow">Perawatan Mac · gratis · open source</span>
+      <h1><span class="ln"><span class="grad-text" data-i18n="hero.t1">Mac kamu,</span></span><span class="ln"><span data-i18n="hero.t2">lega lagi.</span></span></h1>
+      <p class="lead fade-up d2" data-i18n="hero.lead">Bersihkan sampah sistem, temukan folder pemakan ruang, hapus app sampai ke akar, usir malware, dan pantau kesehatan Mac dari menu bar — semua dalam satu app native yang ringan dan indah.</p>
+      <div class="cta fade-up d3">
+        <a class="btn primary" id="heroMac" href="https://github.com/masadjie/djie-clean/releases/latest/download/Djie-Clean-macOS.dmg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.2 1-4.1 2.5-1.8 3.1-.5 7.6 1.2 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-.9-2.4-4.1zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg><span data-i18n="hero.dl">Download untuk Mac</span></a>
+        <a class="btn" href="#fitur"><span data-i18n="hero.more">Lihat 21 fiturnya</span></a>
       </div>
-      <p class="meta" data-i18n="hero.meta">macOS 14 Sonoma ke atas · Apple Silicon & Intel · Bahasa Indonesia & English</p>
-      <div class="stage"><img src="assets/screens/smart-scan.jpg" alt="Pindai Cerdas di Djie Clean" /></div>
-      <div class="strip reveal">
-        <div><b>21</b><span data-i18n="st.1">alat perawatan</span></div>
-        <div><b>100%</b><span data-i18n="st.2">di Mac kamu, tanpa server</span></div>
-        <div><b>Trash</b><span data-i18n="st.3">dulu, baru hapus</span></div>
-        <div><b>Rp 0</b><span data-i18n="st.4">gratis selamanya</span></div>
+      <div class="meta fade-up d4"><span>macOS 14+ · <span class="sizeMac">DMG ±7 MB</span></span><span>Apple Silicon &amp; Intel</span><span data-i18n="hero.lang">Indonesia &amp; English</span></div>
+      <div class="proof fade-up d4">
+        <a class="pf" href="https://github.com/masadjie/djie-clean/stargazers" target="_blank" rel="noopener"><span class="ic">★</span><b id="pStars">0</b> <span data-i18n="pr.stars">star di GitHub</span></a>
+        <span class="pf"><span class="ic">↓</span><b id="pDl">0</b> <span data-i18n="pr.dl">kali diunduh</span></span>
+        <a class="pf star-cta" href="https://github.com/masadjie/djie-clean" target="_blank" rel="noopener"><span data-i18n="pr.give">Suka? Beri ⭐ di GitHub</span> <span class="arrow">→</span></a>
+      </div>
+
+      <div class="showcase" id="showcase">
+      <div class="pin">
+      <div class="stage reveal" id="stage">
+        <div class="chip c1"><i>●</i><span data-i18n="chip.1">Trash dulu, baru hapus</span></div>
+        <div class="chip c2"><i>⟳</i><span data-i18n="chip.2">Pantau di menu bar</span></div>
+        <div class="chip c3"><i>⚡</i><span data-i18n="chip.3">Hapus banyak sekaligus</span></div>
+        <div class="window"><img id="winImg" src="assets/screens/smart-scan.jpg" alt="Tampilan Djie Clean" width="1160" height="740" /></div>
+      </div>
+      <div class="pills" id="pills">
+        <button class="on" data-shot="smart-scan" data-i18n="pill.scan">Pindai Cerdas</button>
+        <button data-shot="space-map" data-i18n="pill.lens">Peta Ruang</button>
+        <button data-shot="monitor">Monitor</button>
+        <button data-shot="deep-clean">Deep Clean</button>
+        <button data-shot="large-files" data-i18n="pill.large">File Besar</button>
+        <button data-shot="maintenance" data-i18n="pill.maint">Perawatan</button>
+        <button data-shot="speedtest">Speedtest</button>
+        <button data-shot="about" data-i18n="pill.about">Tentang</button>
+        <button data-shot="donate" data-i18n="pill.donate">Donasi</button>
+      </div>
+      <div class="bar"><i></i></div>
+      </div>
       </div>
     </div>
   </section>
 
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b><span class="count" data-to="21">0</span><small data-i18n="st.1u">alat</small></b><p data-i18n="st.1">Dari sampah sistem sampai jaringan Wi-Fi, dalam satu app.</p></div>
+      <div class="stat"><b>0<small data-i18n="st.2u">server</small></b><p data-i18n="st.2">Tidak ada akun dan tidak ada server Djie Clean. Semua dipindai di Mac kamu.</p></div>
+      <div class="stat"><b><span class="count" data-to="100">0</span><small>%</small></b><p data-i18n="st.3">Yang dibersihkan masuk Trash dulu — salah pilih tinggal kembalikan.</p></div>
+      <div class="stat"><b>2<small data-i18n="st.4u">bahasa</small></b><p data-i18n="st.4">Bahasa Indonesia &amp; English, ikut bahasa sistem.</p></div>
+    </div>
+  </div>
+
   <section class="feat wrap" id="fitur">
-    <div class="head center reveal">
+    <div class="head reveal" style="text-align:center;margin:0 auto">
       <span class="eyebrow" data-i18n="f.eye">Fitur</span>
       <h2 data-i18n="f.t">Semua yang Mac kamu butuhkan.</h2>
-      <p class="lead" data-i18n="f.lead">Dari sampah sistem sampai jaringan Wi-Fi — dikelompokkan rapi, tiap modul punya animasi dan warnanya sendiri.</p>
+      <p class="lead" style="margin:0 auto" data-i18n="f.lead">21 alat perawatan, dikelompokkan rapi — tiap modul punya warna, animasi, dan pilihan banyak sekaligus.</p>
     </div>
     <div class="mods" id="mods"></div>
   </section>
 
   <section class="feat wrap" id="pindai-cerdas">
-    <div class="spot">
-      <div class="txt reveal">
-        <span class="eyebrow" data-i18n="s1.eye">Pindai Cerdas</span>
-        <h2 data-i18n="s1.t">Satu klik, semua beres.</h2>
-        <p class="lead" data-i18n="s1.lead">Lima kartu memindai bergantian — sampah, keamanan, tempat sampah, aplikasi dan file besar — lalu menunjukkan hasilnya dalam angka yang jelas.</p>
-        <ul>
-          <li data-i18n="s1.l1">Kartu yang sedang dipindai membesar dan menampilkan folder yang diperiksa</li>
-          <li data-i18n="s1.l2">Centang yang mau dibersihkan, tekan Jalankan, selesai</li>
-          <li data-i18n="s1.l3">Yang berisiko (seperti mengosongkan Trash) tidak pernah dicentang otomatis</li>
-        </ul>
+    <div class="split">
+      <div class="copy reveal">
+        <span class="eyebrow" data-i18n="sc.eye">Pindai Cerdas</span>
+        <h2 style="margin:16px 0 18px" data-i18n="sc.t">Satu klik,<br />semua beres.</h2>
+        <p data-i18n="sc.p">Lima kartu memindai bergantian — sampah, keamanan, Tempat Sampah, aplikasi, dan file besar — lalu menampilkan hasilnya dalam angka yang jelas. Centang yang mau dibersihkan, tekan Jalankan.</p>
+        <div class="spec">
+          <div><span class="k" data-i18n="sc.k1">Pembersihan</span><span class="v" data-i18n="sc.v1">Cache, log, laporan crash, sisa Xcode, cache npm/pip/cargo</span></div>
+          <div><span class="k" data-i18n="sc.k2">Keamanan</span><span class="v" data-i18n="sc.v2">App &amp; agen latar dengan tanda tangan tidak resmi</span></div>
+          <div><span class="k" data-i18n="sc.k3">Aman</span><span class="v" data-i18n="sc.v3">Mengosongkan Trash tidak pernah dicentang otomatis</span></div>
+        </div>
       </div>
-      <div class="shot reveal"><img src="assets/screens/smart-scan.jpg" alt="" /></div>
+      <div class="shot reveal"><img src="assets/screens/smart-scan.jpg" alt="Pindai Cerdas" loading="lazy" width="1160" height="740" /></div>
     </div>
   </section>
 
   <section class="feat wrap" id="peta-ruang">
-    <div class="spot rev">
-      <div class="bubbles reveal" aria-hidden="true">
-        <div class="bubble" style="width:44%;aspect-ratio:1;left:24%;top:14%"><span>Users<b>214 GB</b></span></div>
-        <div class="bubble" style="width:26%;aspect-ratio:1;left:66%;top:30%"><span>Applications<b>39 GB</b></span></div>
-        <div class="bubble" style="width:20%;aspect-ratio:1;left:60%;top:2%"><span>System<b>28 GB</b></span></div>
-        <div class="bubble" style="width:15%;aspect-ratio:1;left:8%;top:58%"><span>Library<b>12 GB</b></span></div>
-        <div class="bubble" style="width:12%;aspect-ratio:1;left:50%;top:70%"><span>opt</span></div>
-        <div class="bubble" style="width:9%;aspect-ratio:1;left:84%;top:72%"></div>
-        <div class="bubble" style="width:7%;aspect-ratio:1;left:10%;top:16%"></div>
-        <div class="bubble" style="width:8%;aspect-ratio:1;left:30%;top:80%"></div>
-      </div>
-      <div class="txt reveal">
-        <span class="eyebrow" data-i18n="s2.eye">Peta Ruang</span>
-        <h2 data-i18n="s2.t">Lihat disk sebagai gelembung.</h2>
-        <p class="lead" data-i18n="s2.lead">Makin besar gelembungnya, makin besar ruang yang dipakai. Klik untuk menyelam ke dalam folder sampai ketemu biangnya.</p>
-        <ul>
-          <li data-i18n="s2.l1">Daftar folder dengan centang di samping peta</li>
-          <li data-i18n="s2.l2">Mundur, maju dan jalur folder seperti di Finder</li>
-          <li data-i18n="s2.l3">Tinjau & hapus banyak folder sekaligus</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="feat wrap" id="file-besar">
-    <div class="spot">
-      <div class="txt reveal">
-        <span class="eyebrow" data-i18n="s3.eye">File Besar & Lama</span>
-        <h2 data-i18n="s3.t">Video lama? Installer terlupa?</h2>
-        <p class="lead" data-i18n="s3.lead">Semua file di atas 50 MB di folder rumahmu, lengkap dengan thumbnail, kapan terakhir dibuka dan filter per jenis.</p>
-        <ul>
-          <li data-i18n="s3.l1">Pilih banyak sekaligus — Shift-klik untuk satu rentang</li>
-          <li data-i18n="s3.l2">Pilihan cepat: "tidak dibuka 6 bulan", "> 1 GB"</li>
-          <li data-i18n="s3.l3">Semuanya masuk Trash dulu, masih bisa dikembalikan</li>
-        </ul>
-      </div>
-      <div class="shot reveal"><img src="assets/screens/large-files.jpg" alt="" /></div>
-    </div>
-  </section>
-
-  <section class="feat wrap" id="menu-bar">
-    <div class="spot rev">
-      <div class="menu reveal" aria-hidden="true">
-        <div class="mcard mhealth"><div><b data-i18n="m.h">Kesehatan Mac: <span>Baik</span></b><small>MacBook Pro 14″ · Apple M5</small></div><span style="font-size:30px">💻</span></div>
-        <div class="mcard"><small>Macintosh HD</small><strong data-i18n="m.d">73 GB kosong</strong><div class="meter"><i style="width:84%;--c:#3fd0b4"></i></div></div>
-        <div class="mgrid">
-          <div class="mcard"><small data-i18n="m.mem">Memori</small><strong>10,6 GB</strong><div class="meter"><i style="width:66%;--c:#ffc85a"></i></div></div>
-          <div class="mcard"><small>CPU</small><strong>18%</strong><div class="meter"><i style="width:18%;--c:#ff7b7b"></i></div></div>
-          <div class="mcard"><small data-i18n="m.net">Jaringan</small><strong>↓ 4,2 MB/s</strong></div>
-          <div class="mcard"><small data-i18n="m.bat">Baterai</small><strong>93%</strong><div class="meter"><i style="width:93%;--c:#b6f06a"></i></div></div>
+    <div class="split rev">
+      <div class="copy reveal">
+        <span class="eyebrow" data-i18n="sl.eye">Peta Ruang</span>
+        <h2 style="margin:16px 0 18px" data-i18n="sl.t">Lihat disk<br />sebagai gelembung.</h2>
+        <p data-i18n="sl.p">Makin besar gelembungnya, makin besar ruang yang dipakai. Klik untuk menyelam ke dalam folder sampai ketemu biangnya — lalu tinjau dan hapus beberapa sekaligus.</p>
+        <div class="spec">
+          <div><span class="k" data-i18n="sl.k1">Peta</span><span class="v" data-i18n="sl.v1">Gelembung melayang, membesar saat disorot, zoom masuk folder</span></div>
+          <div><span class="k" data-i18n="sl.k2">Daftar</span><span class="v" data-i18n="sl.v2">Ukuran &amp; jumlah item, centang, Shift-klik untuk satu rentang</span></div>
+          <div><span class="k" data-i18n="sl.k3">Navigasi</span><span class="v" data-i18n="sl.v3">Mundur, maju, dan jalur folder seperti Finder</span></div>
         </div>
-        <div class="mfoot"><span>⌁</span><span data-i18n="m.open">Buka Djie Clean</span><span>⚙︎</span></div>
       </div>
-      <div class="txt reveal">
-        <span class="eyebrow" data-i18n="s4.eye">Menu bar</span>
-        <h2 data-i18n="s4.t">Kesehatan Mac, sekali lirik.</h2>
-        <p class="lead" data-i18n="s4.lead">Klik ikon Djie Clean di menu bar: disk, memori, CPU, jaringan, baterai dan app paling berat — dengan tombol keluar paksa.</p>
-        <ul>
-          <li data-i18n="s4.l1">Notifikasi saat disk hampir penuh, CPU/memori tinggi, atau baterai lemah</li>
-          <li data-i18n="s4.l2">Jalan otomatis saat login, hemat daya di latar</li>
-          <li data-i18n="s4.l3">Spesifikasi lengkap MacBook di halaman Monitor</li>
-        </ul>
-      </div>
+      <div class="shot reveal"><img src="assets/screens/space-map.jpg" alt="Peta Ruang Macintosh HD" loading="lazy" width="1160" height="740" /></div>
     </div>
   </section>
 
-  <div class="wrap"><div class="tint">
-  <section class="feat" id="aman">
-    <div class="head center reveal">
-      <span class="eyebrow" data-i18n="a.eye">Keamanan</span>
-      <h2 data-i18n="a.t">Berani bersih, tetap aman.</h2>
-    </div>
-    <div class="safe">
-      <div class="reveal"><span class="em">🗑️</span><h3 data-i18n="a.1t">Trash dulu</h3><p data-i18n="a.1">Semua yang dibersihkan dipindah ke Trash dan masih bisa dikembalikan. Hanya Kosongkan Trash & Penghapus Permanen yang menghapus selamanya — selalu dengan konfirmasi.</p></div>
-      <div class="reveal"><span class="em">🔒</span><h3 data-i18n="a.2t">Password tetap milikmu</h3><p data-i18n="a.2">Tugas yang butuh hak admin memakai kotak password bawaan macOS. Djie Clean tidak pernah melihat atau menyimpan password.</p></div>
-      <div class="reveal"><span class="em">🛰️</span><h3 data-i18n="a.3t">Tanpa server, tanpa akun</h3><p data-i18n="a.3">Pemindaian berjalan di Mac kamu. Koneksi keluar hanya untuk cek pembaruan app, Speedtest & IP publik — dan hanya saat kamu memintanya.</p></div>
+  <section class="feat wrap" id="monitor">
+    <div class="split">
+      <div class="copy reveal">
+        <span class="eyebrow">Monitor &amp; menu bar</span>
+        <h2 style="margin:16px 0 18px" data-i18n="mo.t">Kesehatan Mac,<br />sekali lirik.</h2>
+        <p data-i18n="mo.p">Klik ikon Djie Clean di menu bar untuk melihat disk, memori, CPU, jaringan, baterai, dan app paling berat — lengkap dengan tombol keluar paksa. Halaman Monitor juga menampilkan spesifikasi lengkap MacBook-mu.</p>
+        <div class="spec">
+          <div><span class="k" data-i18n="mo.k1">Live</span><span class="v" data-i18n="mo.v1">Grafik CPU &amp; jaringan tiap 2 detik, app terberat dengan Keluar / Paksa keluar</span></div>
+          <div><span class="k" data-i18n="mo.k2">Peringatan</span><span class="v" data-i18n="mo.v2">Notifikasi saat disk hampir penuh, CPU/memori tinggi, atau baterai lemah</span></div>
+          <div><span class="k" data-i18n="mo.k3">Spesifikasi</span><span class="v" data-i18n="mo.v3">Chip, inti CPU/GPU, RAM, SSD, layar, kesehatan baterai, firmware</span></div>
+        </div>
+      </div>
+      <div class="shot reveal"><img src="assets/screens/monitor.jpg" alt="Monitor Djie Clean" loading="lazy" width="1160" height="740" /></div>
     </div>
   </section>
-  </div></div>
+
+  <section class="feat wrap" id="deep-clean">
+    <div class="split rev">
+      <div class="copy reveal">
+        <span class="eyebrow">Deep Clean</span>
+        <h2 style="margin:16px 0 18px" data-i18n="dc.t">Bersih sampai<br />ke dalam.</h2>
+        <p data-i18n="dc.p">Lebih dalam dari cache biasa: browser, app sandbox, Electron, lampiran Mail, backup iPhone lama, sisa Xcode, sampai <code>node_modules</code> dari proyek yang sudah lama tidak disentuh.</p>
+        <div class="spec">
+          <div><span class="k" data-i18n="dc.k1">Lampiran Chat</span><span class="v" data-i18n="dc.v1">Foto, video, voice note &amp; dokumen WhatsApp, Telegram, Pesan — per chat</span></div>
+          <div><span class="k" data-i18n="dc.k2">Cloud</span><span class="v" data-i18n="dc.v2">Hapus salinan lokal iCloud, Google Drive, OneDrive — file tetap di cloud</span></div>
+          <div><span class="k" data-i18n="dc.k3">Kembar</span><span class="v" data-i18n="dc.v3">File duplikat dicek byte demi byte, foto mirip dinilai dengan Vision</span></div>
+        </div>
+      </div>
+      <div class="shot reveal"><img src="assets/screens/deep-clean.jpg" alt="Deep Clean" loading="lazy" width="1160" height="740" /></div>
+    </div>
+  </section>
+
+  <section class="feat wrap" id="perawatan">
+    <div class="split">
+      <div class="copy reveal">
+        <span class="eyebrow" data-i18n="mt.eye">Perawatan</span>
+        <h2 style="margin:16px 0 18px" data-i18n="mt.t">Mac lambat?<br />Rawat sekali klik.</h2>
+        <p data-i18n="mt.p">Skrip perawatan untuk Mac yang terasa lambat atau aneh. Tugas yang butuh hak admin memakai kotak password bawaan macOS — Djie Clean tidak pernah melihat password-mu.</p>
+        <div class="spec">
+          <div><span class="k">Sistem</span><span class="v" data-i18n="mt.v1">DNS, RAM, Spotlight, Launch Services, Quick Look, font, snapshot Time Machine</span></div>
+          <div><span class="k">Developer</span><span class="v" data-i18n="mt.v2">Homebrew, npm, simulator iOS, Docker / OrbStack</span></div>
+          <div><span class="k" data-i18n="mt.k3">Jaringan</span><span class="v" data-i18n="mt.v3">Scan perangkat di Wi-Fi, Speedtest, password Wi-Fi tersimpan + QR</span></div>
+        </div>
+      </div>
+      <div class="shot reveal"><img src="assets/screens/maintenance.jpg" alt="Perawatan" loading="lazy" width="1160" height="740" /></div>
+    </div>
+  </section>
+
+  <section class="feat wrap" id="keamanan">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="s.eye">Keamanan &amp; privasi</span>
+      <h2 data-i18n="s.t">Berani bersih,<br />tetap aman.</h2>
+      <p class="lead" data-i18n="s.lead">Djie Clean tidak punya akun dan tidak punya server. Semua pemindaian berjalan di Mac kamu, dan semua yang dibersihkan masuk Trash dulu.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></div>
+        <h3 data-i18n="s.c1">Trash dulu</h3><p data-i18n="s.c1p">Semua yang dibersihkan bisa dikembalikan. Hanya Kosongkan Trash &amp; Penghapus Permanen yang menghapus selamanya — selalu dengan konfirmasi.</p></div>
+      <div class="card reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3 data-i18n="s.c2">Password tetap milikmu</h3><p data-i18n="s.c2p">Tugas admin memakai kotak password macOS sendiri. Password Wi-Fi hanya terbuka setelah macOS meminta izinmu.</p></div>
+      <div class="card reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3 data-i18n="s.c3">Perlindungan Malware</h3><p data-i18n="s.c3p">Adware &amp; malware Mac yang dikenal, app bajakan, agen tak resmi, ekstensi browser berisiko, plus status Gatekeeper, SIP, Firewall, FileVault.</p></div>
+    </div>
+  </section>
 
   <section class="feat wrap" id="install">
-    <div class="head center reveal">
+    <div class="head reveal">
       <span class="eyebrow">Install</span>
       <h2 data-i18n="i.t">Download. Buka. Lega.</h2>
-      <p class="lead" data-i18n="i.lead">Gratis selamanya, tanpa iklan. Ada masalah atau ide fitur? Ceritakan lewat GitHub.</p>
+      <p class="lead" data-i18n="i.lead">Gratis selamanya, tanpa iklan. Kalau ada masalah atau ide fitur, ceritakan lewat GitHub.</p>
     </div>
-    <div class="install">
+    <div class="install install-solo">
       <div class="card reveal">
-        <h3 style="margin-bottom:12px">macOS</h3>
+        <h3 style="margin-bottom:18px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.2 1-4.1 2.5-1.8 3.1-.5 7.6 1.2 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-.9-2.4-4.1zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>macOS</h3>
         <ol class="steps">
           <li data-i18n="i.s1">Download file <b>.dmg</b>, buka, lalu seret <b>Djie Clean</b> ke folder Applications.</li>
-          <li data-i18n="i.s2">App belum dinotarisasi Apple. Saat pertama dibuka, buka <b>System Settings → Privacy &amp; Security</b> lalu klik <b>Open Anyway</b>.</li>
+          <li data-i18n="i.s2">App belum dinotarisasi Apple (butuh akun developer berbayar). Saat pertama dibuka, buka <b>System Settings → Privacy &amp; Security</b> lalu klik <b>Open Anyway</b>.</li>
           <li data-i18n="i.s3">Kalau muncul pesan "rusak", jalankan sekali di Terminal:</li>
         </ol>
-        <code>xattr -cr "/Applications/Djie Clean.app"</code>
-        <ol class="steps" start="4">
+        <code class="block">xattr -cr "/Applications/Djie Clean.app"</code>
+        <ol class="steps" start="4" style="counter-reset: s 3">
           <li data-i18n="i.s4">Beri <b>Akses Disk Penuh</b> saat diminta — layar izin di app memandu langkahnya.</li>
         </ol>
-        <p style="margin-top:18px"><a class="btn primary" href="https://github.com/masadjie/djie-clean/releases/latest/download/Djie-Clean-macOS.dmg" data-i18n="i.dl">Download .dmg</a></p>
+        <a class="btn primary" id="dlMac" href="https://github.com/masadjie/djie-clean/releases/latest/download/Djie-Clean-macOS.dmg" data-i18n="i.dl">Download .dmg</a>
+        <p class="arch"><a href="https://github.com/masadjie/djie-clean/releases" data-i18n="i.all">Semua versi &amp; catatan rilis →</a></p>
       </div>
       <div class="card reveal">
         <h3 style="margin-bottom:12px" data-i18n="i.req">Kebutuhan</h3>
-        <p class="req" data-i18n="i.r1"><b>macOS 14 Sonoma</b> atau lebih baru</p>
-        <p class="req" data-i18n="i.r2"><b>Apple Silicon</b> (M1–M5) atau <b>Intel</b></p>
-        <p class="req" data-i18n="i.r3"><b>±10 MB</b> ruang disk</p>
-        <p class="req" data-i18n="i.r4">Bahasa <b>Indonesia</b> & <b>English</b> — ikut bahasa sistem, bisa diganti di Tentang</p>
-        <p class="req"><a href="https://github.com/masadjie/djie-clean/releases" data-i18n="i.all">Semua versi & catatan rilis →</a></p>
+        <ul class="reqs">
+          <li><b>macOS</b><span data-i18n="i.r1">14 Sonoma atau lebih baru</span></li>
+          <li><b>Chip</b><span data-i18n="i.r2">Apple Silicon (M1–M5) atau Intel — satu DMG universal</span></li>
+          <li><b data-i18n="i.k3">Ukuran</b><span class="sizeMac">DMG ±7 MB</span></li>
+          <li><b data-i18n="i.k4">Bahasa</b><span data-i18n="i.r4">Indonesia &amp; English, bisa diganti di Tentang</span></li>
+          <li><b data-i18n="i.k5">Izin</b><span data-i18n="i.r5">Akses Disk Penuh (wajib), Manajemen Aplikasi (untuk Uninstaller)</span></li>
+        </ul>
+        <p class="arch" data-i18n="i.family">Satu keluarga dengan <a href="https://masadjie.github.io/djie-shell/">Djie Shell</a> — SSH client gratis untuk Mac, Windows &amp; Linux.</p>
       </div>
     </div>
   </section>
 
   <section class="feat wrap" id="faq">
-    <div class="head center reveal"><span class="eyebrow">FAQ</span><h2 data-i18n="q.t">Pertanyaan umum</h2></div>
-    <details class="reveal"><summary data-i18n="q.1q">Apakah Djie Clean benar-benar gratis?</summary><p data-i18n="q.1a">Ya. Tanpa iklan, tanpa versi berbayar, tanpa batas. Kalau bermanfaat, kamu bisa traktir kopi lewat Saweria.</p></details>
-    <details class="reveal"><summary data-i18n="q.2q">Apakah aman untuk file saya?</summary><p data-i18n="q.2a">Djie Clean hanya menyentuh cache, log dan file yang kamu pilih sendiri. Semua dipindah ke Trash dulu, jadi kalau salah pilih tinggal dikembalikan dari Trash.</p></details>
-    <details class="reveal"><summary data-i18n="q.3q">Kenapa butuh Akses Disk Penuh?</summary><p data-i18n="q.3a">macOS melindungi banyak folder (Trash, Mail, Safari, media WhatsApp). Tanpa izin ini, hasil pemindaian tidak lengkap. Datanya tetap tidak keluar dari Mac kamu.</p></details>
-    <details class="reveal"><summary data-i18n="q.4q">Bisa membaca media WhatsApp?</summary><p data-i18n="q.4a">Bisa. Modul Lampiran Chat menampilkan foto, video, voice note dan dokumen WhatsApp per chat (juga Telegram, Pesan, Signal & rekaman Zoom), jadi kamu bisa membuang yang tidak perlu tanpa menghapus chat-nya.</p></details>
-    <details class="reveal"><summary data-i18n="q.5q">Kenapa muncul peringatan "pengembang tidak dikenal"?</summary><p data-i18n="q.5a">App belum dinotarisasi karena butuh akun developer Apple berbayar. Ikuti langkah di bagian Install untuk membukanya. Kode sumbernya terbuka di GitHub.</p></details>
+    <div class="head reveal"><span class="eyebrow">FAQ</span><h2 data-i18n="q.t">Yang sering ditanyakan.</h2></div>
+    <div class="faq reveal">
+      <details><summary data-i18n="q.1">Benar-benar gratis?</summary><p data-i18n="q.1a">Ya. Lisensi MIT, tanpa iklan, tanpa langganan, tanpa batas. Donasi lewat Saweria sifatnya sukarela.</p></details>
+      <details><summary data-i18n="q.2">Apakah aman untuk file saya?</summary><p data-i18n="q.2a">Djie Clean hanya menyentuh cache, log, dan file yang kamu pilih sendiri. Semuanya dipindah ke Trash dulu, jadi kalau salah pilih tinggal dikembalikan.</p></details>
+      <details><summary data-i18n="q.3">Kenapa butuh Akses Disk Penuh?</summary><p data-i18n="q.3a">macOS melindungi banyak folder (Trash, Mail, Safari, media WhatsApp). Tanpa izin ini hasil pemindaian tidak lengkap. Datamu tetap tidak keluar dari Mac.</p></details>
+      <details><summary data-i18n="q.4">Bisa membersihkan media WhatsApp?</summary><p data-i18n="q.4a">Bisa. Lampiran Chat menampilkan foto, video, voice note, dan dokumen WhatsApp per chat (juga Telegram, Pesan, Signal, dan rekaman Zoom), jadi kamu bisa membuang yang tidak perlu tanpa menghapus chat-nya.</p></details>
+      <details><summary data-i18n="q.5">Kenapa muncul peringatan saat dibuka?</summary><p data-i18n="q.5a">App belum dinotarisasi karena butuh akun developer Apple berbayar. Ikuti langkah di bagian Install untuk membukanya. Kode sumbernya terbuka di GitHub.</p></details>
+      <details><summary data-i18n="q.6">Apa bedanya dengan CleanMyMac?</summary><p data-i18n="q.6a">Fiturnya mirip — pembersihan, peta ruang, uninstaller, malware, perawatan, menu bar — tapi Djie Clean gratis, open source, berbahasa Indonesia, dan tidak butuh akun.</p></details>
+    </div>
   </section>
 
   <section class="feat wrap" id="donasi">
-    <div class="donate reveal">
-      <img src="assets/saweria-qr.png" alt="QR Saweria" />
-      <div>
+    <div class="donate">
+      <div class="qris-wrap reveal">
+        <a class="qris-card" href="https://saweria.co/adjiedotapk" target="_blank" rel="noopener"><img src="assets/saweria-qr.png" alt="QR code ke halaman Saweria (saweria.co/adjiedotapk)" width="600" height="600" /></a>
+        <div class="qris-meta"><span>Saweria</span><span>saweria.co/adjiedotapk</span></div>
+      </div>
+      <div class="reveal">
         <span class="eyebrow" data-i18n="d.eye">Donasi</span>
-        <h2 style="font-size:clamp(30px,4vw,44px);margin:12px 0" data-i18n="d.t">Traktir kopi buat Djie Clean ☕️</h2>
-        <p class="lead" data-i18n="d.lead">Djie Clean dibuat oleh Adjie Kurniawan dan dibagikan gratis. Donasi membantu fitur berikutnya lahir lebih cepat.</p>
-        <div class="pay"><span>QRIS</span><span>GoPay</span><span>OVO</span><span>DANA</span><span>LinkAja</span></div>
-        <a class="btn primary" href="https://saweria.co/adjiedotapk" target="_blank" rel="noopener" data-i18n="d.btn">Dukung lewat Saweria</a>
+        <h2 style="margin:16px 0 18px" data-i18n="d.t">Traktir kopi<br />pembuatnya.</h2>
+        <p class="lead" data-i18n="d.p">Djie Clean dibuat oleh <b>Adjie Kurniawan</b> dan dibagikan gratis. Donasi membantu fitur berikutnya lahir lebih cepat.</p>
+        <ol>
+          <li data-i18n="d.s1">Buka halaman Saweria, atau scan QR code dari HP.</li>
+          <li data-i18n="d.s2">Isi nominal seikhlasnya dan pesan (boleh pakai nama samaran).</li>
+          <li data-i18n="d.s3">Bayar lewat QRIS, GoPay, OVO, DANA, atau LinkAja — selesai, tanpa perlu kirim bukti transfer.</li>
+        </ol>
+        <div class="row">
+          <a class="btn primary" href="https://saweria.co/adjiedotapk" target="_blank" rel="noopener" data-i18n="d.btn">Dukung lewat Saweria</a>
+          <button class="btn" id="copyLink" data-i18n="d.copy">Salin link</button>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <span>© 2026 Adjie Kurniawan · <span data-i18n="ft.made">Dibuat di Indonesia</span> 🇮🇩</span>
-    <span style="display:flex;gap:18px;flex-wrap:wrap">
-      <a href="https://masadjie.github.io/djie-shell/">Djie Shell</a>
+  <div class="wrap f">
+    <span>© 2026 Adjie Kurniawan · <span data-i18n="ft.lic">Lisensi MIT</span></span>
+    <span>
       <a href="https://github.com/masadjie/djie-clean">GitHub</a>
-      <a href="https://github.com/masadjie/djie-clean/releases" data-i18n="ft.rel">Rilis</a>
-      <a href="https://saweria.co/adjiedotapk">Saweria</a>
-      <span>MIT License</span>
+      <a href="https://github.com/masadjie/djie-clean/releases" data-i18n="ft.rel">Semua rilis</a>
+      <a href="https://github.com/masadjie/djie-clean/issues" data-i18n="ft.bug">Laporkan bug</a>
+      <a href="https://masadjie.github.io/djie-shell/">Djie Shell</a>
     </span>
   </div>
 </footer>
+<div class="toast" id="toast"></div>
 
 <script>
-document.documentElement.classList.add("js");
-const MODS = [
-  ["🪄", "#f06ad8", "Pindai Cerdas", "Smart Scan", "Semua pemeriksaan dalam sekali klik.", "Every check in one click."],
-  ["📊", "#5b9cf5", "Monitor", "Monitor", "Disk, RAM, CPU, jaringan, baterai & spesifikasi Mac.", "Disk, RAM, CPU, network, battery & Mac specs."],
-  ["🫧", "#7ee08a", "Sampah Sistem", "System Junk", "Cache, log, laporan crash & sisa build.", "Caches, logs, crash reports & build leftovers."],
-  ["🎯", "#3fd0b4", "Deep Clean", "Deep Clean", "Cache browser, backup iPhone lama, node_modules usang.", "Browser caches, old iPhone backups, stale node_modules."],
-  ["💬", "#4ade80", "Lampiran Chat", "Chat Attachments", "Media WhatsApp, Telegram & Pesan per chat.", "WhatsApp, Telegram & Messages media per chat."],
-  ["☁️", "#7cc4ff", "Pembersihan Cloud", "Cloud Cleanup", "Hapus salinan lokal iCloud & Google Drive, file tetap di cloud.", "Remove local copies of iCloud & Google Drive files; they stay in the cloud."],
-  ["🗑️", "#ff8a65", "Tempat Sampah", "Trash", "Lihat isi Trash, hapus pilihan atau kosongkan semua.", "Browse the Trash, delete some or empty it all."],
-  ["🫧", "#e879f9", "Peta Ruang", "Space Map", "Peta gelembung folder pemakan ruang.", "A bubble map of the folders eating your disk."],
-  ["🔎", "#38bdf8", "File Besar & Lama", "Large & Old Files", "Video & installer besar yang terlupa.", "Forgotten big videos & installers."],
-  ["📑", "#a78bfa", "File Duplikat", "Duplicates", "Salinan yang sama persis, dicek byte demi byte.", "Exact copies, checked byte by byte."],
-  ["🖼️", "#fbbf24", "Foto Mirip", "Similar Photos", "Jepretan beruntun & screenshot dobel.", "Burst shots & repeated screenshots."],
-  ["🔥", "#fb7185", "Penghapus Permanen", "Shredder", "Hapus tanpa lewat Trash, termasuk file terkunci.", "Delete without the Trash, even locked files."],
-  ["🛡️", "#f472b6", "Perlindungan Malware", "Malware Protection", "Adware, app bajakan, agen tak resmi & status keamanan.", "Adware, cracked apps, unofficial agents & security status."],
-  ["✋", "#c084fc", "Privasi", "Privacy", "Riwayat, cookie & jejak digital browser.", "Browser history, cookies & digital traces."],
-  ["🧩", "#c084fc", "Uninstaller", "Uninstaller", "Hapus banyak app sekaligus sampai sisa filenya.", "Remove many apps at once, leftovers included."],
-  ["⬇️", "#60a5fa", "Pembaruan Aplikasi", "App Updates", "Cek versi baru dari App Store, Sparkle & Homebrew.", "New versions from the App Store, Sparkle & Homebrew."],
-  ["⚡", "#facc15", "Startup & Agen", "Startup & Agents", "Program yang diam-diam jalan di latar.", "Programs quietly running in the background."],
-  ["🔧", "#fb923c", "Perawatan", "Maintenance", "DNS, RAM, Spotlight, Time Machine, Homebrew, Docker.", "DNS, RAM, Spotlight, Time Machine, Homebrew, Docker."],
-  ["🌐", "#2dd4bf", "Scan Jaringan", "Network Scan", "Siapa saja yang terhubung ke Wi-Fi-mu.", "Who is connected to your Wi-Fi."],
-  ["🚀", "#34d399", "Speedtest", "Speedtest", "Kecepatan unduh, unggah & responsivitas.", "Download, upload & responsiveness."],
-  ["📶", "#60a5fa", "Password Wi-Fi", "Wi-Fi Passwords", "Lihat & bagikan password tersimpan lewat QR.", "View & share saved passwords with a QR code."],
-];
+// Bahasa: Indonesia ditulis di HTML, Inggris di sini.
 const EN = {
-  "brand.sub": "Mac maintenance", "nav.feat": "Features", "nav.lens": "Space Map", "nav.safe": "Safety", "nav.install": "Install", "nav.donate": "Donate",
-  "hero.eyebrow": "macOS · Free · No account", "hero.t1": "Your Mac,", "hero.t2": "breathing again.",
-  "hero.lead": "Clean system junk, find the folders eating your disk, remove apps down to the last leftover, kick out malware and watch your Mac's health from the menu bar — all in one light, free app.",
-  "hero.dl": "Download for Mac", "hero.more": "See features", "hero.meta": "macOS 14 Sonoma or later · Apple Silicon & Intel · English & Bahasa Indonesia",
-  "st.1": "care tools", "st.2": "on your Mac, no servers", "st.3": "first, then delete", "st.4": "free forever",
-  "f.eye": "Features", "f.t": "Everything your Mac needs.", "f.lead": "From system junk to Wi-Fi networks — neatly grouped, each module with its own colour and motion.",
-  "s1.eye": "Smart Scan", "s1.t": "One click, all done.", "s1.lead": "Five cards scan in turn — junk, security, trash, apps and large files — then show the results in clear numbers.",
-  "s1.l1": "The card being scanned grows and shows the folders it checks", "s1.l2": "Tick what to clean, press Run, done", "s1.l3": "Risky actions (like emptying the Trash) are never ticked for you",
-  "s2.eye": "Space Map", "s2.t": "See your disk as bubbles.", "s2.lead": "The bigger the bubble, the more space it takes. Click to dive into a folder until you find the culprit.",
-  "s2.l1": "A ticked folder list next to the map", "s2.l2": "Back, forward and a path bar like Finder", "s2.l3": "Review & remove many folders at once",
-  "s3.eye": "Large & Old Files", "s3.t": "Old videos? Forgotten installers?", "s3.lead": "Every file over 50 MB in your home folder, with thumbnails, when it was last opened and filters by type.",
-  "s3.l1": "Select many at once — Shift-click for a range", "s3.l2": "Quick picks: \"unopened for 6 months\", \"> 1 GB\"", "s3.l3": "Everything goes to the Trash first, so it can be restored",
-  "m.h": "Mac Health: <span>Good</span>", "m.d": "73 GB free", "m.mem": "Memory", "m.net": "Network", "m.bat": "Battery", "m.open": "Open Djie Clean",
-  "s4.eye": "Menu bar", "s4.t": "Mac health at a glance.", "s4.lead": "Click the Djie Clean icon in the menu bar: disk, memory, CPU, network, battery and the heaviest apps — with force quit.",
-  "s4.l1": "Notifications when the disk is almost full, CPU/memory is high or the battery is low", "s4.l2": "Starts at login, easy on power in the background", "s4.l3": "Full MacBook specs on the Monitor page",
-  "a.eye": "Safety", "a.t": "Clean boldly, stay safe.", "a.1t": "Trash first",
-  "a.1": "Everything you clean is moved to the Trash and can be restored. Only Empty Trash & the Shredder delete for good — always with a confirmation.",
-  "a.2t": "Your password stays yours", "a.2": "Tasks that need admin rights use macOS's own password dialog. Djie Clean never sees or stores passwords.",
-  "a.3t": "No servers, no account", "a.3": "Scans run on your Mac. Outgoing connections are only for app update checks, Speedtest & public IP — and only when you ask.",
+  "brand.sub": "Mac cleaner &amp; care", "nav.feat": "Features", "nav.lens": "Space Map", "nav.safe": "Safety", "nav.donate": "Donate",
+  "hero.new": "NEW", "hero.ann": "First release for macOS", "hero.eyebrow": "Mac care · free · open source",
+  "hero.t1": "Your Mac,", "hero.t2": "breathing again.",
+  "hero.lead": "Clean system junk, find the folders eating your disk, remove apps down to the last leftover, kick out malware and watch your Mac's health from the menu bar — all in one light, native, beautiful app.",
+  "hero.dl": "Download for Mac", "hero.more": "See all 21 tools", "hero.lang": "English &amp; Indonesian",
+  "pr.stars": "stars on GitHub", "pr.dl": "downloads", "pr.give": "Like it? Give a ⭐ on GitHub",
+  "chip.1": "Trash first, then delete", "chip.2": "Lives in the menu bar", "chip.3": "Remove many at once",
+  "pill.scan": "Smart Scan", "pill.lens": "Space Map", "pill.large": "Large Files", "pill.maint": "Maintenance", "pill.about": "About", "pill.donate": "Donate",
+  "st.1u": "tools", "st.1": "From system junk to Wi-Fi networks, in one app.",
+  "st.2u": "servers", "st.2": "No account and no Djie Clean servers. Everything is scanned on your Mac.",
+  "st.3": "Everything cleaned goes to the Trash first — a wrong pick is easy to restore.",
+  "st.4u": "languages", "st.4": "English &amp; Bahasa Indonesia, following your system.",
+  "f.eye": "Features", "f.t": "Everything your Mac needs.", "f.lead": "21 care tools, neatly grouped — each module with its own colour, motion and multi-select.",
+  "sc.eye": "Smart Scan", "sc.t": "One click,<br />all done.", "sc.p": "Five cards scan in turn — junk, security, Trash, apps and large files — then show clear numbers. Tick what to clean and press Run.",
+  "sc.k1": "Cleanup", "sc.v1": "Caches, logs, crash reports, Xcode leftovers, npm/pip/cargo caches",
+  "sc.k2": "Security", "sc.v2": "Apps &amp; background agents with unofficial signatures",
+  "sc.k3": "Safe", "sc.v3": "Emptying the Trash is never ticked for you",
+  "sl.eye": "Space Map", "sl.t": "See your disk<br />as bubbles.", "sl.p": "The bigger the bubble, the more space it takes. Click to dive into a folder until you find the culprit — then review and remove several at once.",
+  "sl.k1": "Map", "sl.v1": "Floating bubbles that grow on hover and zoom into folders", "sl.k2": "List", "sl.v2": "Size &amp; item count, checkboxes, Shift-click for a range", "sl.k3": "Navigate", "sl.v3": "Back, forward and a path bar like Finder",
+  "mo.t": "Mac health,<br />at a glance.", "mo.p": "Click the Djie Clean icon in the menu bar for disk, memory, CPU, network, battery and the heaviest apps — with force quit. The Monitor page also shows your MacBook's full specs.",
+  "mo.k1": "Live", "mo.v1": "CPU &amp; network graphs every 2 seconds, heaviest apps with Quit / Force quit",
+  "mo.k2": "Alerts", "mo.v2": "Notifications when the disk is almost full, CPU/memory is high or the battery is low",
+  "mo.k3": "Specs", "mo.v3": "Chip, CPU/GPU cores, RAM, SSD, display, battery health, firmware",
+  "dc.t": "Clean all<br />the way down.", "dc.p": "Deeper than ordinary caches: browsers, sandboxed apps, Electron apps, Mail attachments, old iPhone backups, Xcode leftovers, even <code>node_modules</code> from projects you haven't touched in ages.",
+  "dc.k1": "Chat attachments", "dc.v1": "WhatsApp, Telegram &amp; Messages photos, videos, voice notes &amp; documents — per chat",
+  "dc.k2": "Cloud", "dc.v2": "Remove local copies of iCloud, Google Drive, OneDrive files — they stay in the cloud",
+  "dc.k3": "Twins", "dc.v3": "Duplicates checked byte by byte, similar photos judged with Vision",
+  "mt.eye": "Maintenance", "mt.t": "Mac feels slow?<br />One-click care.", "mt.p": "Maintenance scripts for a Mac that feels slow or odd. Tasks that need admin rights use macOS's own password dialog — Djie Clean never sees your password.",
+  "mt.v1": "DNS, RAM, Spotlight, Launch Services, Quick Look, fonts, Time Machine snapshots", "mt.v2": "Homebrew, npm, iOS simulators, Docker / OrbStack",
+  "mt.k3": "Network", "mt.v3": "Scan devices on your Wi-Fi, Speedtest, saved Wi-Fi passwords + QR",
+  "s.eye": "Safety &amp; privacy", "s.t": "Clean boldly,<br />stay safe.", "s.lead": "Djie Clean has no account and no servers. Every scan runs on your Mac, and everything you clean goes to the Trash first.",
+  "s.c1": "Trash first", "s.c1p": "Everything you clean can be restored. Only Empty Trash &amp; the Shredder delete for good — always with a confirmation.",
+  "s.c2": "Your password stays yours", "s.c2p": "Admin tasks use macOS's own password dialog. Wi-Fi passwords only open after macOS asks for your permission.",
+  "s.c3": "Malware Protection", "s.c3p": "Known Mac adware &amp; malware, cracked apps, unofficial agents, risky browser extensions, plus Gatekeeper, SIP, Firewall and FileVault status.",
   "i.t": "Download. Open. Breathe.", "i.lead": "Free forever, no ads. Found a bug or have an idea? Tell us on GitHub.",
   "i.s1": "Download the <b>.dmg</b>, open it and drag <b>Djie Clean</b> into Applications.",
-  "i.s2": "The app isn't notarized by Apple yet. The first time, open <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>.",
+  "i.s2": "The app isn't notarized by Apple yet (that needs a paid developer account). The first time, open <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>.",
   "i.s3": "If macOS says the app is \"damaged\", run this once in Terminal:", "i.s4": "Grant <b>Full Disk Access</b> when asked — the in-app permission screen walks you through it.",
-  "i.dl": "Download .dmg", "i.req": "Requirements", "i.r1": "<b>macOS 14 Sonoma</b> or later", "i.r2": "<b>Apple Silicon</b> (M1–M5) or <b>Intel</b>", "i.r3": "<b>~10 MB</b> of disk space",
-  "i.r4": "<b>English</b> & <b>Bahasa Indonesia</b> — follows your system, switchable in About", "i.all": "All versions & release notes →",
-  "q.t": "Common questions", "q.1q": "Is Djie Clean really free?", "q.1a": "Yes. No ads, no paid tier, no limits. If it helps you, you can buy the maker a coffee on Saweria.",
-  "q.2q": "Is it safe for my files?", "q.2a": "Djie Clean only touches caches, logs and the files you pick yourself. Everything is moved to the Trash first, so a wrong pick is easy to restore.",
-  "q.3q": "Why does it need Full Disk Access?", "q.3a": "macOS protects many folders (Trash, Mail, Safari, WhatsApp media). Without it, scans are incomplete. Your data still never leaves your Mac.",
-  "q.4q": "Can it read WhatsApp media?", "q.4a": "Yes. Chat Attachments shows WhatsApp photos, videos, voice notes and documents per chat (plus Telegram, Messages, Signal & Zoom recordings), so you can drop what you don't need without deleting the chats.",
-  "q.5q": "Why does macOS say \"unidentified developer\"?", "q.5a": "The app isn't notarized because that needs a paid Apple developer account. Follow the Install steps to open it. The source code is open on GitHub.",
-  "d.eye": "Donate", "d.t": "Buy Djie Clean a coffee ☕️", "d.lead": "Djie Clean is made by Adjie Kurniawan and shared for free. Donations help the next features arrive sooner.",
-  "d.btn": "Support via Saweria", "ft.made": "Made in Indonesia", "ft.rel": "Releases",
+  "i.dl": "Download .dmg", "i.all": "All versions &amp; release notes →", "i.req": "Requirements",
+  "i.r1": "14 Sonoma or later", "i.r2": "Apple Silicon (M1–M5) or Intel — one universal DMG", "i.k3": "Size", "i.k4": "Language", "i.r4": "English &amp; Bahasa Indonesia, switchable in About",
+  "i.k5": "Permissions", "i.r5": "Full Disk Access (required), App Management (for the Uninstaller)",
+  "i.family": "Part of the same family as <a href=\"https://masadjie.github.io/djie-shell/\">Djie Shell</a> — a free SSH client for Mac, Windows &amp; Linux.",
+  "q.t": "Frequently asked.", "q.1": "Really free?", "q.1a": "Yes. MIT license, no ads, no subscription, no limits. Donations through Saweria are voluntary.",
+  "q.2": "Is it safe for my files?", "q.2a": "Djie Clean only touches caches, logs and the files you pick yourself. Everything is moved to the Trash first, so a wrong pick is easy to restore.",
+  "q.3": "Why does it need Full Disk Access?", "q.3a": "macOS protects many folders (Trash, Mail, Safari, WhatsApp media). Without it, scans are incomplete. Your data still never leaves your Mac.",
+  "q.4": "Can it clean WhatsApp media?", "q.4a": "Yes. Chat Attachments shows WhatsApp photos, videos, voice notes and documents per chat (plus Telegram, Messages, Signal and Zoom recordings), so you can drop what you don't need without deleting the chats.",
+  "q.5": "Why does macOS warn when opening it?", "q.5a": "The app isn't notarized because that needs a paid Apple developer account. Follow the Install steps to open it. The source code is open on GitHub.",
+  "q.6": "How is it different from CleanMyMac?", "q.6a": "Similar tools — cleanup, space map, uninstaller, malware, maintenance, menu bar — but Djie Clean is free, open source, speaks Indonesian and needs no account.",
+  "d.eye": "Donate", "d.t": "Buy the maker<br />a coffee.", "d.p": "Djie Clean is made by <b>Adjie Kurniawan</b> and shared for free. Donations help the next features arrive sooner.",
+  "d.s1": "Open the Saweria page, or scan the QR code with your phone.", "d.s2": "Enter any amount and a message (a nickname is fine).",
+  "d.s3": "Pay with QRIS, GoPay, OVO, DANA or LinkAja — done, no receipt needed.", "d.btn": "Support via Saweria", "d.copy": "Copy link",
+  "ft.lic": "MIT License", "ft.rel": "All releases", "ft.bug": "Report a bug",
 };
-const ID = {};
-document.querySelectorAll("[data-i18n]").forEach(el => ID[el.dataset.i18n] = el.innerHTML);
-
+const MODS = [
+  ["🪄", "#e05cd0", "", "Pindai Cerdas", "Smart Scan", "Semua pemeriksaan dalam sekali klik.", "Every check in one click."],
+  ["📊", "#5b9cf5", "", "Monitor", "Monitor", "Disk, RAM, CPU, jaringan, baterai &amp; spesifikasi.", "Disk, RAM, CPU, network, battery &amp; specs."],
+  ["🫧", "#4cc970", "Pembersihan|Cleanup", "Sampah Sistem", "System Junk", "Cache, log, laporan crash &amp; sisa build.", "Caches, logs, crash reports &amp; build leftovers."],
+  ["🎯", "#2fc4a8", "Pembersihan|Cleanup", "Deep Clean", "Deep Clean", "Browser, backup iPhone lama, node_modules usang.", "Browsers, old iPhone backups, stale node_modules."],
+  ["💬", "#3fbf6a", "Pembersihan|Cleanup", "Lampiran Chat", "Chat Attachments", "Media WhatsApp, Telegram &amp; Pesan per chat.", "WhatsApp, Telegram &amp; Messages media per chat."],
+  ["☁️", "#4da3f0", "Pembersihan|Cleanup", "Pembersihan Cloud", "Cloud Cleanup", "Salinan lokal iCloud &amp; Drive, file tetap di cloud.", "Local copies of iCloud &amp; Drive; files stay online."],
+  ["🗑️", "#f07a5b", "Pembersihan|Cleanup", "Tempat Sampah", "Trash", "Hapus pilihan atau kosongkan semua.", "Delete some or empty it all."],
+  ["🫧", "#c45be0", "File|Files", "Peta Ruang", "Space Map", "Peta gelembung folder pemakan ruang.", "A bubble map of space-hungry folders."],
+  ["🔎", "#3aa8e8", "File|Files", "File Besar &amp; Lama", "Large &amp; Old Files", "Video &amp; installer besar yang terlupa.", "Forgotten big videos &amp; installers."],
+  ["📑", "#8f6ef0", "File|Files", "File Duplikat", "Duplicates", "Salinan sama persis, dicek byte demi byte.", "Exact copies, checked byte by byte."],
+  ["🖼️", "#eea13c", "File|Files", "Foto Mirip", "Similar Photos", "Jepretan beruntun &amp; screenshot dobel.", "Burst shots &amp; repeated screenshots."],
+  ["🔥", "#ee5b6b", "File|Files", "Penghapus Permanen", "Shredder", "Hapus tanpa Trash, termasuk file terkunci.", "Delete without the Trash, even locked files."],
+  ["🛡️", "#e05ca8", "Keamanan|Security", "Perlindungan Malware", "Malware Protection", "Adware, app bajakan &amp; status keamanan.", "Adware, cracked apps &amp; security status."],
+  ["✋", "#a06ef0", "Keamanan|Security", "Privasi", "Privacy", "Riwayat, cookie &amp; jejak browser.", "Browser history, cookies &amp; traces."],
+  ["🧩", "#9d7cf2", "Aplikasi|Apps", "Uninstaller", "Uninstaller", "Hapus banyak app sampai sisa filenya.", "Remove many apps, leftovers included."],
+  ["⬇️", "#4d8ff0", "Aplikasi|Apps", "Pembaruan Aplikasi", "App Updates", "App Store, Sparkle &amp; Homebrew.", "App Store, Sparkle &amp; Homebrew."],
+  ["⚡", "#e8b93a", "Aplikasi|Apps", "Startup &amp; Agen", "Startup &amp; Agents", "Program yang diam-diam jalan di latar.", "Programs quietly running in the background."],
+  ["🔧", "#ee9a3c", "Optimasi|Optimization", "Perawatan", "Maintenance", "DNS, RAM, Spotlight, Homebrew, Docker.", "DNS, RAM, Spotlight, Homebrew, Docker."],
+  ["🌐", "#2fc4a8", "Jaringan|Network", "Scan Jaringan", "Network Scan", "Siapa saja di Wi-Fi yang sama.", "Who shares your Wi-Fi."],
+  ["🚀", "#3fd0b4", "Jaringan|Network", "Speedtest", "Speedtest", "Unduh, unggah &amp; responsivitas.", "Download, upload &amp; responsiveness."],
+  ["📶", "#5b9cf5", "Jaringan|Network", "Password Wi-Fi", "Wi-Fi Passwords", "Lihat &amp; bagikan lewat QR.", "View &amp; share with a QR code."],
+];
 function renderMods(lang) {
-  document.getElementById("mods").innerHTML = MODS.map(([ic, c, tid, ten, did, den]) =>
-    `<div class="mod reveal in" style="--c:${c}"><div class="ic">${ic}</div><h3>${lang === "en" ? ten : tid}</h3><p>${lang === "en" ? den : did}</p></div>`).join("");
+  const en = lang === "en";
+  document.getElementById("mods").innerHTML = MODS.map(([ic, c, g, tid, ten, did, den]) => {
+    const group = g ? `<span class="group-tag">${g.split("|")[en ? 1 : 0]}</span>` : `<span class="group-tag">${en ? "Start here" : "Mulai di sini"}</span>`;
+    return `<div class="card" style="--c:${c}"><div class="ic">${ic}</div>${group}<h3>${en ? ten : tid}</h3><p>${en ? den : did}</p></div>`;
+  }).join("");
+  document.querySelectorAll("#mods .card").forEach(c => c.addEventListener("pointermove", e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }));
 }
+
+const ID = {};
+document.querySelectorAll("[data-i18n]").forEach(el => { ID[el.dataset.i18n] = el.innerHTML; });
 function setLang(lang) {
+  const dict = lang === "en" ? EN : ID;
+  document.querySelectorAll("[data-i18n]").forEach(el => { const v = dict[el.dataset.i18n]; if (v) el.innerHTML = v; });
   document.documentElement.lang = lang;
-  document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; const v = lang === "en" ? EN[k] : ID[k]; if (v) el.innerHTML = v; });
-  document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  try { localStorage.setItem("lang", lang); } catch (e) {}
   renderMods(lang);
-  try { localStorage.setItem("djie-clean-lang", lang); } catch (e) {}
+  setStyle(document.documentElement.dataset.style || "calm");
 }
-document.querySelectorAll("#lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-let saved = null; try { saved = localStorage.getItem("djie-clean-lang"); } catch (e) {}
-setLang(saved || ((navigator.language || "").toLowerCase().startsWith("id") ? "id" : "en"));
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem("theme", t); } catch (e) {} }
+function setStyle(st) {
+  document.documentElement.dataset.style = st;
+  const b = document.getElementById("styleBtn");
+  const en = document.documentElement.lang === "en";
+  b.textContent = st === "calm" ? "Aa" : "✦";
+  b.title = (en ? "Theme style: " : "Gaya tema: ") + (st === "calm" ? (en ? "Calm" : "Tenang") : "Aurora") + (en ? " (click to switch)" : " (klik untuk ganti)");
+  try { localStorage.setItem("style", st); } catch (e) {}
+}
+document.getElementById("styleBtn").addEventListener("click", () => setStyle(document.documentElement.dataset.style === "calm" ? "aurora" : "calm"));
+document.getElementById("themeBtn").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+let startLang = "id";
+try {
+  setStyle(localStorage.getItem("style") || "calm");
+  const t = localStorage.getItem("theme"); if (t) setTheme(t);
+  startLang = localStorage.getItem("lang") || ((navigator.language || "").toLowerCase().startsWith("id") ? "id" : "en");
+} catch (e) { setStyle("calm"); }
+setLang(startLang);
+
+// Showcase screenshot: carousel otomatis; klik pill = pilih & jeda sebentar
+const img = document.getElementById("winImg");
+const pills = [...document.querySelectorAll("#pills button")];
+const showcase = document.getElementById("showcase");
+const sbar = showcase.querySelector(".bar");
+let shotIdx = 0, pauseUntil = 0;
+function showShot(i) {
+  sbar.style.setProperty("--p", (i + 1) / pills.length);
+  if (i === shotIdx) return;
+  shotIdx = i;
+  pills.forEach((x, j) => x.classList.toggle("on", j === i));
+  const row = document.getElementById("pills");
+  row.scrollTo({ left: pills[i].offsetLeft - row.clientWidth / 2 + pills[i].offsetWidth / 2, behavior: "smooth" });
+  img.classList.add("swap");
+  const next = new Image();
+  next.onload = () => setTimeout(() => { img.src = next.src; img.classList.remove("swap"); }, 160);
+  next.src = "assets/screens/" + pills[i].dataset.shot + ".jpg";
+}
+pills.forEach(p => { const pre = new Image(); pre.src = "assets/screens/" + p.dataset.shot + ".jpg"; });
+pills.forEach((b, i) => b.addEventListener("click", () => { pauseUntil = Date.now() + 9000; showShot(i); }));
+sbar.style.setProperty("--p", 1 / pills.length);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(() => {
+    if (Date.now() < pauseUntil || document.hidden) return;
+    const r = showcase.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    showShot((shotIdx + 1) % pills.length);
+  }, 3200);
+}
+
+// Elemen muncul saat di-scroll
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-const header = document.getElementById("top");
-addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 10), { passive: true });
 
-// show the latest version tag from GitHub
-fetch("https://api.github.com/repos/masadjie/djie-clean/releases/latest").then(r => r.ok ? r.json() : null)
-  .then(j => { if (j && j.tag_name) document.getElementById("ver").textContent = j.tag_name; }).catch(() => {});
+// Mockup app miring mengikuti mouse
+const stage = document.getElementById("stage"), win = stage.querySelector(".window");
+document.querySelector(".hero").addEventListener("pointermove", e => {
+  if (!stage.classList.contains("in")) return;
+  const r = win.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  win.style.setProperty("--ry", (x * 6).toFixed(2) + "deg");
+  win.style.setProperty("--rx", (-y * 4).toFixed(2) + "deg");
+  win.style.setProperty("--gx", ((x + .5) * 100) + "%"); win.style.setProperty("--gy", ((y + .5) * 100) + "%");
+});
+document.querySelector(".hero").addEventListener("pointerleave", () => { win.style.setProperty("--rx", "0deg"); win.style.setProperty("--ry", "0deg"); });
+
+// Angka statistik menghitung naik saat terlihat
+const countIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, to = +el.dataset.to, t0 = performance.now();
+  (function step(t) { const p = Math.min(1, (t - t0) / 1200), v = Math.round(to * (1 - Math.pow(1 - p, 3))); el.textContent = v; if (p < 1) requestAnimationFrame(step); })(t0);
+  countIO.unobserve(el);
+}), { threshold: .6 });
+document.querySelectorAll(".count").forEach(el => countIO.observe(el));
+
+// Sorotan kartu mengikuti kursor
+document.querySelectorAll(".card").forEach(c => c.addEventListener("pointermove", e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  c.style.setProperty("--my", (e.clientY - r.top) + "px");
+}));
+
+function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
+document.getElementById("copyLink").addEventListener("click", () => {
+  navigator.clipboard?.writeText("https://saweria.co/adjiedotapk");
+  toast(document.documentElement.lang === "en" ? "Link copied" : "Link disalin");
+});
+
+// Header berbayang saat di-scroll
+const header = document.querySelector("header.top");
+addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 8), { passive: true });
+
+// Angka GitHub: star, unduhan, versi & ukuran DMG
+const fmtN = n => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "") + "k" : String(n);
+fetch("https://api.github.com/repos/masadjie/djie-clean", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(repo => {
+  if (!repo) return;
+  document.getElementById("pStars").textContent = fmtN(repo.stargazers_count);
+  document.getElementById("ghStars").textContent = "★ " + fmtN(repo.stargazers_count);
+}).catch(() => {});
+fetch("https://api.github.com/repos/masadjie/djie-clean/releases?per_page=100", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(rels => {
+  if (!rels) return;
+  const total = rels.reduce((a, r) => a + r.assets.reduce((b, x) => b + x.download_count, 0), 0);
+  document.getElementById("pDl").textContent = fmtN(total);
+  const latest = rels.find(r => !r.prerelease && !r.draft);
+  if (!latest) return;
+  document.getElementById("ver").textContent = latest.tag_name.replace(/^v/, "");
+  const dmg = latest.assets.find(a => a.name === "Djie-Clean-macOS.dmg");
+  if (dmg) document.querySelectorAll(".sizeMac").forEach(e => e.textContent = "DMG " + (dmg.size / 1048576).toFixed(1) + " MB");
+}).catch(() => {});
 </script>
 </body>
 </html>

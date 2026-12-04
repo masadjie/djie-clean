@@ -17,7 +17,7 @@ struct MenuBarDashboard: View {
             diskTile
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
                 MiniTile(title: L("Memori"), icon: "memorychip.fill", tint: Theme.amber,
-                         value: mon.memUsed.bytes, caption: "dari \(mon.memTotal.bytes)",
+                         value: mon.memUsed.bytes, caption: L("dari {}", mon.memTotal.bytes),
                          fraction: mon.memTotal > 0 ? Double(mon.memUsed) / Double(mon.memTotal) : 0)
                 MiniTile(title: L("CPU"), icon: "cpu.fill", tint: Theme.coral, value: "\(Int(mon.cpu * 100))%", caption: L("beban prosesor"),
                          history: mon.cpuHistory)
@@ -96,8 +96,8 @@ struct MenuBarDashboard: View {
             .frame(width: 46, height: 46)
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("Macintosh HD")).font(.system(size: 11, weight: .semibold)).foregroundStyle(.white.opacity(0.7))
-                Text("\(mon.diskFree.bytes) kosong").font(.system(size: 17, weight: .bold, design: .rounded)).contentTransition(.numericText())
-                Text("dari \(mon.diskTotal.bytes)").font(.system(size: 10)).foregroundStyle(.white.opacity(0.6))
+                Text(L("{} kosong", mon.diskFree.bytes)).font(.system(size: 17, weight: .bold, design: .rounded)).contentTransition(.numericText())
+                Text(L("dari {}", mon.diskTotal.bytes)).font(.system(size: 10)).foregroundStyle(.white.opacity(0.6))
             }
             Spacer()
             Button { open(.dashboard) } label: {
@@ -230,7 +230,7 @@ struct LiveStatsGrid: View {
                      value: mon.diskFree.bytes, caption: L("kosong dari {}", mon.diskTotal.bytes),
                      fraction: mon.diskTotal > 0 ? 1 - Double(mon.diskFree) / Double(mon.diskTotal) : 0)
             StatTile(title: L("Memori"), icon: "memorychip.fill", tint: Theme.amber, compact: compact,
-                     value: mon.memUsed.bytes, caption: "dari \(mon.memTotal.bytes)",
+                     value: mon.memUsed.bytes, caption: L("dari {}", mon.memTotal.bytes),
                      fraction: mon.memTotal > 0 ? Double(mon.memUsed) / Double(mon.memTotal) : 0)
             StatTile(title: L("CPU"), icon: "cpu.fill", tint: Theme.coral, compact: compact,
                      value: "\(Int(mon.cpu * 100))%", caption: L("beban prosesor"), history: mon.cpuHistory)
@@ -491,8 +491,8 @@ private struct SpecsSection: View {
                 Text([s.modelID, s.partNumber].filter { !$0.isEmpty }.joined(separator: " · "))
                     .font(.system(size: 12, design: .monospaced)).foregroundStyle(.white.opacity(0.65))
                 HStack(spacing: 8) {
-                    chip("\(s.coresTotal)-inti CPU", "cpu")
-                    if !s.gpuCores.isEmpty { chip("\(s.gpuCores)-inti GPU", "square.stack.3d.up") }
+                    chip(L("{}-inti CPU", s.coresTotal), "cpu")
+                    if !s.gpuCores.isEmpty { chip(L("{}-inti GPU", s.gpuCores), "square.stack.3d.up") }
                     chip(s.memory, "memorychip")
                     chip(s.diskSize.bytes, "internaldrive")
                     chip(s.osName, "apple.logo")
