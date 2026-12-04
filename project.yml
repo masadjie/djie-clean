@@ -1,0 +1,36 @@
+name: DjieClean
+options:
+  bundleIdPrefix: id.djie
+  deploymentTarget:
+    macOS: "14.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: NO
+    ENABLE_APP_SANDBOX: NO
+targets:
+  DjieClean:
+    type: application
+    platform: macOS
+    sources: [Sources]
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleName: Djie Clean
+        CFBundleDisplayName: Djie Clean
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: "14.0"
+        NSHumanReadableCopyright: "© 2026 Djie"
+        NSAppleEventsUsageDescription: "Djie Clean meminta Finder mengosongkan Tempat Sampah untuk file yang tidak bisa dihapus langsung."
+    settings:
+      base:
+        PRODUCT_NAME: Djie Clean
+        PRODUCT_BUNDLE_IDENTIFIER: id.djie.clean
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
