@@ -1,0 +1,9 @@
+{
+  "name": "djie-clean-promo",
+  "private": true,
+  "description": "Video promosi Djie Clean (Remotion)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts DjieCleanPromo out/raw.mp4 --crf 18 && ffmpeg -y -loglevel error -i out/raw.mp4 -c:v libx264 -preset slow -crf 21 -pix_fmt yuv420p -profile:v high -movflags +faststart -c:a aac -b:a 160k -ar 44100 out/djie-clean-promo-9x16.mp4 && rm out/raw.mp4"
+  }
+}
