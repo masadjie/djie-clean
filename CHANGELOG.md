@@ -1,5 +1,10 @@
 # Catatan rilis
 
+## v0.1.2 (6 Desember 2026)
+
+- **Lampiran Chat**: Status WhatsApp (story) dan cache WhatsApp sekarang tampil sebagai grup sendiri di urutan paling atas, jadi gampang dipilih dan dilegakan. Cache WhatsApp sebelumnya belum ikut terpindai (di Mac pengujian: 2 GB lebih).
+- **Pembaruan Aplikasi**: label sumber "Situs pembuat" kini ikut diterjemahkan di mode English.
+
 ## v0.1.1 (5 Desember 2026)
 
 - **Speedtest**: angka unduh & unggah sekarang bergerak live selama pengujian, lengkap dengan jarum, busur, dan grafik kecepatan. Ada label tahap (menghubungkan, unduh, unggah, selesai).
