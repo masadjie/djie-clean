@@ -1,5 +1,11 @@
 # Catatan rilis
 
+## v0.1.3 (6 Desember 2026)
+
+- **Jalan di latar belakang**: menutup jendela atau menekan ⌘Q tidak lagi menghentikan Djie Clean. Ikon Dock hilang, dan app tetap memantau dari menu bar seperti layanan latar belakang. Untuk keluar sepenuhnya, pilih **Keluar dari Djie Clean** di pengaturan menu bar.
+- **Ikon menu bar baru**: logo "D" dengan kilau, menyesuaikan menu bar terang dan gelap.
+- **Mulai saat login**: Djie Clean langsung masuk ke menu bar tanpa membuka jendela.
+
 ## v0.1.2 (6 Desember 2026)
 
 - **Lampiran Chat**: Status WhatsApp (story) dan cache WhatsApp sekarang tampil sebagai grup sendiri di urutan paling atas, jadi gampang dipilih dan dilegakan. Cache WhatsApp sebelumnya belum ikut terpindai (di Mac pengujian: 2 GB lebih).
