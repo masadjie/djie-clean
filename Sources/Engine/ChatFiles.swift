@@ -45,6 +45,19 @@ enum ChatApp: String, CaseIterable, Identifiable, Sendable {
         case .zoom: return [home.appendingPathComponent("Documents/Zoom")]
         }
     }
+    /// Extra folders shown as one named group (app caches). WhatsApp rebuilds these when needed.
+    var labeledRoots: [(URL, String)] {
+        let lib = FS.library
+        switch self {
+        case .whatsapp:
+            return [(lib.appendingPathComponent("Containers/net.whatsapp.WhatsApp/Data/Library/Caches"), ChatScanner.cacheName),
+                    (lib.appendingPathComponent("Group Containers/group.net.whatsapp.WhatsApp.shared/Library/Caches"), ChatScanner.cacheName)]
+        case .whatsappBusiness:
+            return [(lib.appendingPathComponent("Containers/net.whatsapp.WhatsAppSMB/Data/Library/Caches"), ChatScanner.cacheName),
+                    (lib.appendingPathComponent("Group Containers/group.net.whatsapp.WhatsAppSMB.shared/Library/Caches"), ChatScanner.cacheName)]
+        default: return []
+        }
+    }
     var groupsByChat: Bool { self == .whatsapp || self == .whatsappBusiness || self == .zoom }
     var dbPath: URL? {
         switch self {
@@ -98,12 +111,17 @@ struct ChatFile: Identifiable, Hashable, Sendable {
 
 enum ChatScanner {
     static func installed(_ app: ChatApp) -> Bool { app.roots.contains { FS.exists($0) } }
+    /// Media from WhatsApp Status (stories) lives in the "status@broadcast" chat folder.
+    static var statusName: String { L("Status (story)") }
+    static var cacheName: String { L("Cache WhatsApp") }
+    static func isSpecial(_ chat: String) -> Bool { chat == statusName || chat == cacheName }
 
     static func scan(_ app: ChatApp) -> [ChatFile] {
         let names = chatNames(app)
         let keys: [URLResourceKey] = [.isRegularFileKey, .totalFileAllocatedSizeKey, .contentModificationDateKey]
         var out: [ChatFile] = []
-        for root in app.roots where FS.exists(root) {
+        let all: [(URL, String?)] = app.roots.map { ($0, nil) } + app.labeledRoots.map { ($0.0, Optional($0.1)) }
+        for (root, label) in all where FS.exists(root) {
             guard let e = FS.fm.enumerator(at: root, includingPropertiesForKeys: keys, options: [.skipsHiddenFiles],
                                            errorHandler: { _, _ in true }) else { continue }
             let rootCount = root.pathComponents.count
@@ -112,10 +130,10 @@ enum ChatScanner {
                 if u.pathExtension == "thumb" { continue }
                 let size = Int64(v.totalFileAllocatedSize ?? 0)
                 guard size > 0 else { continue }
-                var chat = app.name
-                if app.groupsByChat, u.pathComponents.count > rootCount + 1 {
+                var chat = label ?? app.name
+                if label == nil, app.groupsByChat, u.pathComponents.count > rootCount + 1 {
                     let key = u.pathComponents[rootCount]
-                    chat = names[key] ?? prettyJID(key)
+                    chat = key.hasPrefix("status@") ? statusName : (names[key] ?? prettyJID(key))
                 }
                 out.append(ChatFile(url: u, size: size, date: v.contentModificationDate ?? .distantPast,
                                     type: MediaType.of(u.pathExtension), chat: chat))

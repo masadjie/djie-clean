@@ -29,7 +29,11 @@ final class ChatFilesModel: ObservableObject {
     var chats: [(name: String, size: Int64, count: Int)] {
         Dictionary(grouping: files[app] ?? [], by: \.chat)
             .map { ($0.key, $0.value.reduce(0) { $0 + $1.size }, $0.value.count) }
-            .sorted { $0.1 > $1.1 }
+            // Status (story) and cache first: they are the easiest wins and safe to clear
+            .sorted { a, b in
+                let sa = ChatScanner.isSpecial(a.0), sb = ChatScanner.isSpecial(b.0)
+                return sa != sb ? sa : a.1 > b.1
+            }
     }
     var selectedFiles: [ChatFile] { (files[app] ?? []).filter { selection.contains($0.id) } }
 }
@@ -120,7 +124,7 @@ struct ChatFilesView: View {
                         .tag(String?.none)
                     ForEach(m.chats, id: \.name) { c in
                         HStack {
-                            Image(systemName: c.name.hasPrefix("Grup") ? "person.3.fill" : "person.crop.circle.fill").foregroundStyle(Module.chatFiles.accent)
+                            Image(systemName: c.name == ChatScanner.statusName ? "circle.dashed.inset.filled" : c.name == ChatScanner.cacheName ? "internaldrive.fill" : c.name.hasPrefix("Grup") ? "person.3.fill" : "person.crop.circle.fill").foregroundStyle(Module.chatFiles.accent)
                             VStack(alignment: .leading, spacing: 0) {
                                 Text(c.name).lineLimit(1)
                                 Text(L("{} file", c.count)).font(.caption2).foregroundStyle(.white.opacity(0.55))
