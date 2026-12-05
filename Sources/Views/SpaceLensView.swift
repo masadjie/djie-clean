@@ -235,7 +235,7 @@ struct SpaceLensView: View {
             }
             .padding(16)
             HStack(spacing: 4) {
-                Text("Pilih:").font(.system(size: 12, weight: .semibold))
+                Text(L("Pilih:")).font(.system(size: 12, weight: .semibold))
                 Menu(m.selection.isEmpty ? L("Tidak ada") : L("{} item", m.selection.count)) {
                     Button(L("Semua")) { m.selection = Set(m.entries.map(\.id)) }
                     Button(L("Tidak ada")) { m.selection = [] }

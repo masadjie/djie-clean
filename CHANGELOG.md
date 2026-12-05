@@ -1,5 +1,12 @@
 # Catatan rilis
 
+## v0.1.1 (5 Desember 2026)
+
+- **Speedtest**: angka unduh & unggah sekarang bergerak live selama pengujian, lengkap dengan jarum, busur, dan grafik kecepatan. Ada label tahap (menghubungkan, unduh, unggah, selesai).
+- **Pembersihan Cloud**: pemindaian iCloud jauh lebih cepat (34 ribu file: dari ±30 detik jadi ±2 detik), ada progres, dan hasilnya menjelaskan kalau semua file sudah hanya di cloud.
+- **Monitor**: jauh lebih ringan (CPU ±28% → ±2%). Kartu spesifikasi tidak lagi digambar ulang tiap 2 detik, dan daftar "Paling berat" tidak bertumpuk saat urutannya berubah.
+- **Bahasa**: teks yang masih berbahasa Indonesia di mode English (menu bar, Monitor, Peta Ruang) sudah diterjemahkan.
+
 ## v0.1.0 — rilis pertama (5 Desember 2026)
 
 Djie Clean versi pertama untuk macOS 14 Sonoma ke atas (Apple Silicon & Intel), dalam Bahasa Indonesia & English.
