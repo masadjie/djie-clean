@@ -67,6 +67,7 @@ func L(_ s: String, _ args: Any...) -> String {
     return out
 }
 
+@MainActor
 enum LanguageSwitch {
     static func choose(_ lang: AppLanguage) {
         guard lang != AppLanguage.choice else { return }
@@ -85,7 +86,7 @@ enum LanguageSwitch {
         p.executableURL = URL(fileURLWithPath: "/bin/sh")
         p.arguments = ["-c", "sleep 0.8; open \"$0\"", Bundle.main.bundlePath]
         try? p.run()
-        NSApp.terminate(nil)
+        AppLife.quit()
     }
 }
 

@@ -121,7 +121,7 @@ struct MenuBarDashboard: View {
                 if alertsOn { SystemMonitor.shared.startBackground() }
             }
             HStack { Text(L("Bahasa")); Spacer(); LanguagePicker() }
-            HStack { Spacer(); Button(L("Keluar dari Djie Clean")) { NSApp.terminate(nil) }.buttonStyle(.borderless) }
+            HStack { Spacer(); Button(L("Keluar dari Djie Clean")) { AppLife.quit() }.buttonStyle(.borderless) }
         }
         .toggleStyle(.switch).controlSize(.small).font(.system(size: 12))
         .padding(12)
@@ -160,6 +160,7 @@ struct MenuBarDashboard: View {
 
     private func open(_ module: Module?) {
         if let module { state.requestedModule = module }
+        NSApp.setActivationPolicy(.regular)
         openWindow(id: "main")
         NSApp.activate(ignoringOtherApps: true)
     }

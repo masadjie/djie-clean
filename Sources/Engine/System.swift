@@ -151,7 +151,7 @@ enum Permissions {
         p.executableURL = URL(fileURLWithPath: "/bin/sh")
         p.arguments = ["-c", "sleep 0.7; open \"$0\"", path]
         try? p.run()
-        NSApp.terminate(nil)
+        AppLife.quit()
     }
     @MainActor static func openLoginItemsSettings() {
         NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.LoginItems-Settings.extension")!)
