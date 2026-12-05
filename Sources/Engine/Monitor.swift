@@ -11,7 +11,10 @@ import AppKit
 final class SystemMonitor: ObservableObject {
     static let shared = SystemMonitor()
 
-    struct Proc: Identifiable, Hashable { var id: Int32 { pid }; let pid: Int32; let name: String; let cpu: Double; let memMB: Double }
+    struct Proc: Identifiable, Hashable {
+        var id: Int32 { pid }; let pid: Int32; let name: String; let cpu: Double; let memMB: Double
+        var display: String = ""; var appPath: String? = nil      // resolved off the main thread
+    }
     struct Battery: Equatable { let percent: Int; let charging: Bool; let onAC: Bool; let minutesLeft: Int? }
 
     @Published var cpu: Double = 0                 // 0...1
@@ -27,7 +30,7 @@ final class SystemMonitor: ObservableObject {
     @Published var battery: Battery?
     @Published var localIP: String = "–"
     @Published var topProcs: [Proc] = []
-    @Published var uptime: TimeInterval = ProcessInfo.processInfo.systemUptime
+    var uptime: TimeInterval { ProcessInfo.processInfo.systemUptime }
 
     private var timer: Timer?
     private var lastTicks: (busy: UInt64, total: UInt64)?
@@ -82,12 +85,11 @@ final class SystemMonitor: ObservableObject {
         lastNet = (n.rx, n.tx, now)
         downHistory = Array((downHistory + [down]).suffix(40))
         upHistory = Array((upHistory + [up]).suffix(40))
-        localIP = n.ip ?? "–"
-        battery = Self.readBattery()
-        uptime = ProcessInfo.processInfo.systemUptime
+        if localIP != (n.ip ?? "–") { localIP = n.ip ?? "–" }
+        let b = Self.readBattery(); if b != battery { battery = b }
         HealthAlerts.shared.evaluate(self)
         if tick % 2 == 1 && subscribers > (background ? 1 : 0) {
-            Task.detached { let p = Self.topProcesses(); await MainActor.run { self.topProcs = p } }
+            Task.detached { let p = Self.topProcesses(); await MainActor.run { if self.topProcs != p { self.topProcs = p } } }
         }
     }
 
@@ -167,7 +169,9 @@ final class SystemMonitor: ObservableObject {
         return String(decoding: data, as: UTF8.self).split(separator: "\n").prefix(6).compactMap { line in
             let parts = line.split(separator: " ", maxSplits: 3, omittingEmptySubsequences: true)
             guard parts.count == 4, let pid = Int32(parts[0]), let c = Double(parts[1]), let rss = Double(parts[2]) else { return nil }
-            return Proc(pid: pid, name: String(parts[3]), cpu: c, memMB: rss / 1024)
+            let app = NSRunningApplication(processIdentifier: pid)
+            return Proc(pid: pid, name: String(parts[3]), cpu: c, memMB: rss / 1024,
+                        display: app?.localizedName ?? String(parts[3]), appPath: app?.bundleURL?.path)
         }
     }
 }

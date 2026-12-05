@@ -35,21 +35,27 @@ enum CloudScanner {
         return out
     }
 
-    /// Files that are actually stored locally (downloaded), biggest first.
-    static func localFiles(_ p: CloudProvider, minSize: Int64 = 5_000_000) -> [CloudFile] {
-        let keys: [URLResourceKey] = [.isRegularFileKey, .totalFileAllocatedSizeKey, .contentAccessDateKey,
-                                      .ubiquitousItemDownloadingStatusKey]
+    struct Scan: Sendable { var files: [CloudFile] = []; var total = 0; var cloudOnly = 0; var cloudOnlyBytes: Int64 = 0 }
+
+    /// Files whose data is actually on this Mac, biggest first.
+    /// Only plain stat keys are read: asking iCloud for each file's download status costs an XPC round trip
+    /// per file (30 s for 34 000 files); a dataless (cloud-only) file simply has 0 bytes allocated.
+    static func scan(_ p: CloudProvider, minSize: Int64 = 1_000_000, progress: @Sendable (Int) -> Void) -> Scan {
+        let keys: [URLResourceKey] = [.isRegularFileKey, .totalFileAllocatedSizeKey, .fileSizeKey, .contentAccessDateKey]
+        var r = Scan()
         guard let e = FS.fm.enumerator(at: p.root, includingPropertiesForKeys: keys, options: [.skipsHiddenFiles, .skipsPackageDescendants],
-                                       errorHandler: { _, _ in true }) else { return [] }
-        var out: [CloudFile] = []
+                                       errorHandler: { _, _ in true }) else { return r }
         for case let u as URL in e {
             guard let v = try? u.resourceValues(forKeys: Set(keys)), v.isRegularFile == true else { continue }
-            let local = Int64(v.totalFileAllocatedSize ?? 0)   // 0 when only in the cloud
+            r.total += 1
+            if r.total % 2000 == 0 { progress(r.total) }
+            let local = Int64(v.totalFileAllocatedSize ?? 0)
+            if local == 0 { r.cloudOnly += 1; r.cloudOnlyBytes += Int64(v.fileSize ?? 0); continue }
             guard local >= minSize else { continue }
-            if p.isICloud, let s = v.ubiquitousItemDownloadingStatus, s == .notDownloaded { continue }
-            out.append(CloudFile(url: u, size: local, lastUsed: v.contentAccessDate))
+            r.files.append(CloudFile(url: u, size: local, lastUsed: v.contentAccessDate))
         }
-        return out.sorted { $0.size > $1.size }
+        r.files.sort { $0.size > $1.size }
+        return r
     }
 
     static func evict(_ f: CloudFile, iCloud: Bool) -> Bool {
@@ -72,13 +78,27 @@ final class CloudModel: ObservableObject {
     @Published var scanning = false
     @Published var scanned = false
     @Published var selection: Set<String> = []
+    @Published var stats: [String: CloudScanner.Scan] = [:]
+    @Published var status = ""
+
+    var localTotal: Int64 { files.values.flatMap { $0 }.reduce(0) { $0 + $1.size } }
+    var cloudOnlyCount: Int { stats.values.reduce(0) { $0 + $1.cloudOnly } }
+    var cloudOnlyBytes: Int64 { stats.values.reduce(0) { $0 + $1.cloudOnlyBytes } }
 
     func scan() async {
-        scanning = true
+        withAnimation(.spring) { scanning = true }
+        status = L("Mencari drive cloud…")
         let ps = await Task.detached { CloudScanner.providers() }.value
-        var map: [String: [CloudFile]] = [:]
-        for p in ps { map[p.id] = await Task.detached { CloudScanner.localFiles(p) }.value }
-        withAnimation(.spring) { providers = ps; files = map; scanning = false; scanned = true; selection = [] }
+        var map: [String: [CloudFile]] = [:], st: [String: CloudScanner.Scan] = [:]
+        for p in ps {
+            status = L("Memeriksa {}…", p.name)
+            let name = p.name
+            let r = await Task.detached {
+                CloudScanner.scan(p) { n in Task { @MainActor in CloudModel.shared.status = L("Memeriksa {} · {} file…", name, n) } }
+            }.value
+            map[p.id] = r.files; st[p.id] = r
+        }
+        withAnimation(.spring) { providers = ps; files = map; stats = st; scanning = false; scanned = true; selection = [] }
     }
     var selectedSize: Int64 { files.values.flatMap { $0 }.filter { selection.contains($0.id) }.reduce(0) { $0 + $1.size } }
 }
@@ -95,11 +115,19 @@ struct CloudView: View {
                 Hero(module: .cloud, title: m.scanning ? L("Memeriksa drive cloud…") : L("Pembersihan Cloud"),
                      subtitle: L("iCloud Drive, Google Drive, OneDrive dan Dropbox menyimpan salinan file di Mac. Hapus salinan lokalnya untuk melegakan disk. File tetap aman di cloud dan bisa diunduh lagi kapan saja."),
                      busy: m.scanning)
+                if m.scanning { Text(m.status).font(.callout).foregroundStyle(.white.opacity(0.75)).frame(maxWidth: .infinity).contentTransition(.numericText()) }
                 HStack { Spacer(); RoundActionButton(title: L("Pindai"), busy: m.scanning) { Task { await m.scan() } }; Spacer() }
             } else if m.providers.isEmpty {
                 Hero(module: .cloud, title: L("Tidak ada drive cloud"), subtitle: L("Belum ada iCloud Drive, Google Drive, OneDrive atau Dropbox di Mac ini."), done: true)
+                HStack { Spacer(); RoundActionButton(title: L("Pindai ulang")) { Task { await m.scan() } }; Spacer() }
+            } else if m.localTotal == 0 {
+                Hero(module: .cloud, title: L("Sudah lega"),
+                     subtitle: L("{} file ({}) di {} hanya tersimpan di cloud, tidak memakan disk Mac. Tidak ada salinan lokal yang perlu dihapus.",
+                                 m.cloudOnlyCount, m.cloudOnlyBytes.bytes, m.providers.map(\.name).joined(separator: ", ")),
+                     done: true)
+                HStack { Spacer(); RoundActionButton(title: L("Pindai ulang")) { Task { await m.scan() } }; Spacer() }
             } else {
-                ModuleHeader(module: .cloud, subtitle: L("{} tersimpan lokal", m.files.values.flatMap { $0 }.reduce(Int64(0)) { $0 + $1.size }.bytes)) {
+                ModuleHeader(module: .cloud, subtitle: L("{} tersimpan lokal · {} file hanya di cloud", m.localTotal.bytes, m.cloudOnlyCount)) {
                     PillButton(title: L("Pindai ulang"), icon: "arrow.clockwise") { Task { await m.scan() } }
                 }
                 let allFiles = m.files.values.flatMap { $0 }
@@ -112,7 +140,7 @@ struct CloudView: View {
                              })])
                 ScrollView {
                     VStack(spacing: 12) {
-                        ForEach(Array(m.providers.enumerated()), id: \.element.id) { i, p in provider(p).staggerIn(i) }
+                        ForEach(Array(m.providers.enumerated()), id: \.element.id) { i, p in provider(p) }
                     }
                     .padding(.bottom, 4)
                 }
@@ -137,7 +165,7 @@ struct CloudView: View {
                                 in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 VStack(alignment: .leading, spacing: 1) {
                     Text(p.name).font(.system(size: 14, weight: .semibold))
-                    Text(L("{} file besar tersimpan lokal", files.count)).font(.caption).foregroundStyle(.white.opacity(0.6))
+                    Text(L("{} file tersimpan lokal · {} hanya di cloud", files.count, m.stats[p.id]?.cloudOnly ?? 0)).font(.caption).foregroundStyle(.white.opacity(0.6))
                 }
                 Spacer()
                 Text(total.bytes).font(.system(size: 15, weight: .bold, design: .rounded))

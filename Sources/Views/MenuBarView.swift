@@ -267,8 +267,7 @@ private struct StatTile: View {
                 Spacer()
             }
             Text(value).font(.system(size: compact ? 16 : 24, weight: .bold, design: .rounded))
-                .monospacedDigit().contentTransition(.numericText()).lineLimit(1).minimumScaleFactor(0.6)
-                .animation(.snappy, value: value)
+                .monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
             if let fraction {
                 GeometryReader { g in
                     ZStack(alignment: .leading) {
@@ -304,10 +303,10 @@ private struct TopProcsTile: View {
             }
             ForEach(procs.filter { $0.name != L("Djie Clean") }.prefix(compact ? 3 : 5)) { p in
                 HStack(spacing: 6) {
-                    if let app = NSRunningApplication(processIdentifier: p.pid), let icon = app.icon {
-                        Image(nsImage: icon).resizable().frame(width: compact ? 14 : 18, height: compact ? 14 : 18)
+                    if let path = p.appPath {
+                        Image(nsImage: IconCache.icon(path)).resizable().frame(width: compact ? 14 : 18, height: compact ? 14 : 18)
                     }
-                    Text(NSRunningApplication(processIdentifier: p.pid)?.localizedName ?? p.name)
+                    Text(p.display.isEmpty ? p.name : p.display)
                         .font(.system(size: compact ? 10 : 12)).lineLimit(1)
                     Spacer()
                     Text("\(Int(p.cpu))%").font(.system(size: compact ? 10 : 12, weight: .semibold)).monospacedDigit()
@@ -315,7 +314,6 @@ private struct TopProcsTile: View {
                         .buttonStyle(.borderless).help(L("Keluar dari {}", p.name))
                         .opacity(quitting.contains(p.pid) ? 0.3 : 1)
                 }
-                .transition(.opacity)
             }
             if procs.isEmpty { Text(L("Membaca…")).font(.caption2).foregroundStyle(.white.opacity(0.5)) }
         }
@@ -323,7 +321,6 @@ private struct TopProcsTile: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.black.opacity(0.22), in: RoundedRectangle(cornerRadius: compact ? 12 : 16, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: compact ? 12 : 16, style: .continuous).strokeBorder(Theme.stroke))
-        .animation(.easeOut(duration: 0.3), value: procs.map(\.pid))
         .confirmationDialog(L("Keluar dari {}?", target?.name ?? ""), isPresented: Binding(get: { target != nil }, set: { if !$0 { target = nil } })) {
             Button(L("Keluar")) { if let t = target { quitting.insert(t.pid); _ = ProcessKiller.quit(t.pid, force: false) } }
             Button(L("Paksa keluar"), role: .destructive) { if let t = target { quitting.insert(t.pid); _ = ProcessKiller.quit(t.pid, force: true) } }
@@ -354,7 +351,6 @@ struct Sparkline: View {
                 }
                 .stroke(tint, style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))
             }
-            .animation(.easeOut(duration: 0.4), value: values)
         }
     }
 }
@@ -368,8 +364,8 @@ extension SystemMonitor {
 
 /// Monitor page inside the main window: live stats + full Mac specifications.
 struct MonitorView: View {
-    @ObservedObject var mon = SystemMonitor.shared
-    @ObservedObject var specs = SpecsModel.shared
+    private let mon = SystemMonitor.shared          // not observed: only the live tiles redraw every 2 s
+    private let specs = SpecsModel.shared
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             ModuleHeader(module: .monitor, subtitle: L("Diperbarui tiap 2 detik · ikon Djie Clean juga ada di menu bar")) { EmptyView() }
@@ -397,9 +393,27 @@ final class SpecsModel: ObservableObject {
     }
 }
 
+/// A spec value: fixed text, or a live one read from the monitor (only that row redraws every 2 s).
+private enum SpecValue {
+    case text(String)
+    case live((SystemMonitor) -> String)
+}
+extension SpecValue: ExpressibleByStringLiteral, ExpressibleByStringInterpolation {
+    init(stringLiteral v: String) { self = .text(v) }
+}
+private func spec(_ v: String) -> SpecValue { .text(v) }
+
+private struct LiveSpec: View {
+    @ObservedObject var mon = SystemMonitor.shared
+    let read: (SystemMonitor) -> String
+    var body: some View {
+        let v = read(mon)
+        Text(v.isEmpty ? "–" : v)
+    }
+}
+
 private struct SpecsSection: View {
     @ObservedObject var m = SpecsModel.shared
-    @ObservedObject var mon = SystemMonitor.shared
     @State private var showSerial = false
     @State private var copied = false
 
@@ -423,54 +437,54 @@ private struct SpecsSection: View {
                 hero(s)
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 14) {
                     card(L("Prosesor"), "cpu", Theme.coral, [
-                        (L("Chip"), s.chip),
-                        (L("Inti CPU"), "\(s.coresTotal) inti"),
-                        (L("Performa"), "\(s.coresP) inti"),
-                        (L("Efisiensi"), "\(s.coresE) inti"),
-                        (L("Arsitektur"), s.arch),
+                        (L("Chip"), spec(s.chip)),
+                        (L("Inti CPU"), spec(L("{} inti", s.coresTotal))),
+                        (L("Performa"), spec(L("{} inti", s.coresP))),
+                        (L("Efisiensi"), spec(L("{} inti", s.coresE))),
+                        (L("Arsitektur"), spec(s.arch)),
                     ])
                     card(L("Grafis"), "square.stack.3d.up.fill", Color(red: 0.7, green: 0.55, blue: 1), [
-                        (L("GPU"), s.chip),
-                        (L("Inti GPU"), s.gpuCores.isEmpty ? "–" : "\(s.gpuCores) inti"),
-                        (L("Dukungan"), s.metal),
+                        (L("GPU"), spec(s.chip)),
+                        (L("Inti GPU"), spec(s.gpuCores.isEmpty ? "–" : L("{} inti", s.gpuCores))),
+                        (L("Dukungan"), spec(s.metal)),
                     ])
                     card(L("Memori"), "memorychip.fill", Theme.amber, [
-                        (L("Kapasitas"), s.memory),
-                        (L("Jenis"), s.memoryType.isEmpty ? L("Memori terpadu") : s.memoryType),
-                        (L("Dipakai sekarang"), mon.memUsed.bytes),
+                        (L("Kapasitas"), spec(s.memory)),
+                        (L("Jenis"), spec(s.memoryType.isEmpty ? L("Memori terpadu") : s.memoryType)),
+                                                (L("Dipakai sekarang"), .live { $0.memUsed.bytes }),
                     ])
                     card(L("Penyimpanan"), "internaldrive.fill", Theme.teal, [
-                        (L("Kapasitas"), s.diskSize.bytes),
-                        (L("Kosong"), mon.diskFree > 0 ? mon.diskFree.bytes : s.diskFree.bytes),
-                        (L("Drive"), s.diskName),
-                        (L("Format"), s.diskFS),
-                        (L("Kesehatan (SMART)"), s.diskSMART == L("Verified") ? L("Baik") : s.diskSMART),
+                        (L("Kapasitas"), spec(s.diskSize.bytes)),
+                                                (L("Kosong"), .live { $0.diskFree > 0 ? $0.diskFree.bytes : s.diskFree.bytes }),
+                        (L("Drive"), spec(s.diskName)),
+                        (L("Format"), spec(s.diskFS)),
+                        (L("Kesehatan (SMART)"), spec(s.diskSMART == L("Verified") ? L("Baik") : s.diskSMART)),
                     ])
                     card(L("Layar"), "display", Color(red: 0.45, green: 0.75, blue: 1), [
-                        (L("Jenis"), s.displayType),
-                        (L("Ukuran"), s.screenInches.map { String(format: L("%.1f inci"), $0) } ?? "–"),
-                        (L("Resolusi asli"), s.pixels),
-                        (L("Tampak seperti"), s.looksLike),
-                        (L("Refresh rate"), s.refresh.isEmpty ? "–" : s.refresh),
+                        (L("Jenis"), spec(s.displayType)),
+                        (L("Ukuran"), spec(s.screenInches.map { String(format: L("%.1f inci"), $0) } ?? "–")),
+                        (L("Resolusi asli"), spec(s.pixels)),
+                        (L("Tampak seperti"), spec(s.looksLike)),
+                        (L("Refresh rate"), spec(s.refresh.isEmpty ? "–" : s.refresh)),
                     ])
                     card(L("Baterai"), "battery.100", Theme.lime, [
-                        (L("Kondisi"), s.batteryHealth.isEmpty ? "–" : s.batteryHealth),
-                        (L("Kapasitas maks"), s.batteryMax.isEmpty ? "–" : s.batteryMax),
-                        (L("Siklus"), s.batteryCycles.map { "\($0)" } ?? "–"),
-                        (L("Isi sekarang"), mon.battery.map { "\($0.percent)%\($0.charging ? " · mengisi" : "")" } ?? "–"),
+                        (L("Kondisi"), spec(s.batteryHealth.isEmpty ? "–" : s.batteryHealth)),
+                        (L("Kapasitas maks"), spec(s.batteryMax.isEmpty ? "–" : s.batteryMax)),
+                        (L("Siklus"), spec(s.batteryCycles.map { "\($0)" } ?? "–")),
+                                                (L("Isi sekarang"), .live { $0.battery.map { "\($0.percent)%\($0.charging ? L(" · mengisi") : "")" } ?? "–" }),
                     ])
                     card(L("Sistem"), "apple.logo", .white, [
-                        ("macOS", s.osName),
-                        (L("Build"), s.osBuild),
-                        (L("Kernel"), s.kernel),
-                        (L("Firmware"), s.firmware),
-                        (L("Nyala sejak"), Date().addingTimeInterval(-mon.uptime).formatted(date: .abbreviated, time: .shortened)),
+                        ("macOS", spec(s.osName)),
+                        (L("Build"), spec(s.osBuild)),
+                        (L("Kernel"), spec(s.kernel)),
+                        (L("Firmware"), spec(s.firmware)),
+                                                (L("Nyala sejak"), spec(Date().addingTimeInterval(-ProcessInfo.processInfo.systemUptime).formatted(date: .abbreviated, time: .shortened))),
                     ])
                     card(L("Jaringan"), "network", Color(red: 0.35, green: 1, blue: 0.8), [
-                        (L("Nama komputer"), s.hostname),
-                        (L("IP lokal"), mon.localIP),
-                        (L("Unduh"), mon.down.rate),
-                        (L("Unggah"), mon.up.rate),
+                        (L("Nama komputer"), spec(s.hostname)),
+                                                (L("IP lokal"), .live { $0.localIP }),
+                                                (L("Unduh"), .live { $0.down.rate }),
+                                                (L("Unggah"), .live { $0.up.rate }),
                     ])
                     identity(s)
                 }
@@ -512,7 +526,7 @@ private struct SpecsSection: View {
             .background(Color.white.opacity(0.14), in: Capsule())
     }
 
-    private func card(_ title: String, _ icon: String, _ tint: Color, _ rows: [(String, String)]) -> some View {
+    private func card(_ title: String, _ icon: String, _ tint: Color, _ rows: [(String, SpecValue)]) -> some View {
         VStack(alignment: .leading, spacing: 9) {
             HStack(spacing: 7) {
                 Image(systemName: icon).font(.system(size: 12, weight: .semibold)).foregroundStyle(tint)
@@ -522,9 +536,14 @@ private struct SpecsSection: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(r.0).font(.system(size: 11)).foregroundStyle(.white.opacity(0.6))
                     Spacer(minLength: 8)
-                    Text(r.1.isEmpty ? "–" : r.1).font(.system(size: 12, weight: .semibold)).multilineTextAlignment(.trailing)
-                        .lineLimit(1).minimumScaleFactor(0.75).textSelection(.enabled)
-                        .contentTransition(.numericText()).animation(.snappy, value: r.1)
+                    Group {
+                        switch r.1 {
+                        case .text(let t): Text(t.isEmpty ? "–" : t)
+                        case .live(let read): LiveSpec(read: read)
+                        }
+                    }
+                    .font(.system(size: 12, weight: .semibold)).multilineTextAlignment(.trailing)
+                    .lineLimit(1).minimumScaleFactor(0.75).textSelection(.enabled)
                 }
             }
             Spacer(minLength: 0)
