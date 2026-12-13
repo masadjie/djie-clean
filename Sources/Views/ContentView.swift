@@ -3,6 +3,8 @@ import SwiftUI
 struct ContentView: View {
     @EnvironmentObject var state: AppState
     @State private var selection: Module = .dashboard
+    /// The module opened with "Review" on the Smart Scan results; it shows a way back to them.
+    @State private var openedFromScan: Module?
 
     var body: some View {
         HStack(spacing: 0) {
@@ -11,9 +13,19 @@ struct ContentView: View {
             ZStack(alignment: .bottom) {
                 VStack(spacing: 0) {
                     if !state.hasFullDiskAccess { FullDiskBanner() }
+                    if openedFromScan == selection {
+                        HStack {
+                            PillButton(title: L("Kembali ke Pindai Cerdas"), icon: "chevron.left") { selection = .dashboard }
+                                .keyboardShortcut("[", modifiers: .command)
+                                .help(L("Kembali ke hasil Pindai Cerdas (⌘[)"))
+                            Spacer()
+                        }
+                        .padding(.horizontal, 32).padding(.top, 18).padding(.bottom, -18)
+                        .transition(.opacity.combined(with: .move(edge: .top)))
+                    }
                     Group {
                         switch selection {
-                        case .dashboard: DashboardView(go: { selection = $0 })
+                        case .dashboard: DashboardView(go: { openedFromScan = $0; selection = $0 })
                         case .junk: JunkView()
                         case .deep: DeepCleanView()
                         case .monitor: MonitorView()
@@ -56,6 +68,7 @@ struct ContentView: View {
         .animation(.spring(response: 0.45, dampingFraction: 0.85), value: selection)
         .animation(.spring(response: 0.4, dampingFraction: 0.8), value: state.toast)
         .sheet(isPresented: $state.showPermissions) { PermissionsSheet() }
+        .onChange(of: selection) { if selection != openedFromScan { openedFromScan = nil } }
         .onChange(of: state.requestedModule) {
             if let m = state.requestedModule { selection = m; state.requestedModule = nil }
         }

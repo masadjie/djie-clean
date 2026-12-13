@@ -311,10 +311,10 @@ private struct CareCard: View {
     private var value: (String, String) {
         if phase == .done, let freed = state.careFreed[task] { return (freed.bytes, L("berhasil dilegakan")) }
         switch task {
-        case .junk: return (state.junkTotal.bytes + " sampah", L("siap dibersihkan"))
+        case .junk: return (L("{} sampah", state.junkTotal.bytes), L("siap dibersihkan"))
         case .security:
             let n = state.suspiciousApps.count + state.startup.filter { $0.sign?.suspicious == true }.count
-            return n == 0 ? (L("Aman"), L("tidak ada yang mencurigakan")) : ("\(n) temuan", L("app / agen tidak resmi"))
+            return n == 0 ? (L("Aman"), L("tidak ada yang mencurigakan")) : (L("{} temuan", n), L("app / agen tidak resmi"))
         case .trash:
             guard let t = state.trash else { return (L("Terkunci"), L("butuh Akses Disk Penuh")) }
             return (t.bytes.bytes, L("{} item di Tempat Sampah", t.count))

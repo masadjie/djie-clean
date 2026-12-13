@@ -31,7 +31,7 @@ struct JunkView: View {
                 .listStyle(.inset)
                 .glassPanel()
                 RoundActionButton(title: L("Bersihkan"), disabled: state.junkSelection.isEmpty,
-                                  caption: "\(state.junkSelectedSize.bytes) dipilih") { confirm = true }
+                                  caption: L("{} dipilih", state.junkSelectedSize.bytes)) { confirm = true }
             }
         }
         .confirmationDialog(L("Pindahkan {} ke Trash?", state.junkSelectedSize.bytes), isPresented: $confirm) {
