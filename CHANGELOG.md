@@ -1,5 +1,10 @@
 # Catatan rilis
 
+## v0.1.4 (13 Desember 2026)
+
+- **Pindai Cerdas**: modul yang dibuka lewat tombol **Tinjau** kini punya tombol **Kembali ke Pindai Cerdas** (juga ⌘[), jadi bisa langsung kembali ke hasil pemindaian tanpa lewat sidebar.
+- **Bahasa**: teks "sampah", "temuan", dan "dipilih" di Pindai Cerdas dan Sampah Sistem sudah diterjemahkan di mode English.
+
 ## v0.1.3 (6 Desember 2026)
 
 - **Jalan di latar belakang**: menutup jendela atau menekan ⌘Q tidak lagi menghentikan Djie Clean. Ikon Dock hilang, dan app tetap memantau dari menu bar seperti layanan latar belakang. Untuk keluar sepenuhnya, pilih **Keluar dari Djie Clean** di pengaturan menu bar.
