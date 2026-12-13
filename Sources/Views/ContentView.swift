@@ -101,7 +101,18 @@ private struct Sidebar: View {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 34, height: 34)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(L("Djie Clean")).font(.system(size: 15, weight: .bold, design: .rounded))
-                    Text(L("Perawatan Mac")).font(.system(size: 10)).foregroundStyle(.white.opacity(0.55))
+                    HStack(spacing: 5) {
+                        Text(L("Perawatan Mac")).foregroundStyle(.white.opacity(0.55))
+                        Button { selection = .about } label: {
+                            Text("v" + (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–"))
+                                .font(.system(size: 9, weight: .bold, design: .rounded)).monospacedDigit()
+                                .padding(.horizontal, 5).padding(.vertical, 1)
+                                .background(Color.white.opacity(0.14), in: Capsule())
+                                .foregroundStyle(.white.opacity(0.8))
+                        }
+                        .buttonStyle(.plain).help(L("Versi Djie Clean · lihat Tentang"))
+                    }
+                    .font(.system(size: 10))
                 }
             }
             .padding(.leading, 18).padding(.top, 44).padding(.bottom, 16)

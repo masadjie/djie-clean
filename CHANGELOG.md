@@ -3,6 +3,7 @@
 ## v0.1.4 (13 Desember 2026)
 
 - **Pindai Cerdas**: modul yang dibuka lewat tombol **Tinjau** kini punya tombol **Kembali ke Pindai Cerdas** (juga ⌘[), jadi bisa langsung kembali ke hasil pemindaian tanpa lewat sidebar.
+- **Versi terlihat**: nomor versi app kini tampil di bawah nama Djie Clean di sidebar. Klik untuk membuka halaman Tentang.
 - **Bahasa**: teks "sampah", "temuan", dan "dipilih" di Pindai Cerdas dan Sampah Sistem sudah diterjemahkan di mode English.
 
 ## v0.1.3 (6 Desember 2026)
