@@ -261,6 +261,7 @@ struct WhatsAppView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
+                story
                 gallery
                 inside
             }
@@ -307,16 +308,33 @@ struct WhatsAppView: View {
         .frame(maxWidth: .infinity, alignment: .leading).panel()
     }
 
+    /// Stories live in WhatsApp's own storage, so this explains instead of pretending to measure them.
+    private var story: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Label(L("WA Story (Status)"), systemImage: "circle.dashed.inset.filled").font(.headline)
+            Text(L("Story dikunci iOS, jadi ukurannya tidak bisa dibaca di sini. Story hilang dari WhatsApp setelah 24 jam, tapi story buatanmu bisa menumpuk di arsip.")).font(.subheadline).foregroundStyle(Theme.soft)
+            step(L("Hapus arsip story"), L("Pengaturan → Penyimpanan dan data → Kelola penyimpanan. Pilih arsip status, lalu Hapus. Ini permanen."))
+            step(L("Berhenti mengarsipkan"), L("Pengaturan → Penyimpanan dan data → matikan Arsip status. Arsip lama tidak ikut terhapus."))
+            Text(L("Menu arsip belum ada? WhatsApp membagikan fitur ini bertahap. Story yang pernah kamu simpan ke galeri bisa dihapus di bawah.")).font(.caption).foregroundStyle(Theme.soft)
+            openButton
+        }
+        .frame(maxWidth: .infinity, alignment: .leading).panel()
+    }
+
+    private var openButton: some View {
+        WideButton(title: L("Buka WhatsApp"), icon: "arrow.up.forward.app.fill", tint: Tool.whatsapp.accent) {
+            UIApplication.shared.open(URL(string: "whatsapp://")!) { ok in if !ok { model.say(L("WhatsApp tidak terpasang di iPhone ini.")) } }
+        }
+    }
+
     private var inside: some View {
         VStack(alignment: .leading, spacing: 14) {
             Label(L("Di dalam WhatsApp"), systemImage: "lock.fill").font(.headline)
             Text(L("Chat, cache, dan Status dikunci iOS. Tidak ada app lain yang bisa membaca atau menghapusnya, jadi langkah ini dilakukan di WhatsApp.")).font(.subheadline).foregroundStyle(Theme.soft)
-            step(L("Hapus file besar"), L("Pengaturan → Penyimpanan dan Data → Kelola Penyimpanan. Buka \"Lebih besar dari 5 MB\" atau \"Sering diteruskan\", pilih, lalu hapus."))
-            step(L("Berhenti menyimpan ke galeri"), L("Pengaturan → Chat → matikan Simpan ke Foto. Media baru tidak lagi tersimpan dua kali."))
-            step(L("Matikan unduhan otomatis"), L("Pengaturan → Penyimpanan dan Data → Unduh Otomatis Media. Pilih Jangan Pernah untuk video dan dokumen."))
-            WideButton(title: L("Buka WhatsApp"), icon: "arrow.up.forward.app.fill", tint: Tool.whatsapp.accent) {
-                UIApplication.shared.open(URL(string: "whatsapp://")!) { ok in if !ok { model.say(L("WhatsApp tidak terpasang di iPhone ini.")) } }
-            }
+            step(L("Hapus file besar"), L("Pengaturan → Penyimpanan dan data → Kelola penyimpanan. Buka chat atau kanal, urutkan dari yang terbesar, pilih, lalu hapus."))
+            step(L("Berhenti menyimpan ke galeri"), L("Pengaturan → Obrolan → matikan Simpan ke Foto. Media baru tidak lagi tersimpan dua kali."))
+            step(L("Matikan unduhan otomatis"), L("Pengaturan → Penyimpanan dan data → Unduh otomatis media. Pilih Jangan pernah untuk video dan dokumen."))
+            openButton
         }
         .frame(maxWidth: .infinity, alignment: .leading).panel()
     }
