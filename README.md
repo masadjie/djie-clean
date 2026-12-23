@@ -42,6 +42,16 @@ brew install xcodegen
 
 Teks di kode ditulis dalam Bahasa Indonesia dan dibungkus `L("…")`; terjemahan Inggris ada di `i18n/en.json`. Cek yang belum diterjemahkan dengan `python3 tools/i18n-keys.py`.
 
+## Versi iPhone
+
+Kodenya ada di `ios/` (iOS 17+, belum dirilis). Isinya: Pindai Cerdas, foto kembar dan mirip, screenshot, video besar, Pembersih WhatsApp, kontak ganda, file besar dan duplikat dari folder pilihan, Peta Ruang, Monitor, Jaringan, dan Speedtest.
+
+iOS tidak mengizinkan app membuka data app lain. Jadi cache app, isi chat WhatsApp, uninstaller, dan pemindai malware dari versi Mac diganti panduan langkah demi langkah.
+
+```sh
+cd ios && xcodegen generate && open DjieCleanMobile.xcodeproj
+```
+
 ## Dukung
 
 Djie Clean dibuat oleh Adjie Kurniawan dan dibagikan gratis. Kalau bermanfaat, [traktir kopi lewat Saweria](https://saweria.co/adjiedotapk) (QRIS, GoPay, OVO, DANA, LinkAja).
